@@ -602,6 +602,30 @@
       "result": "완료",
       "attempt": 1,
       "note": "08 첫 실행, 1차에 통과. 영역 48개가 모두 그려지고(못 그린 자리 0) 이동 21건을 걸었습니다. 이동은 하나도 걸려 있지 않았습니다 — router.tsx에 경로만 있고 누르는 자리가 비어 있었습니다. transitions.ts의 HOPS가 ia.json의 21줄에 '어느 영역의 어느 prop이 방아쇠인가'를 더한 표입니다. resolveProps의 버그 하나를 찾았습니다 — state 키가 아닌 on* 값(일의 이름)이 글자 그대로 prop이 되어 블록이 문자열을 함수로 불렀습니다. 해당 자리 7곳. 설계와 어긋난 6건은 고치지 않고 render.json의 deferred에 적었습니다 (담당: screen 4, ia 1, 저장소에 값 없음 1). 시험 185건, 빌드 통과."
+    },
+    {
+      "run_id": "RUN-026",
+      "agent": "ia",
+      "started_at": "2026-11-30T09:40:00+09:00",
+      "finished_at": "2026-11-30T09:57:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/workflow.json",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/requirements.json",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-004.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "화면 7→8(SCR-008 정보 구조도 지도), 이동 21→27, 작업 단위 4→5(WU-005). 묶음마다 flow_scope를 적어 42단계를 빠짐없이 배분했습니다. 한 장에 그리는 양이 최대 42→16노드. 총괄이 따로 검산해 단계 누락 0, 선 56=안 43+경계 13, IA가 적은 경계선 13건이 실제와 정확히 일치함을 확인했습니다. 완료 게이트와 check_docs 통과. RUN-025(implement, BRQ-0009)는 다른 PR에 있어 이 가지에는 없습니다."
     }
   ]
 }
