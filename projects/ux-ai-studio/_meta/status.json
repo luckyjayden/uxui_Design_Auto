@@ -33,15 +33,15 @@
     {
       "doc": "IA",
       "state": "검토 필요",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-30",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 25
     },
     {
       "doc": "QA",
       "state": "검토 필요",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 12
     },
     {

@@ -887,6 +887,21 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "POL-022를 영역 여섯에 걸고 예외 둘을 글자 그대로 옮겼습니다(SCR-008-A03·A04·A05·A06·A07, SCR-003-A02). 영역 57·등록 요청 18·확장 요청 2는 그대로이고 블록·props·state·interactions·refs를 한 글자도 바꾸지 않았습니다. 총괄이 검산해 영역 57개 전체의 예외 빠진 자리 0, 작업 단위 다섯 게이트 통과를 확인했습니다."
+    },
+    {
+      "run_id": "RUN-037",
+      "agent": "qa",
+      "started_at": "2026-11-30T13:25:00+09:00",
+      "finished_at": "2026-11-30T13:40:00+09:00",
+      "read": [],
+      "wrote": [
+        "projects/ux-ai-studio/QA-REPORT.md",
+        "projects/ux-ai-studio/validation.json"
+      ],
+      "result": "완료",
+      "attempt": 2,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "통과 5 · 실패 2 (0.4.0은 4/3). QA-04 닫힘, QA-02의 정책 쪽 둘 닫힘, QA-06 ①② 닫힘. 남은 것은 QA-02(screen, 디스크립션 두 줄이 아직 POL-004라고 적음)와 QA-06(총괄·사람). 총괄의 changes.json 기준이 자기모순이라는 지적을 받아 커밋 비교로 정했습니다."
     }
   ]
 }
