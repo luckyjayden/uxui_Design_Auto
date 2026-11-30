@@ -18,16 +18,16 @@
     },
     {
       "doc": "UF",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-30",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 25
     },
     {
       "doc": "WF",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-30",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 25
     },
     {
@@ -46,7 +46,7 @@
     },
     {
       "doc": "SB",
-      "state": "검토 필요",
+      "state": "생성 중",
       "approved_by": null,
       "approved_at": null,
       "pr": 12,

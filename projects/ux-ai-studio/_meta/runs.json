@@ -840,6 +840,43 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "QA-04의 마지막 한 건을 닫았습니다. SCR-002-A05의 links에 '구조로 보기' 한 줄. 영역도 새 블록 요청도 늘리지 않았습니다 — BRQ-0004에 links가 처음부터 있어서입니다. 총괄이 검산해 작업 단위 다섯 게이트 전부 통과, 이동 27건에 보내는 쪽 누락 0을 확인했습니다."
+    },
+    {
+      "run_id": "RUN-035",
+      "agent": "flow",
+      "started_at": "2026-11-30T12:56:00+09:00",
+      "finished_at": "2026-11-30T13:05:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/QA-REPORT.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/workflow.json",
+        "projects/ux-ai-studio/ia.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "POL-022를 네 자리에 걸었습니다. UF-011·UF-012의 → UF-043 갈래와 UF-043·UF-044의 refs, WF-011·043·044. 단계 47·연결 66·갈래 29는 그대로입니다. UF-010의 세 갈래는 파일을 읽는 일이라 POL-004로 두었습니다. 총괄이 검산해 POL-004가 그 셋에만 남고 POL-022가 UF 넷·WF 셋에서 참조됨을 확인했습니다. 에이전트가 곁들여 보고한 둘(이동 '제안' 여섯 남음, SCR-008.json 없음)은 사실과 달라 넘기지 않았습니다 — 실제로 제안 0건이고 화면 파일은 있습니다."
+    },
+    {
+      "run_id": "RUN-036",
+      "agent": "screen",
+      "work_unit": "WU-005, WU-002",
+      "started_at": "2026-11-30T13:06:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "SCR-008과 SCR-003에 POL-022와 예외 둘을 겁니다. 두 작업 단위를 한 실행으로 묶은 까닭은 STORYBOARD.md가 하나뿐이라 동시에 돌릴 수 없고, 한 에이전트가 차례로 쓰면 겹쳐 쓸 일이 없기 때문입니다."
     }
   ]
 }
