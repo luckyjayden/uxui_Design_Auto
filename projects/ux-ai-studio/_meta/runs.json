@@ -604,6 +604,31 @@
       "note": "08 첫 실행, 1차에 통과. 영역 48개가 모두 그려지고(못 그린 자리 0) 이동 21건을 걸었습니다. 이동은 하나도 걸려 있지 않았습니다 — router.tsx에 경로만 있고 누르는 자리가 비어 있었습니다. transitions.ts의 HOPS가 ia.json의 21줄에 '어느 영역의 어느 prop이 방아쇠인가'를 더한 표입니다. resolveProps의 버그 하나를 찾았습니다 — state 키가 아닌 on* 값(일의 이름)이 글자 그대로 prop이 되어 블록이 문자열을 함수로 불렀습니다. 해당 자리 7곳. 설계와 어긋난 6건은 고치지 않고 render.json의 deferred에 적었습니다 (담당: screen 4, ia 1, 저장소에 값 없음 1). 시험 185건, 빌드 통과."
     },
     {
+      "run_id": "RUN-025",
+      "agent": "implement",
+      "block": "BRQ-0009",
+      "started_at": "2026-11-30T09:10:13+09:00",
+      "finished_at": "2026-11-30T09:25:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/workflow.json",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "viewer/src/data/screenState.ts",
+        "viewer/blocks.json"
+      ],
+      "wrote": [
+        "viewer/src/blocks/FlowDiagram/FlowDiagram.tsx",
+        "viewer/src/blocks/FlowDiagram/FlowDiagram.module.css",
+        "viewer/src/blocks/blocks-p1.test.tsx",
+        "viewer/blocks.json",
+        "viewer/README.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "배치만 고쳤습니다. 순환을 끊고 깊이를 재 폭이 68,120px→8,716px로, 조건 라벨을 열 사이 빈 띠로 옮겨 겹침이 44곳→0곳이 됐습니다. 노드 42·선 56·라벨 28은 그대로입니다. 시험 189건 통과. 완료 게이트는 한 건 미달로 남았는데 SCR-004-A03의 예외 '읽을 수 없습니다'를 받을 prop이 설계에 없는 탓이고, HEAD(9052dcc) 워크트리에서도 같은 한 건이 나는 이 변경과 무관한 기존 미달입니다. POL-026에 따라 사람에게 물었습니다."
+    },
+    {
       "run_id": "RUN-026",
       "agent": "ia",
       "started_at": "2026-11-30T09:40:00+09:00",

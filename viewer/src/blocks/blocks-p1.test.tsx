@@ -7,7 +7,7 @@ import { SummaryCard } from "./SummaryCard/SummaryCard";
 import { StageProgress, behind } from "./StageProgress/StageProgress";
 import { WaitingNotice } from "./WaitingNotice/WaitingNotice";
 import { ChangeNotice } from "./ChangeNotice/ChangeNotice";
-import { FlowDiagram } from "./FlowDiagram/FlowDiagram";
+import { FlowDiagram, FLOW_LAYOUT } from "./FlowDiagram/FlowDiagram";
 
 /* P1 블록 아홉이 설계와 디자인대로 도는지 본다. */
 
@@ -306,5 +306,90 @@ describe("BRQ-0009 플로우 다이어그램", () => {
   it("비어 있으면 안내를 보인다", () => {
     render(<FlowDiagram nodes={[]} emptyMessage="비어 있음" />);
     expect(query.getByText("비어 있음")).toBeInTheDocument();
+  });
+
+  /* 아래 둘은 2026-11-30에 뷰어를 띄워 재 보고 드러난 것이다. 폭이 68,120px까지
+   * 벌어졌고 라벨이 노드를 34곳 덮었다. 그 두 가지를 못으로 박는다. */
+
+  /** 가로로 되돌아가는 선이 섞인 플로우. 실제 단계 깊이는 4다. */
+  const cyclic = {
+    nodes: [
+      { id: "S", title: "들어온다", type: "진입" },
+      { id: "B1", title: "갈림길인가", type: "분기" },
+      ...Array.from({ length: 8 }, (_, i) => ({
+        id: `M${i}`,
+        title: `가운데 ${i}`,
+        type: "선택",
+      })),
+      { id: "E", title: "끝", type: "완료" },
+    ],
+    edges: [
+      { from: "S", to: "B1" },
+      ...Array.from({ length: 8 }, (_, i) => ({
+        from: "B1",
+        to: `M${i}`,
+        condition: `${i}번 갈래로 간다. 조건이 길어도 라벨이 노드를 덮지 않아야 한다`,
+        policy: i % 2 === 0 ? "POL-005" : null,
+      })),
+      ...Array.from({ length: 8 }, (_, i) => ({ from: `M${i}`, to: "E" })),
+      // 되돌아가는 선 셋. 깊이에서 빠지고 그려지기만 한다.
+      { from: "E", to: "B1" },
+      { from: "M3", to: "S" },
+      { from: "M7", to: "B1" },
+    ],
+  };
+
+  const rects = (container: HTMLElement, sel: string, w: number, h: number) =>
+    [...container.querySelectorAll<HTMLElement>(sel)].map((el) => ({
+      x: parseFloat(el.style.left),
+      y: parseFloat(el.style.top),
+      w,
+      h,
+    }));
+  const hits = (a: { x: number; y: number; w: number; h: number }, b: typeof a) =>
+    a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+
+  it("순환이 있어도 열의 수가 단계 깊이 그대로다. 폭이 터지지 않는다", () => {
+    const { container } = render(
+      <FlowDiagram nodes={cyclic.nodes} edges={cyclic.edges} showBranchCondition />,
+    );
+    const boxes = container.querySelectorAll<HTMLElement>("[data-node-box]");
+    expect(boxes).toHaveLength(11);
+    const columns = new Set([...boxes].map((el) => el.style.left));
+    // S · B1 · M0~M7 · E 로 네 열이다. 노드 수(11)보다 훨씬 작다.
+    expect(columns.size).toBe(4);
+    const inner = container.querySelector<HTMLElement>("svg")!.parentElement!;
+    const width = parseFloat(inner.style.width);
+    expect(width).toBeLessThanOrEqual(
+      4 * (FLOW_LAYOUT.NODE_W + FLOW_LAYOUT.COL_GAP),
+    );
+  });
+
+  it("되돌아가는 선도 빠짐없이 그린다. 깊이에서만 뺀다", () => {
+    const { container } = render(
+      <FlowDiagram nodes={cyclic.nodes} edges={cyclic.edges} />,
+    );
+    expect(container.querySelectorAll("svg path")).toHaveLength(cyclic.edges.length);
+  });
+
+  it("조건 라벨이 노드를 덮지 않는다. 라벨끼리도 겹치지 않는다", () => {
+    const { container } = render(
+      <FlowDiagram nodes={cyclic.nodes} edges={cyclic.edges} showBranchCondition />,
+    );
+    const nodeBoxes = rects(container, "[data-node-box]", FLOW_LAYOUT.NODE_W, FLOW_LAYOUT.NODE_H);
+    const labels = rects(container, "[data-edge-label]", FLOW_LAYOUT.LABEL_W, FLOW_LAYOUT.LABEL_H);
+    expect(labels).toHaveLength(8);
+    const onNode = nodeBoxes.flatMap((n) => labels.filter((l) => hits(n, l)));
+    expect(onNode).toHaveLength(0);
+    const onLabel = labels.flatMap((a, i) => labels.slice(i + 1).filter((b) => hits(a, b)));
+    expect(onLabel).toHaveLength(0);
+  });
+
+  it("조건이 잘려도 title로 전부 읽는다", () => {
+    const { container } = render(
+      <FlowDiagram nodes={nodes} edges={edges} showBranchCondition />,
+    );
+    const label = container.querySelector("[data-edge-label='UF-003→UF-005']");
+    expect(label).toHaveAttribute("title", "없음");
   });
 });
