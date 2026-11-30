@@ -11,9 +11,9 @@
     },
     {
       "doc": "POL",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
+      "state": "생성 중",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 12
     },
     {
@@ -39,14 +39,14 @@
     },
     {
       "doc": "QA",
-      "state": "승인",
+      "state": "검토 필요",
       "approved_by": "luckyjayden",
       "approved_at": "2026-11-27",
       "pr": 12
     },
     {
       "doc": "SB",
-      "state": "검토 필요",
+      "state": "생성 중",
       "approved_by": null,
       "approved_at": null,
       "pr": 12,
@@ -54,10 +54,11 @@
         {
           "id": "WU-001",
           "title": "프로젝트와 진행 현황",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-11-27",
-          "pr": 12
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
+          "pr": 12,
+          "note": "QA-04 실패. SCR-002 → SCR-008 이동의 보내는 쪽이 화면에 없어 내렸습니다."
         },
         {
           "id": "WU-002",

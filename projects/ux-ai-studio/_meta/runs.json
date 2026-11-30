@@ -770,6 +770,55 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "SCR-004 refs에 UF-047·WF-047을 화면 파일과 같은 차례로 넣어 QA-04가 다시 맞습니다. 4절 SCR-008 칸을 REQ-004·007·009로 채우고, 6절 '어디가 바뀌는가' 표를 예상/실제 두 열로 넓혔습니다 — A02 예상이 실제로는 새 영역 A08로 갔습니다. 총괄이 검산해 여덟 화면 refs 전부 일치, 이동 27건에 '제안' 0건을 확인했습니다. 게이트 통과."
+    },
+    {
+      "run_id": "RUN-032",
+      "agent": "qa",
+      "started_at": "2026-11-30T12:20:00+09:00",
+      "finished_at": "2026-11-30T12:36:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/PRD.md",
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/screens/",
+        "viewer/blocks.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/QA-REPORT.md",
+        "projects/ux-ai-studio/validation.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "통과 4 · 실패 3. QA-02(policy) POL-012가 범위 보기를 담지 못함, QA-04(screen) SCR-002 → SCR-008 이동의 보내는 쪽이 화면에 없음, QA-06(총괄) 승인 상태 열 줄. QA-01 반영률 1.0, QA-05 영역·정책 짝 229건, QA-07 영역 57개 블록 대조를 모두 다시 셌습니다."
+    },
+    {
+      "run_id": "RUN-033",
+      "agent": "policy",
+      "started_at": "2026-11-30T12:38:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "QA-02 실패를 받습니다. POL-012에 범위 보기를, 그리고 항목 목록과 지도 두 자리의 경계를 담습니다."
+    },
+    {
+      "run_id": "RUN-034",
+      "agent": "screen",
+      "work_unit": "WU-001",
+      "started_at": "2026-11-30T12:38:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "QA-04 실패를 받습니다. SCR-002에 '구조로 보기' 진입 자리를 둡니다."
     }
   ]
 }
