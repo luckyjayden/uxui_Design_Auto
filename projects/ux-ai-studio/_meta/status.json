@@ -18,24 +18,24 @@
     },
     {
       "doc": "UF",
-      "state": "검토 필요",
+      "state": "승인",
       "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
-      "pr": 12
+      "approved_at": "2026-11-30",
+      "pr": 25
     },
     {
       "doc": "WF",
-      "state": "검토 필요",
+      "state": "승인",
       "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
-      "pr": 12
+      "approved_at": "2026-11-30",
+      "pr": 25
     },
     {
       "doc": "IA",
-      "state": "검토 필요",
+      "state": "승인",
       "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
-      "pr": 12
+      "approved_at": "2026-11-30",
+      "pr": 25
     },
     {
       "doc": "QA",
