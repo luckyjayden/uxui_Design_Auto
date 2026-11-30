@@ -822,13 +822,24 @@
       "agent": "screen",
       "work_unit": "WU-001",
       "started_at": "2026-11-30T12:38:00+09:00",
-      "finished_at": null,
-      "read": [],
-      "wrote": [],
-      "result": "진행 중",
+      "finished_at": "2026-11-30T12:53:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/QA-REPORT.md",
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-008.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
-      "note": "QA-04 실패를 받습니다. SCR-002에 '구조로 보기' 진입 자리를 둡니다."
+      "note": "QA-04의 마지막 한 건을 닫았습니다. SCR-002-A05의 links에 '구조로 보기' 한 줄. 영역도 새 블록 요청도 늘리지 않았습니다 — BRQ-0004에 links가 처음부터 있어서입니다. 총괄이 검산해 작업 단위 다섯 게이트 전부 통과, 이동 27건에 보내는 쪽 누락 0을 확인했습니다."
     }
   ]
 }
