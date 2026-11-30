@@ -46,9 +46,9 @@
     },
     {
       "doc": "SB",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 12,
       "work_units": [
         {
@@ -83,6 +83,15 @@
           "approved_by": "luckyjayden",
           "approved_at": "2026-11-27",
           "pr": 12
+        },
+        {
+          "id": "WU-005",
+          "title": "정보 구조도 지도",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
+          "pr": null,
+          "note": "정보 구조도 0.5.0이 SCR-008을 담으려 새로 세운 묶음입니다."
         }
       ]
     },

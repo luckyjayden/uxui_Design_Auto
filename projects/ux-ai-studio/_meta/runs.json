@@ -698,6 +698,30 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "유저 플로우 0.5.0을 받아 정보 구조도 0.5.0을 썼습니다. 이동 27줄에서 '제안'이 모두 사라졌습니다. SCR-004의 refs에 UF-047을 넣지 않고 미뤘습니다 — 화면 파일이 아직 모르는데 한쪽만 늘리면 지금 통과인 QA-04를 이 문서가 깨뜨리기 때문입니다. 총괄이 따로 검산해 '제안' 0건, QA-04 일곱 화면 전부 일치, 47단계 배분 누락 0, 선 66=안 47+경계 19가 적힌 counts와 일치함을 확인했습니다. 게이트와 check_docs 통과."
+    },
+    {
+      "run_id": "RUN-029",
+      "agent": "screen",
+      "work_unit": "WU-005",
+      "started_at": "2026-11-30T11:20:00+09:00",
+      "finished_at": "2026-11-30T11:42:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-005.json",
+        "viewer/blocks.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "SCR-008 영역 여덟. 블록은 받아 쓴 셋(BLK-0001·0012·0003), 다시 쓴 셋(BRQ-0002·0004·0008), 새 요청 둘(BRQ-0017 화면 지도, BRQ-0018 작업 단위 묶음 목록). 작업 단위 줄에 상태 배지를 붙이기로 판단했습니다. 총괄이 검산해 refs가 ia.json과 글자까지 같고 BRQ 번호 충돌이 없음을 확인했습니다. 게이트와 check_docs 통과."
     }
   ]
 }
