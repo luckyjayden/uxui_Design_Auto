@@ -748,6 +748,28 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "SCR-004에 범위 고르개를 A02에 섞지 않고 새 영역 A08(BRQ-0020)로 갈랐습니다. A02는 블록·props가 한 글자도 안 바뀌었습니다. A03에 boundaryTags prop을 제안으로 적고 경계선 19건을 꼬리표로 보입니다. refs에 UF-047·WF-047을 더했습니다 — ia.json이 뒤따를 차례입니다. SCR-003에는 BRQ-0019(BLK-0020에 탭 액션 슬롯)로 '구조로 보기'를 두었습니다. 총괄이 검산해 작업 단위 다섯 게이트가 모두 통과하고 SCR-003 refs가 여전히 일치함을 확인했습니다."
+    },
+    {
+      "run_id": "RUN-031",
+      "agent": "ia",
+      "started_at": "2026-11-30T12:08:00+09:00",
+      "finished_at": "2026-11-30T12:18:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/screens/SCR-008.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "SCR-004 refs에 UF-047·WF-047을 화면 파일과 같은 차례로 넣어 QA-04가 다시 맞습니다. 4절 SCR-008 칸을 REQ-004·007·009로 채우고, 6절 '어디가 바뀌는가' 표를 예상/실제 두 열로 넓혔습니다 — A02 예상이 실제로는 새 영역 A08로 갔습니다. 총괄이 검산해 여덟 화면 refs 전부 일치, 이동 27건에 '제안' 0건을 확인했습니다. 게이트 통과."
     }
   ]
 }
