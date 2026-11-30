@@ -650,6 +650,29 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "정보 구조도 0.4.0이 7절로 넘긴 것을 받았습니다. UF-043~047과 짝이 되는 WF 다섯을 세웠습니다. 단계 42→47, 연결 56→66. 기존 단계는 UF-011·012·015의 next와 refs만 건드렸고 제목·유형·screen은 하나도 고치지 않았습니다. 총괄이 따로 검산해 ID 중복 0, 끊긴 연결 0, UF↔WF 1:1, 그리고 IA가 받을 값(노드 자리 48, 선 66=안 47+경계 19)이 예측과 정확히 일치함을 확인했습니다. 게이트와 check_docs 통과."
+    },
+    {
+      "run_id": "RUN-028",
+      "agent": "ia",
+      "started_at": "2026-11-30T10:40:00+09:00",
+      "finished_at": "2026-11-30T10:52:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json",
+        "projects/ux-ai-studio/screens/SCR-004.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "유저 플로우 0.5.0을 받아 정보 구조도 0.5.0을 썼습니다. 이동 27줄에서 '제안'이 모두 사라졌습니다. SCR-004의 refs에 UF-047을 넣지 않고 미뤘습니다 — 화면 파일이 아직 모르는데 한쪽만 늘리면 지금 통과인 QA-04를 이 문서가 깨뜨리기 때문입니다. 총괄이 따로 검산해 '제안' 0건, QA-04 일곱 화면 전부 일치, 47단계 배분 누락 0, 선 66=안 47+경계 19가 적힌 counts와 일치함을 확인했습니다. 게이트와 check_docs 통과."
     }
   ]
 }
