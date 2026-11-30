@@ -722,6 +722,32 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "SCR-008 영역 여덟. 블록은 받아 쓴 셋(BLK-0001·0012·0003), 다시 쓴 셋(BRQ-0002·0004·0008), 새 요청 둘(BRQ-0017 화면 지도, BRQ-0018 작업 단위 묶음 목록). 작업 단위 줄에 상태 배지를 붙이기로 판단했습니다. 총괄이 검산해 refs가 ia.json과 글자까지 같고 BRQ 번호 충돌이 없음을 확인했습니다. 게이트와 check_docs 통과."
+    },
+    {
+      "run_id": "RUN-030",
+      "agent": "screen",
+      "work_unit": "WU-002",
+      "started_at": "2026-11-30T11:45:00+09:00",
+      "finished_at": "2026-11-30T12:05:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "viewer/blocks.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "SCR-004에 범위 고르개를 A02에 섞지 않고 새 영역 A08(BRQ-0020)로 갈랐습니다. A02는 블록·props가 한 글자도 안 바뀌었습니다. A03에 boundaryTags prop을 제안으로 적고 경계선 19건을 꼬리표로 보입니다. refs에 UF-047·WF-047을 더했습니다 — ia.json이 뒤따를 차례입니다. SCR-003에는 BRQ-0019(BLK-0020에 탭 액션 슬롯)로 '구조로 보기'를 두었습니다. 총괄이 검산해 작업 단위 다섯 게이트가 모두 통과하고 SCR-003 refs가 여전히 일치함을 확인했습니다."
     }
   ]
 }
