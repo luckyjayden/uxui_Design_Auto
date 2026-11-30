@@ -18,21 +18,21 @@
     },
     {
       "doc": "UF",
-      "state": "승인",
+      "state": "검토 필요",
       "approved_by": "luckyjayden",
       "approved_at": "2026-11-27",
       "pr": 12
     },
     {
       "doc": "WF",
-      "state": "승인",
+      "state": "검토 필요",
       "approved_by": "luckyjayden",
       "approved_at": "2026-11-27",
       "pr": 12
     },
     {
       "doc": "IA",
-      "state": "승인",
+      "state": "검토 필요",
       "approved_by": "luckyjayden",
       "approved_at": "2026-11-27",
       "pr": 12
