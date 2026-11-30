@@ -626,6 +626,30 @@
       "attempt": 1,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "화면 7→8(SCR-008 정보 구조도 지도), 이동 21→27, 작업 단위 4→5(WU-005). 묶음마다 flow_scope를 적어 42단계를 빠짐없이 배분했습니다. 한 장에 그리는 양이 최대 42→16노드. 총괄이 따로 검산해 단계 누락 0, 선 56=안 43+경계 13, IA가 적은 경계선 13건이 실제와 정확히 일치함을 확인했습니다. 완료 게이트와 check_docs 통과. RUN-025(implement, BRQ-0009)는 다른 PR에 있어 이 가지에는 없습니다."
+    },
+    {
+      "run_id": "RUN-027",
+      "agent": "flow",
+      "started_at": "2026-11-30T10:20:00+09:00",
+      "finished_at": "2026-11-30T10:35:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/workflow.json",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/requirements.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
+      "note": "정보 구조도 0.4.0이 7절로 넘긴 것을 받았습니다. UF-043~047과 짝이 되는 WF 다섯을 세웠습니다. 단계 42→47, 연결 56→66. 기존 단계는 UF-011·012·015의 next와 refs만 건드렸고 제목·유형·screen은 하나도 고치지 않았습니다. 총괄이 따로 검산해 ID 중복 0, 끊긴 연결 0, UF↔WF 1:1, 그리고 IA가 받을 값(노드 자리 48, 선 66=안 47+경계 19)이 예측과 정확히 일치함을 확인했습니다. 게이트와 check_docs 통과."
     }
   ]
 }
