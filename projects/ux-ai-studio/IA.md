@@ -2,7 +2,7 @@
 doc: IA
 title: 정보 구조도
 version: 0.6.0
-status: 검토 필요
+status: 승인
 owner: 김태훈
 updated: 2026-11-30
 refs: [UF, WF, REQ]

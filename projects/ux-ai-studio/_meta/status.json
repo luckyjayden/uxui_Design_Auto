@@ -11,62 +11,62 @@
     },
     {
       "doc": "POL",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 12
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 28
     },
     {
       "doc": "UF",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 25
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 28
     },
     {
       "doc": "WF",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 25
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 28
     },
     {
       "doc": "IA",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 25
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 28
     },
     {
       "doc": "QA",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 12
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 28
     },
     {
       "doc": "SB",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 12,
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 28,
       "work_units": [
         {
           "id": "WU-001",
           "title": "프로젝트와 진행 현황",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 12,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-01",
+          "pr": 28,
           "note": "QA-04 실패. SCR-002 → SCR-008 이동의 보내는 쪽이 화면에 없어 내렸습니다."
         },
         {
           "id": "WU-002",
           "title": "문서와 플로우 보기",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 12,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-01",
+          "pr": 28,
           "note": "정보 구조도 0.5.0이 SCR-004-A02·A03에 작업 단위 범위 고르개를 더하라고 넘겼습니다(IA.md 6절·7절). 사람이 내려 05 screen이 돌 수 있게 했습니다. SCR-004의 refs에 UF-047·WF-047을 더하는 것도 이 차례에 함께 합니다(QA-04)."
         },
         {
@@ -88,10 +88,10 @@
         {
           "id": "WU-005",
           "title": "정보 구조도 지도",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": null,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-01",
+          "pr": 28,
           "note": "정보 구조도 0.5.0이 SCR-008을 담으려 새로 세운 묶음입니다."
         }
       ]
