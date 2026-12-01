@@ -902,6 +902,38 @@
       "attempt": 2,
       "session": "d5551c7d-f728-43df-ad55-787e992d3f48",
       "note": "통과 5 · 실패 2 (0.4.0은 4/3). QA-04 닫힘, QA-02의 정책 쪽 둘 닫힘, QA-06 ①② 닫힘. 남은 것은 QA-02(screen, 디스크립션 두 줄이 아직 POL-004라고 적음)와 QA-06(총괄·사람). 총괄의 changes.json 기준이 자기모순이라는 지적을 받아 커밋 비교로 정했습니다."
+    },
+    {
+      "run_id": "RUN-038",
+      "agent": "impl-qa",
+      "started_at": "2026-12-01T10:19:00+09:00",
+      "finished_at": "2026-12-01T10:54:00+09:00",
+      "read": [
+        "viewer/src/",
+        "viewer/blocks.json",
+        "viewer/render.json",
+        "projects/ux-ai-studio/screens/SCR-001.json",
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/screens/SCR-005.json",
+        "projects/ux-ai-studio/screens/SCR-006.json",
+        "projects/ux-ai-studio/screens/SCR-007.json",
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/validation.json",
+        "docs/10-dev-architecture.md",
+        "reference/uxui-registry-mock/blocks/"
+      ],
+      "wrote": [
+        "viewer/impl-validation.json",
+        "viewer/IMPL-QA-REPORT.md"
+      ],
+      "result": "완료",
+      "attempt": 2,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "09 Implementation QA 첫 실행. 08 render가 끝나 시작 조건을 통과했습니다. 07 implement는 23종 가운데 20종만 만들어졌고 SB가 '검토 필요'라 막혀 있는 상태에서 판정합니다. attempt 1은 게이트 실패가 아니라 에이전트가 600초 무진전으로 멈춰(스트림 감시) 끝나지 못했습니다. 쓴 파일이 없어 같은 실행을 열어 둔 채 attempt 2로 다시 불렀습니다. 판정은 통과 2(IQ-03·IQ-07) · 실패 6이고 완료 조건 게이트는 통과했습니다(여덟을 모두 판정함). IQ-01 비율은 48/57=0.842입니다. 여섯이 실패라 10 review로 가지 않습니다. 담당은 render 셋(IQ-01·04·06), implement 셋(IQ-02·05·08)입니다."
     }
   ]
 }
