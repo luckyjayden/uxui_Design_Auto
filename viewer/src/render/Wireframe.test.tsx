@@ -48,10 +48,17 @@ describe("Wireframe (BRQ-0011) — 블록이 없어도 선다", () => {
     expect(query.queryAllByText("블록을 그리지 못했습니다")).toHaveLength(missing.length);
   });
 
-  it("이제 영역 48개가 모두 블록으로 그려진다", () => {
-    for (const id of screenIds(P)) {
-      expect(unrenderedOf(id)).toEqual([]);
-    }
+  /* 못 그린 자리는 **블록이 아직 없는 셋뿐**이다. 블록은 07 implement의 몫이고
+   * 08은 만들지 않는다. 이 줄이 07로 돌려보낼 목록이다. */
+  it("블록이 없어 못 그린 자리는 셋뿐이다", () => {
+    const missing = screenIds(P).flatMap((id) =>
+      unrenderedOf(id).map((a) => `${a.id} ${a.block.id}`),
+    );
+    expect(missing).toEqual([
+      "SCR-004-A08 BRQ-0020",
+      "SCR-008-A03 BRQ-0017",
+      "SCR-008-A06 BRQ-0018",
+    ]);
   });
 
   it("블록이 있는 자리는 블록으로 그린다", () => {
@@ -60,14 +67,14 @@ describe("Wireframe (BRQ-0011) — 블록이 없어도 선다", () => {
     expect(header).toHaveAttribute("data-rendered", "true");
   });
 
-  it("화면 일곱 장의 영역 48개가 하나도 빠지지 않는다", () => {
+  it("화면 여덟 장의 영역 57개가 하나도 빠지지 않는다", () => {
     let total = 0;
     for (const id of screenIds(P)) {
       const { container, unmount } = draw(id);
       total += container.querySelectorAll("[data-area-id]").length;
       unmount();
     }
-    expect(total).toBe(48);
+    expect(total).toBe(57);
   });
 });
 

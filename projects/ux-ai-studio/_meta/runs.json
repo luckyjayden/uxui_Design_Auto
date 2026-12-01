@@ -1005,6 +1005,18 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "QA-02를 닫으러 돈 screen 두 바퀴(RUN-039 WU-001, RUN-040 WU-002) 뒤의 재판정입니다. 통과 6 · 실패 1 (0.5.0은 5/2). QA-02가 닫혔고 QA-05는 부분 일치를 버리고 완전 일치로만 봐도 유지됩니다(짝 150, 예외 의무 243, 빠진 것 0). 남은 것은 QA-06 하나이고 owner는 총괄입니다. 지적 넷 가운데 총괄이 바로 닫을 수 있는 둘을 닫았습니다 — changes.json에 CHG-029·CHG-030을 더하고(0.4.0 → 0.5.0), status.json의 QA 줄에서 승인 세 필드를 비웠습니다. 남은 둘(WU-001·WU-002 재승인, POL-021)은 사람이 PR을 병합해야 닫힙니다. 규칙 밖 알림으로 STORYBOARD 1586행의 POL-003이 실제로는 POL-016이라는 지적을 받았는데, 그 자리는 승인된 WU-003이라 작업 단위를 다시 열어야 고칠 수 있어 넘겨 둡니다."
+    },
+    {
+      "run_id": "RUN-042",
+      "agent": "render",
+      "started_at": "2026-12-01T16:42:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "09 impl-qa(RUN-038)가 낸 실패 여섯 가운데 render 몫 셋(IQ-01 영역 덮기 48/57, IQ-04 인터랙션 7건, IQ-06 이동 6건)을 칩니다. 뿌리로 지목된 것은 screenState.ts의 BUILDERS에 SCR-008이 없어 counts가 비고 SCR-008-A02가 던지는데 오류 경계가 없어 여덟 영역을 모두 가져가는 것, 그리고 '구조로 보기' 두 길이 transitions.ts에 없는 것입니다."
     }
   ]
 }

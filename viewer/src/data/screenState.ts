@@ -5,9 +5,11 @@ import {
   screen,
   screenIds,
   status,
+  workUnits,
   type DocCode,
   type Item,
   type StatusRow,
+  type WorkUnit,
 } from "./load";
 
 /* 화면 파일의 `state` 키를 저장소 데이터로 채운다.
@@ -40,6 +42,12 @@ export interface UiState {
   selectedChangeId?: string | null;
   exportState?: string;
   repoReadAt?: string | null;
+  /** SCR-004-A08이 고른 보는 범위. 작업 단위 ID이거나 '전체'다. */
+  scopeId?: string | null;
+  /** SCR-008-A03의 지도에서 고른 화면. SCR-005의 `screenId`와 다른 키다. */
+  selectedScreenId?: string | null;
+  /** SCR-008-A06에서 고른 작업 단위 묶음. */
+  selectedUnitId?: string | null;
 }
 
 type State = Record<string, unknown>;
@@ -122,6 +130,49 @@ function changeNotice(projectId: string) {
     title: "승인된 항목이 바뀌었습니다",
     description: `변경 ${changes.length}건의 영향받는 산출물과 판정을 확인하십시오.`,
   };
+}
+
+/* ---------------------------------------------------------------- 작업 단위 */
+
+/** `ia.json`의 `work_units[].flow_scope`. 보는 범위를 가르는 값이 전부 여기 있다.
+ *
+ * **뷰어가 다시 가르지 않는다**(WF-045, WF-047). 어느 단계가 어느 묶음에 드는지도,
+ * 경계를 넘는 선이 무엇인지도 저장소가 정한 것을 그대로 읽는다. */
+interface FlowScope {
+  uf_steps?: string[];
+  uf_branches?: string[];
+  uf_exits?: string[];
+  counts?: { nodes?: number };
+  boundary_out?: { from: string; to: string; to_unit: string }[];
+  boundary_in?: { from: string; from_unit: string; to: string }[];
+}
+
+type ScopedUnit = WorkUnit & { flow_scope?: FlowScope };
+
+/** 범위 고르개의 '전체'. 작업 단위 ID가 아니라 묶지 않고 보는 자리다(R7). */
+export const ALL_SCOPE = "전체";
+
+function units(projectId: string): ScopedUnit[] {
+  return workUnits(projectId) as ScopedUnit[];
+}
+
+/** 화면설계서의 작업 단위별 상태. `_meta/status.json`의 SB 줄에 적혀 있다. */
+function unitStates(projectId: string): Record<string, string> {
+  const rows = status(projectId).find((r) => r.doc === "SB")?.work_units ?? [];
+  return Object.fromEntries(rows.map((r) => [r.id, r.state]));
+}
+
+/** 그 묶음에 드는 단계 ID. `전체`면 null(= 거르지 않는다). */
+function scopeSteps(unit: ScopedUnit | null, kind: string): Set<string> | null {
+  if (!unit) return null;
+  const s = unit.flow_scope ?? {};
+  const ids = [...(s.uf_steps ?? []), ...(s.uf_branches ?? []), ...(s.uf_exits ?? [])];
+  // R6 워크 플로우 단계는 그것이 참조하는 유저 플로우 단계와 같은 묶음에 든다.
+  return new Set(kind === "work" ? ids.map(toWorkStep) : ids);
+}
+
+function toWorkStep(id: string): string {
+  return id.replace(/^UF-/, "WF-");
 }
 
 /* ---------------------------------------------------------------- 화면마다 */
@@ -248,28 +299,80 @@ function scr004(projectId: string, ui: UiState): State {
   const kind = ui.flowKind ?? "user";
   const steps = docItems(projectId, kind === "user" ? "UF" : "WF");
 
-  const nodes = steps.map((s) => ({
-    id: s.id,
-    title: s.title,
-    type: (s as { step_type?: string }).step_type,
-  }));
+  /* A08 범위 고르개. 묶음도 수도 `ia.json`에서 읽은 것이고 뷰어가 세지 않는다
+   * (REQ-020, R8). '전체'의 수는 `flow_scope_rule.counts.uf_steps`에 적힌 값이다. */
+  const list = units(projectId);
+  const whole = read<{ flow_scope_rule?: { counts?: { uf_steps?: number } } }>(
+    projectId,
+    "ia.json",
+  )?.flow_scope_rule?.counts?.uf_steps;
+  const scopes = [
+    ...list.map((u) => ({
+      id: u.id,
+      label: u.title,
+      count: u.flow_scope?.counts?.nodes ?? null,
+    })),
+    // R7 '전체'를 선택지로 남긴다. 없애지 않는다.
+    { id: ALL_SCOPE, label: ALL_SCOPE, count: whole ?? null },
+  ];
+  // 기본값은 첫 묶음이다(R7). 묶음이 하나도 없으면 '전체'만 남는다.
+  const scopeId = ui.scopeId ?? list[0]?.id ?? ALL_SCOPE;
+  const scope = list.find((u) => u.id === scopeId) ?? null;
+  const inScope = scopeSteps(scope, kind);
+  const has = (id: string) => inScope === null || inScope.has(id);
+
+  const nodes = steps
+    .filter((s) => has(s.id))
+    .map((s) => ({
+      id: s.id,
+      title: s.title,
+      type: (s as { step_type?: string }).step_type,
+    }));
   // 연결 하나가 두 영역에 간다. A03(BRQ-0009)은 다이어그램의 선으로 읽고
   // A04(BRQ-0008)는 참조 줄로 읽는다. 화면 파일이 둘 다 `edges`를 가리키므로
   // 한 객체가 두 모양을 함께 든다. 값은 모두 플로우 JSON에서 온 것이다.
-  const edges = steps.flatMap((s) =>
-    ((s as { next?: { to: string; condition?: string; policy?: string }[] }).next ?? []).map((n) => ({
-      from: s.id,
-      to: n.to,
-      condition: n.condition,
-      policy: n.policy ?? null,
-      // 참조 줄로 읽을 때의 모양. ID 배지는 그 갈래에 걸린 정책이다.
-      id: n.policy ?? `${s.id}-${n.to}`,
-      title: n.condition,
-      // 정책이 없는 갈래는 갈 곳이 없어 누를 수 없다(POL-011).
-      broken: !n.policy,
-      sub: n.policy ? undefined : "이 갈래에 정책이 없습니다",
-    })),
-  );
+  const edges = steps
+    .filter((s) => has(s.id))
+    .flatMap((s) =>
+      ((s as { next?: { to: string; condition?: string; policy?: string }[] }).next ?? [])
+        // R4 양 끝이 한 묶음에 함께 있는 선만 그 묶음 안에 긋는다. 한쪽 끝이
+        // 밖인 선은 지우지 않고 아래 boundaryTags가 꼬리표로 받는다(R5).
+        .filter((n) => has(n.to))
+        .map((n) => ({
+          from: s.id,
+          to: n.to,
+          condition: n.condition,
+          policy: n.policy ?? null,
+          // 참조 줄로 읽을 때의 모양. ID 배지는 그 갈래에 걸린 정책이다.
+          id: n.policy ?? `${s.id}-${n.to}`,
+          title: n.condition,
+          // 정책이 없는 갈래는 갈 곳이 없어 누를 수 없다(POL-011).
+          broken: !n.policy,
+          sub: n.policy ? undefined : "이 갈래에 정책이 없습니다",
+        })),
+    );
+
+  /* R5 경계를 넘는 선의 꼬리표. 건너편 노드를 그리지 않는 대신 어느 묶음의
+   * 어느 단계로 이어지는지를 적는다. '전체'를 고르면 하나도 없다. */
+  const step = kind === "work" ? toWorkStep : (id: string) => id;
+  const boundaryTags = scope
+    ? [
+        ...(scope.flow_scope?.boundary_out ?? []).map((b) => ({
+          nodeId: step(b.from),
+          direction: "out",
+          label: "다른 묶음으로 나간다",
+          unitId: b.to_unit,
+          stepId: step(b.to),
+        })),
+        ...(scope.flow_scope?.boundary_in ?? []).map((b) => ({
+          nodeId: step(b.to),
+          direction: "in",
+          label: "다른 묶음에서 들어온다",
+          unitId: b.from_unit,
+          stepId: step(b.from),
+        })),
+      ]
+    : [];
 
   return {
     flows: [
@@ -277,8 +380,11 @@ function scr004(projectId: string, ui: UiState): State {
       { id: "work", label: "워크 플로우", state: stateOf(rows, "WF") },
     ],
     flowKind: kind,
+    scopes,
+    scopeId,
     nodes,
     edges,
+    boundaryTags,
     selectedNodeId: ui.selectedNodeId ?? null,
     exportState: ui.exportState ?? "대기",
     repoReadAt: ui.repoReadAt ?? READ_AT,
@@ -409,6 +515,150 @@ function scr007(projectId: string, ui: UiState): State {
   };
 }
 
+/** `ia.json`의 화면 항목 한 줄. 지도가 노드로 쓴다. */
+interface IaScreen extends Item {
+  menu?: string;
+  group?: string;
+  transitions?: { to: string; trigger: string }[];
+}
+
+/** 고른 화면 카드에서 나가는 길 둘(SCR-008-A04).
+ *
+ * 값만 만든다. 누르는 자리는 `screens/transitions.ts`가 같은 목록을 받아
+ * `onClick`을 끼워 넣는다. 두 곳이 같은 함수를 보므로 어긋나지 않는다. */
+export interface ScreenLink {
+  label: string;
+  internal: true;
+  /** 갈 화면. */
+  to: string;
+  /** 닿는 화면이 처음부터 들고 있을 값. */
+  carry: UiState;
+  /** 갈 수 없는 길. 화면 파일이 아직 없는 자리다. */
+  disabled?: boolean;
+  reason?: string;
+}
+
+export function screenLinksFor(projectId: string, screenId: string | null): ScreenLink[] {
+  if (!screenId) return [];
+  // 화면 파일이 아직 없으면 '화면설계서 보기'를 누를 수 없다(WF-044, POL-004).
+  const hasFile = screen(projectId, screenId) !== null;
+  return [
+    {
+      label: "화면설계서 보기",
+      internal: true,
+      to: "SCR-005",
+      carry: { screenId, selectedAreaId: null },
+      disabled: !hasFile,
+      reason: hasFile ? undefined : "아직 만들어지지 않았습니다",
+    },
+    {
+      label: "항목으로 읽기",
+      internal: true,
+      to: "SCR-003",
+      carry: { docCode: "IA", selectedItemId: screenId },
+    },
+  ];
+}
+
+/* SCR-008 정보 구조도 지도.
+ *
+ * 화면도 이동도 작업 단위도 `ia.json`에 적힌 것을 그대로 옮긴다. 수를 화면에
+ * 박아 두지 않고 파일에서 세어 보인다(REQ-020). 항목의 본문과 상위·하위 참조를
+ * 읽는 일은 문서 보기(SCR-003)가 맡고 여기서 다시 하지 않는다(POL-022). */
+function scr008(projectId: string, ui: UiState): State {
+  const ia = read<unknown>(projectId, "ia.json");
+  const list = docItems(projectId, "IA") as IaScreen[];
+  const known = new Set(list.map((s) => s.id));
+  const titleOf = (id: string) => list.find((s) => s.id === id)?.title ?? id;
+
+  const edges = list.flatMap((s) =>
+    (s.transitions ?? []).map((t) => ({
+      from: s.id,
+      to: t.to,
+      trigger: t.trigger,
+      // 대상 화면이 `items`에 없으면 화살표를 긋지 않고 끊긴 표시만 붙인다(POL-011).
+      broken: !known.has(t.to),
+    })),
+  );
+
+  const group = units(projectId);
+  const states = unitStates(projectId);
+  const unitOf = (id: string) => group.find((u) => (u.screens ?? []).includes(id)) ?? null;
+
+  // 읽지 못해서 0인 것과 실제로 0인 것을 문구로 가른다. 수를 지어내지 않는다.
+  const missing = ia === null;
+  const count = (value: number, sub: string) =>
+    missing ? { value: null, sub: "ia.json을 읽지 못했습니다" } : { value, sub };
+
+  const sel = list.find((s) => s.id === ui.selectedScreenId) ?? null;
+  const selUnit = sel ? unitOf(sel.id) : null;
+  const links = screenLinksFor(projectId, sel?.id ?? null);
+
+  return {
+    counts: [
+      { id: "screens", label: "화면", ...count(list.length, "ia.json의 items") },
+      { id: "transitions", label: "화면 간 이동", ...count(edges.length, "모든 화면의 transitions") },
+      { id: "workUnits", label: "작업 단위", ...count(group.length, "ia.json의 work_units") },
+    ],
+    screenNodes: list.map((s) => ({
+      id: s.id,
+      title: s.title,
+      menu: s.menu ?? null,
+      group: s.group ?? null,
+      unitId: unitOf(s.id)?.id ?? null,
+      broken: (s.transitions ?? []).some((t) => !known.has(t.to)),
+    })),
+    screenEdges: edges,
+    selectedScreenId: ui.selectedScreenId ?? null,
+    selectedScreenCard: sel
+      ? {
+          title: `${sel.id} ${sel.title}`,
+          meta: [
+            sel.menu ? `메뉴 ${sel.menu}` : null,
+            sel.group ? `그룹 ${sel.group}` : null,
+            selUnit ? `작업 단위 ${selUnit.id} ${selUnit.title}` : "속한 작업 단위가 없습니다",
+            links.find((l) => l.disabled)?.reason ?? null,
+            sel.description,
+          ].filter((x): x is string => typeof x === "string"),
+        }
+      : null,
+    // 한 카드에 화면 하나, 작업 단위 하나라 뒤처진 쪽을 고르지 않는다(POL-006 밖).
+    selectedScreenState: selUnit ? (states[selUnit.id] ?? "대기") : null,
+    screenLinks: links,
+    outgoingTransitions: {
+      label: "나가는 이동",
+      items: (sel?.transitions ?? []).map((t) => ({
+        id: t.to,
+        title: known.has(t.to) ? titleOf(t.to) : t.to,
+        sub: t.trigger,
+        broken: !known.has(t.to),
+      })),
+    },
+    incomingTransitions: {
+      label: "들어오는 이동",
+      items: sel
+        ? list.flatMap((s) =>
+            (s.transitions ?? [])
+              .filter((t) => t.to === sel.id)
+              .map((t) => ({ id: s.id, title: s.title, sub: t.trigger })),
+          )
+        : [],
+    },
+    workUnits: group.map((u) => ({
+      id: u.id,
+      title: u.title,
+      state: states[u.id] ?? "대기",
+      screens: (u.screens ?? []).map((id) => ({
+        id,
+        title: known.has(id) ? titleOf(id) : id,
+        broken: !known.has(id),
+      })),
+    })),
+    selectedUnitId: ui.selectedUnitId ?? null,
+    repoReadAt: ui.repoReadAt ?? READ_AT,
+  };
+}
+
 const BUILDERS: Record<string, (p: string, ui: UiState) => State> = {
   "SCR-001": scr001,
   "SCR-002": scr002,
@@ -417,6 +667,7 @@ const BUILDERS: Record<string, (p: string, ui: UiState) => State> = {
   "SCR-005": scr005,
   "SCR-006": scr006,
   "SCR-007": scr007,
+  "SCR-008": scr008,
 };
 
 /**

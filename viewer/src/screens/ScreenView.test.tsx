@@ -37,7 +37,7 @@ describe("ScreenView — 렌더러를 부르는 껍데기", () => {
     const n = loadScreen("ux-ai-studio", "SCR-001")!.areas.filter(
       (a) => !lookup(a.block.id),
     ).length;
-    expect(n).toBe(0); // 블록 스물이 영역 48개를 다 덮는다
+    expect(n).toBe(0); // SCR-001의 영역 넷은 블록이 다 있다
     expect(query.queryAllByText("블록을 그리지 못했습니다")).toHaveLength(0);
     expect(query.queryByText(/블록이 아직 없습니다/)).not.toBeInTheDocument();
   });
@@ -65,7 +65,7 @@ describe("ScreenView — 렌더러를 부르는 껍데기", () => {
 
 /* viewer/render.json이 화면마다 무엇을 그렸고 무엇을 비웠다고 적는다.
  * 그 줄이 참인지는 여기서 본다. 적은 것과 그린 것이 다르면 render.json이 거짓이다. */
-describe("render.json이 적을 것 — 화면 일곱 장을 실제로 그려 센다", () => {
+describe("render.json이 적을 것 — 화면 여덟 장을 실제로 그려 센다", () => {
   it("영역의 수와 차례가 화면 파일과 같다 (POL-014)", () => {
     for (const id of screenIds("ux-ai-studio")) {
       const { container, unmount } = at(id);
@@ -78,14 +78,29 @@ describe("render.json이 적을 것 — 화면 일곱 장을 실제로 그려 �
     }
   });
 
-  it("못 그린 영역이 한 자리도 없다 — areas_unrendered는 비어 있다", () => {
+  it("못 그린 영역은 render.json의 areas_unrendered와 글자까지 같다", () => {
+    const drawn: string[] = [];
     for (const id of screenIds("ux-ai-studio")) {
       const { container, unmount } = at(id);
-      const unrendered = [...container.querySelectorAll('[data-rendered="false"]')].map((n) =>
-        n.getAttribute("data-area-id"),
-      );
-      expect(unrendered, id).toEqual([]);
+      for (const n of container.querySelectorAll('[data-rendered="false"]')) {
+        drawn.push(n.getAttribute("data-area-id")!);
+      }
       unmount();
     }
+    // viewer/render.json의 areas_unrendered에 적은 것과 같은 셋이다.
+    // 블록이 아직 없어 못 그린 자리이고, 07 implement가 만들면 저절로 빈다.
+    expect(drawn).toEqual(["SCR-004-A08", "SCR-008-A03", "SCR-008-A06"]);
+  });
+
+  /* 한 영역이 던져도 나머지는 선다. 경계가 없으면 블록 하나가 화면을 다 가져간다. */
+  it("한 영역이 터져도 그 자리만 멈추고 나머지 영역은 그대로 선다", () => {
+    const { container } = at("SCR-008");
+    const areas = loadScreen("ux-ai-studio", "SCR-008")!.areas.map((a) => a.id);
+    const all = [...container.querySelectorAll("[data-area-id]")].map((n) =>
+      n.getAttribute("data-area-id"),
+    );
+    expect(all).toEqual(areas);
+    const standing = [...container.querySelectorAll('[data-rendered="true"]')];
+    expect(standing).toHaveLength(areas.length - 2);
   });
 });

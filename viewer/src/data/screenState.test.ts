@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { buildState } from "./screenState";
-import { screen, screenIds } from "./load";
+import { ALL_SCOPE, buildState, screenLinksFor } from "./screenState";
+import { screen, screenIds, status } from "./load";
+
+/** status.json이 적은 그 작업 단위의 화면설계서 상태. 시험이 값을 박아 두지 않는다. */
+function unitStateOfSb(id: string): string {
+  const rows = status(P).find((r) => r.doc === "SB")?.work_units ?? [];
+  return rows.find((r) => r.id === id)?.state ?? "대기";
+}
 
 /* 화면 파일의 state 키가 저장소 데이터로 채워지는지 본다.
  * 파이프라인 v2의 08 Wireframe Rendering이 하는 일이다. */
@@ -8,7 +14,7 @@ import { screen, screenIds } from "./load";
 const P = "ux-ai-studio";
 
 describe("buildState — 화면 파일의 키를 하나도 빠뜨리지 않는다", () => {
-  it("일곱 화면 모두 선언된 키를 그대로 갖는다", () => {
+  it("여덟 화면 모두 선언된 키를 그대로 갖는다", () => {
     for (const id of screenIds(P)) {
       const declared = Object.keys(screen(P, id)!.state);
       const built = buildState(P, id);
@@ -64,7 +70,7 @@ describe("buildState — 저장소에서 읽은 값만 넣는다 (POL-004)", () 
     const req = buildState(P, "SCR-003", { docCode: "REQ" }) as { items: unknown[] };
     const pol = buildState(P, "SCR-003", { docCode: "POL" }) as { items: unknown[] };
     expect(req.items).toHaveLength(21);
-    expect(pol.items).toHaveLength(21);
+    expect(pol.items).toHaveLength(22);
   });
 
   it("SCR-003의 참조는 양쪽으로 본다", () => {
@@ -78,26 +84,70 @@ describe("buildState — 저장소에서 읽은 값만 넣는다 (POL-004)", () 
   });
 
   it("SCR-004는 유저·워크 플로우를 갈아 끼운다", () => {
-    const uf = buildState(P, "SCR-004", { flowKind: "user" }) as { nodes: unknown[] };
-    const wf = buildState(P, "SCR-004", { flowKind: "work" }) as { nodes: unknown[] };
-    expect(uf.nodes).toHaveLength(42);
-    expect(wf.nodes).toHaveLength(42);
+    const uf = buildState(P, "SCR-004", { flowKind: "user", scopeId: ALL_SCOPE }) as {
+      nodes: unknown[];
+    };
+    const wf = buildState(P, "SCR-004", { flowKind: "work", scopeId: ALL_SCOPE }) as {
+      nodes: unknown[];
+    };
+    expect(uf.nodes).toHaveLength(47);
+    expect(wf.nodes).toHaveLength(47);
   });
 
-  it("SCR-004의 연결 56개가 모두 정책을 가진다", () => {
-    const s = buildState(P, "SCR-004", { flowKind: "user" }) as {
+  it("SCR-004의 연결 66개가 모두 정책을 가진다", () => {
+    const s = buildState(P, "SCR-004", { flowKind: "user", scopeId: ALL_SCOPE }) as {
       edges: { policy: string | null }[];
     };
-    expect(s.edges).toHaveLength(56);
+    expect(s.edges).toHaveLength(66);
     expect(s.edges.every((e) => e.policy)).toBe(true);
   });
 
-  it("SCR-005는 화면 일곱과 고른 화면의 영역을 읽는다", () => {
+  /* A08 범위 고르개. 묶는 규칙은 ia.json의 flow_scope가 쥐고 뷰어는 읽기만 한다. */
+  it("SCR-004의 범위 고르개는 work_units과 '전체'로 만든다", () => {
+    const s = buildState(P, "SCR-004") as {
+      scopes: { id: string; count: number | null }[];
+      scopeId: string;
+    };
+    expect(s.scopes.map((x) => x.id)).toEqual([
+      "WU-001", "WU-002", "WU-003", "WU-004", "WU-005", ALL_SCOPE,
+    ]);
+    // 기본값은 첫 묶음이다(R7). 열자마자 47단계가 펼쳐지지 않는다.
+    expect(s.scopeId).toBe("WU-001");
+    // 수는 flow_scope.counts.nodes에 적힌 값이고 뷰어가 세지 않는다(REQ-020).
+    expect(s.scopes.map((x) => x.count)).toEqual([16, 13, 8, 7, 4, 47]);
+  });
+
+  it("고른 범위의 단계와 선만 그린다. 수는 ia.json이 적은 것과 같다", () => {
+    const s = buildState(P, "SCR-004", { scopeId: "WU-001" }) as {
+      nodes: unknown[];
+      edges: unknown[];
+    };
+    expect(s.nodes).toHaveLength(16);
+    expect(s.edges).toHaveLength(16);
+  });
+
+  it("경계를 넘는 선은 지우지 않고 꼬리표로 남긴다 (R5)", () => {
+    const s = buildState(P, "SCR-004", { scopeId: "WU-001" }) as {
+      boundaryTags: { direction: string; unitId: string }[];
+    };
+    // WU-001은 나가는 선 6개, 들어오는 선 8개다.
+    expect(s.boundaryTags.filter((t) => t.direction === "out")).toHaveLength(6);
+    expect(s.boundaryTags.filter((t) => t.direction === "in")).toHaveLength(8);
+  });
+
+  it("'전체'를 고르면 꼬리표가 하나도 없다", () => {
+    const s = buildState(P, "SCR-004", { scopeId: ALL_SCOPE }) as {
+      boundaryTags: unknown[];
+    };
+    expect(s.boundaryTags).toEqual([]);
+  });
+
+  it("SCR-005는 화면 여덟과 고른 화면의 영역을 읽는다", () => {
     const s = buildState(P, "SCR-005", { screenId: "SCR-005" }) as {
       screens: unknown[];
       screenAreas: unknown[];
     };
-    expect(s.screens).toHaveLength(7);
+    expect(s.screens).toHaveLength(8);
     expect(s.screenAreas).toHaveLength(9);
   });
 
@@ -132,9 +182,100 @@ describe("buildState — 저장소에서 읽은 값만 넣는다 (POL-004)", () 
       needsFix: { items: unknown[] };
       needsReview: { items: unknown[] };
     };
-    expect(s.changes).toHaveLength(10);
+    expect(s.changes).toHaveLength(30);
     expect(s.needsFix.items.length).toBeGreaterThan(0);
     expect(s.needsReview.items.length).toBeGreaterThan(0);
+  });
+});
+
+/* SCR-008 정보 구조도 지도. 09 impl-qa가 BUILDERS에 이 화면이 없어 counts가
+ * {}로 남고 A02가 던진다고 짚은 자리다. 수는 전부 ia.json에서 세어 온다. */
+describe("buildState — SCR-008은 ia.json을 구조로 읽는다", () => {
+  it("counts는 배열이고 수는 파일에서 센 것이다 (REQ-020)", () => {
+    const s = buildState(P, "SCR-008") as {
+      counts: { id: string; value: number | null }[];
+    };
+    expect(Array.isArray(s.counts)).toBe(true);
+    expect(s.counts.map((m) => m.id)).toEqual(["screens", "transitions", "workUnits"]);
+    expect(s.counts.map((m) => m.value)).toEqual([8, 27, 5]);
+  });
+
+  it("화면 카드와 화살표를 items·transitions 그대로 만든다", () => {
+    const s = buildState(P, "SCR-008") as {
+      screenNodes: { id: string; menu: string | null; unitId: string | null }[];
+      screenEdges: { from: string; to: string; broken: boolean }[];
+    };
+    expect(s.screenNodes).toHaveLength(8);
+    expect(s.screenNodes[0]).toMatchObject({ id: "SCR-001", unitId: "WU-001" });
+    expect(s.screenEdges).toHaveLength(27);
+    // 지금 ia.json에서는 이동 전부의 대상이 실재한다.
+    expect(s.screenEdges.every((e) => !e.broken)).toBe(true);
+  });
+
+  it("고르지 않았으면 카드도 이동 목록도 비어 있다", () => {
+    const s = buildState(P, "SCR-008") as {
+      selectedScreenCard: unknown;
+      selectedScreenState: unknown;
+      screenLinks: unknown[];
+      outgoingTransitions: { items: unknown[] };
+      incomingTransitions: { items: unknown[] };
+    };
+    expect(s.selectedScreenCard).toBeNull();
+    expect(s.selectedScreenState).toBeNull();
+    expect(s.screenLinks).toEqual([]);
+    expect(s.outgoingTransitions.items).toEqual([]);
+    expect(s.incomingTransitions.items).toEqual([]);
+  });
+
+  it("화면을 고르면 카드·상태·나가는 길·양쪽 이동이 함께 선다", () => {
+    const s = buildState(P, "SCR-008", { selectedScreenId: "SCR-003" }) as {
+      selectedScreenCard: { title: string; meta: string[] };
+      selectedScreenState: string;
+      screenLinks: { label: string }[];
+      outgoingTransitions: { items: { id: string; sub: string }[] };
+      incomingTransitions: { items: { id: string }[] };
+    };
+    expect(s.selectedScreenCard.title).toContain("SCR-003");
+    expect(s.selectedScreenCard.meta.join(" ")).toContain("WU-002");
+    expect(s.selectedScreenState).toBe(
+      unitStateOfSb("WU-002"),
+    );
+    expect(s.screenLinks.map((l) => l.label)).toEqual(["화면설계서 보기", "항목으로 읽기"]);
+    // SCR-003은 나가는 이동 넷, 들어오는 이동 넷이다.
+    expect(s.outgoingTransitions.items.map((i) => i.id)).toEqual([
+      "SCR-004", "SCR-005", "SCR-002", "SCR-008",
+    ]);
+    expect(s.incomingTransitions.items.length).toBeGreaterThan(0);
+  });
+
+  it("작업 단위 묶음은 work_units 차례 그대로이고 상태는 status.json에서 읽는다", () => {
+    const s = buildState(P, "SCR-008") as {
+      workUnits: { id: string; state: string; screens: { id: string }[] }[];
+    };
+    expect(s.workUnits.map((u) => u.id)).toEqual([
+      "WU-001", "WU-002", "WU-003", "WU-004", "WU-005",
+    ]);
+    expect(s.workUnits.find((u) => u.id === "WU-005")?.screens.map((x) => x.id)).toEqual([
+      "SCR-008",
+    ]);
+    expect(s.workUnits.every((u) => typeof u.state === "string")).toBe(true);
+  });
+
+  it("나가는 길은 화면 파일이 있을 때만 누를 수 있다 (POL-004)", () => {
+    const ok = screenLinksFor(P, "SCR-003");
+    expect(ok[0].disabled).toBe(false);
+    const none = screenLinksFor(P, "SCR-999");
+    expect(none[0].disabled).toBe(true);
+    expect(none[0].reason).toBe("아직 만들어지지 않았습니다");
+    expect(screenLinksFor(P, null)).toEqual([]);
+  });
+
+  it("ia.json이 없는 프로젝트는 수를 0으로 지어내지 않는다", () => {
+    const s = buildState("없는프로젝트", "SCR-008") as {
+      counts: { value: number | null; sub: string }[];
+    };
+    expect(s.counts.map((m) => m.value)).toEqual([null, null, null]);
+    expect(s.counts[0].sub).toContain("읽지 못했습니다");
   });
 });
 

@@ -7,7 +7,7 @@ import { screen as loadScreen, screenIds, transitions } from "../data/load";
 
 /* 08의 완료 조건이다.
  *
- *   "ia.json의 이동 21건이 라우팅으로 걸려 있는가. 그 trigger를 눌러 그 화면으로
+ *   "ia.json의 이동 27건이 라우팅으로 걸려 있는가. 그 trigger를 눌러 그 화면으로
  *    가는 길이 코드에 있는가"
  *
  * 앞의 묶음은 **표가 저장소와 같은지**를, 뒤의 묶음은 **눌러서 정말 가는지**를 본다.
@@ -22,7 +22,18 @@ describe("HOPS — ia.json에 적힌 길과 글자까지 같다", () => {
 
   it("수가 같다", () => {
     expect(HOPS).toHaveLength(repo.length);
-    expect(repo).toHaveLength(21);
+    expect(repo).toHaveLength(27);
+  });
+
+  /* POL-022는 목록과 지도를 오가는 길을 한 쌍으로 두라고 한다. 들어가는 길 둘이
+   * 모두 끊겨 있던 자리라 쌍이 서는지를 따로 본다. */
+  it("목록 ↔ 지도가 한 쌍으로 선다 (POL-022)", () => {
+    const into = HOPS.filter((h) => h.to === "SCR-008");
+    expect(into.map((h) => h.from).sort()).toEqual(["SCR-002", "SCR-003"]);
+    // SCR-003의 '구조로 보기'와 짝이 되는 '항목으로 읽기'가 지도에 있다.
+    expect(
+      HOPS.some((h) => h.from === "SCR-008" && h.to === "SCR-003"),
+    ).toBe(true);
   });
 
   it("저장소의 줄이 하나도 빠지지 않는다", () => {
@@ -64,7 +75,7 @@ describe("pathTo — 라우터가 잡은 경로와 같다", () => {
     expect(pathTo(P, "SCR-005")).toBe(`/${P}/SCR-005`);
   });
 
-  it("화면 일곱 장이 모두 주소를 갖는다", () => {
+  it("화면 여덟 장이 모두 주소를 갖는다", () => {
     for (const id of screenIds(P)) expect(pathTo(P, id)).toContain(P);
   });
 });
@@ -113,9 +124,12 @@ function Where() {
   return <output data-testid="where">{loc.pathname}</output>;
 }
 
-/** 그 화면을 열고 주소를 지켜본다. 돌아온 값으로 지금 주소를 읽는다. */
-function open(screenId: string) {
-  const start = pathTo(P, screenId);
+/** 그 화면을 열고 주소를 지켜본다. 돌아온 값으로 지금 주소를 읽는다.
+ *
+ * `carry`는 **다른 화면에서 들고 들어온 것**이다. 블록이 아직 없어 화면 안에서
+ * 고를 수 없는 자리(SCR-008의 지도)를 그 화면이 이미 고른 상태로 세운다. */
+function open(screenId: string, carry?: Record<string, unknown>) {
+  const start = { pathname: pathTo(P, screenId), state: carry ?? null };
   const view = render(
     <MemoryRouter initialEntries={[start]}>
       <Where />
@@ -223,10 +237,16 @@ describe("걸린 길을 눌러 본다 — 화면이 실제로 바뀐다", () => 
     expect(v.at()).toBe(`/${P}/SCR-002`);
   });
 
-  it("SCR-006: 실패 항목의 문서 항목 ID를 누르면 문서 보기로 간다", () => {
+  /* 눌러 볼 ID는 validation.json이 그때그때 적은 것이라 글자를 박아 두지 않는다.
+   * 지금 QA-06의 문서 대상은 `SB`·`QA`이고 POL 항목은 없다. 어느 ID든 `targetOf`가
+   * 가리키는 화면으로 가면 A05의 onSelect가 제대로 걸린 것이다. */
+  it("SCR-006: 실패 항목의 문서 항목 ID를 누르면 그 ID가 가리키는 화면으로 간다", () => {
     const v = open("SCR-006");
-    fireEvent.click(v.area("SCR-006-A05").getAllByText("POL")[0]);
-    expect(v.at()).toBe(`/${P}/SCR-003`);
+    const row = v.container.querySelector('[data-area-id="SCR-006-A05"] [data-ref-id]');
+    const id = row!.getAttribute("data-ref-id")!;
+    const to = targetOf(id)!.to;
+    fireEvent.click(row!);
+    expect(v.at()).toBe(pathTo(P, to));
   });
 
   it("SCR-006: 실패 항목의 화면·작업 단위 ID를 누르면 화면설계서 뷰어로 간다", () => {
@@ -251,6 +271,56 @@ describe("걸린 길을 눌러 본다 — 화면이 실제로 바뀐다", () => 
     const v = open("SCR-007");
     fireEvent.click(query.getAllByLabelText("뒤로가기")[0]);
     expect(v.at()).toBe(`/${P}/SCR-002`);
+  });
+});
+
+/* POL-022가 한 쌍으로 두라고 한 목록 ↔ 지도. 들어가는 길 둘이 모두 끊겨 있어
+ * SCR-008이 주소를 직접 치지 않으면 닿을 수 없던 자리다. */
+describe("목록 ↔ 지도를 오간다 (POL-022)", () => {
+  it("SCR-002: 정보 구조도 단계 카드에만 '구조로 보기'가 붙고 지도로 간다", () => {
+    const v = open("SCR-002");
+    fireEvent.click(query.getByText("정보 구조도"));
+    fireEvent.click(query.getByText("구조로 보기"));
+    expect(v.at()).toBe(`/${P}/SCR-008`);
+  });
+
+  it("SCR-002: 다른 단계를 고르면 '구조로 보기'를 보이지 않는다", () => {
+    open("SCR-002");
+    fireEvent.click(query.getByText("정책서"));
+    expect(query.queryByText("구조로 보기")).not.toBeInTheDocument();
+  });
+
+  it("SCR-008: 머리의 뒤로가기로 진행 현황으로 돌아간다", () => {
+    const v = open("SCR-008");
+    fireEvent.click(query.getAllByLabelText("뒤로가기")[0]);
+    expect(v.at()).toBe(`/${P}/SCR-002`);
+  });
+
+  it("SCR-008: 고른 화면 카드의 '화면설계서 보기'로 화면설계서 뷰어에 간다", () => {
+    const v = open("SCR-008", { selectedScreenId: "SCR-003" });
+    fireEvent.click(v.area("SCR-008-A04").getByText("화면설계서 보기"));
+    expect(v.at()).toBe(`/${P}/SCR-005`);
+  });
+
+  it("SCR-008: 같은 카드의 '항목으로 읽기'로 문서 보기에 간다", () => {
+    const v = open("SCR-008", { selectedScreenId: "SCR-003" });
+    fireEvent.click(v.area("SCR-008-A04").getByText("항목으로 읽기"));
+    expect(v.at()).toBe(`/${P}/SCR-003`);
+  });
+
+  it("SCR-008: 화면을 고르지 않았으면 나가는 길이 하나도 서지 않는다", () => {
+    const v = open("SCR-008");
+    expect(v.area("SCR-008-A04").queryByText("화면설계서 보기")).not.toBeInTheDocument();
+    expect(v.area("SCR-008-A04").getByText("고른 화면이 없습니다")).toBeInTheDocument();
+  });
+
+  it("SCR-008: 이동 줄을 눌러도 화면을 떠나지 않는다. 고른 카드만 옮긴다", () => {
+    const v = open("SCR-008", { selectedScreenId: "SCR-003" });
+    fireEvent.click(
+      v.container.querySelector('[data-area-id="SCR-008-A05"] [data-ref-id="SCR-004"]')!,
+    );
+    expect(v.at()).toBe(`/${P}/SCR-008`);
+    expect(v.area("SCR-008-A04").getByText(/SCR-004/)).toBeInTheDocument();
   });
 });
 

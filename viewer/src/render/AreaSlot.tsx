@@ -1,4 +1,5 @@
 import type { Area } from "../data/load";
+import { AreaBoundary } from "./AreaBoundary";
 import { lookup } from "./blockRegistry";
 import { resolveProps, type SetState, type State } from "./resolveProps";
 import styles from "./AreaSlot.module.css";
@@ -8,6 +9,9 @@ import styles from "./AreaSlot.module.css";
  * 블록을 찾으면 그 블록을 그리고, 못 찾으면 **건너뛰지 않고** 블록 ID와 안내를
  * 보인다(SCR-005-A03의 예외). 그래서 영역의 수는 그린 쪽이든 못 그린 쪽이든
  * 화면 파일과 늘 같다.
+ *
+ * 블록이 그리다 던져도 마찬가지다. `AreaBoundary`가 그 자리에서 예외를 멈춰
+ * 세우므로 **한 영역이 죽어도 나머지 영역은 선다.**
  *
  * `chrome`이 참이면 영역 ID·블록 ID 머리와 인터랙션 버튼을 함께 보인다.
  * **미리보기(BRQ-0011)에서만 참이다.** 뷰어의 진짜 화면에서는 블록만 보인다. */
@@ -42,38 +46,48 @@ export function AreaSlot({
   const Block = lookup(area.block.id);
 
   return (
-    <section
-      className={`${chrome ? styles.slot : styles.plain} ${selected ? styles.selected : ""}`}
-      data-area-id={area.id}
-      data-block-id={area.block.id}
-      data-rendered={Block ? "true" : "false"}
-      aria-labelledby={`${area.id}-label`}
-    >
-      {chrome && (
-        <button type="button" className={styles.head} onClick={onSelect}>
-          <span className={styles.areaId}>{area.id}</span>
-          <span id={`${area.id}-label`} className={styles.title}>
-            {area.title}
-          </span>
-          <span className={styles.blockId}>{area.block.id}</span>
-        </button>
-      )}
+    <AreaBoundary areaId={area.id}>
+      {(error) => (
+        <section
+          className={`${chrome ? styles.slot : styles.plain} ${selected ? styles.selected : ""}`}
+          data-area-id={area.id}
+          data-block-id={area.block.id}
+          data-rendered={Block && !error ? "true" : "false"}
+          aria-labelledby={`${area.id}-label`}
+        >
+          {chrome && (
+            <button type="button" className={styles.head} onClick={onSelect}>
+              <span className={styles.areaId}>{area.id}</span>
+              <span id={`${area.id}-label`} className={styles.title}>
+                {area.title}
+              </span>
+              <span className={styles.blockId}>{area.block.id}</span>
+            </button>
+          )}
 
-      <div className={chrome ? styles.body : styles.bare}>
-        {Block ? (
-          <Block {...resolveProps(area.props, state, setState)} {...overrides} />
-        ) : (
-          <p className={styles.unrendered}>
-            <span className={styles.blockId}>{area.block.id}</span>
-            {unrenderedMessage}
-          </p>
-        )}
-      </div>
+          <div className={chrome ? styles.body : styles.bare}>
+            {!Block ? (
+              <p className={styles.unrendered}>
+                <span className={styles.blockId}>{area.block.id}</span>
+                {unrenderedMessage}
+              </p>
+            ) : error ? (
+              // 고치지 않는다. 무엇이 어디서 터졌는지 적고 넘긴다(POL-004).
+              <p className={styles.unrendered}>
+                <span className={styles.blockId}>{area.block.id}</span>
+                블록이 그리다 멈췄습니다 — {error.message}
+              </p>
+            ) : (
+              <Block {...resolveProps(area.props, state, setState)} {...overrides} />
+            )}
+          </div>
 
-      {chrome && area.interactions.length > 0 && (
-        <Interactions area={area} state={state} setState={setState} />
+          {chrome && area.interactions.length > 0 && (
+            <Interactions area={area} state={state} setState={setState} />
+          )}
+        </section>
       )}
-    </section>
+    </AreaBoundary>
   );
 }
 
