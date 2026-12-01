@@ -11,53 +11,54 @@
     },
     {
       "doc": "POL",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 12
     },
     {
       "doc": "UF",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-30",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 25
     },
     {
       "doc": "WF",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-30",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 25
     },
     {
       "doc": "IA",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-30",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 25
     },
     {
       "doc": "QA",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 12
     },
     {
       "doc": "SB",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-11-27",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 12,
       "work_units": [
         {
           "id": "WU-001",
           "title": "프로젝트와 진행 현황",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-11-27",
-          "pr": 12
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
+          "pr": 12,
+          "note": "QA-04 실패. SCR-002 → SCR-008 이동의 보내는 쪽이 화면에 없어 내렸습니다."
         },
         {
           "id": "WU-002",
@@ -83,6 +84,15 @@
           "approved_by": "luckyjayden",
           "approved_at": "2026-11-27",
           "pr": 12
+        },
+        {
+          "id": "WU-005",
+          "title": "정보 구조도 지도",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
+          "pr": null,
+          "note": "정보 구조도 0.5.0이 SCR-008을 담으려 새로 세운 묶음입니다."
         }
       ]
     },
