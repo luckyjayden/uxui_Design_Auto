@@ -945,6 +945,34 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "QA-02의 남은 자리를 닫았습니다. SCR-003-A02 디스크립션 6번의 갈래 표기를 POL-004에서 POL-022로 바로잡았습니다. policies는 손대지 않았습니다(POL-022가 이미 있었음). POL-004를 거두지 않은 것은 그 정책이 이 영역의 다른 일(문서 파일에서 만든다, 비어 있음 탭)의 근거이고 어긋난 것은 갈래 하나의 번호뿐이기 때문입니다. STORYBOARD에는 바로잡을 어긋남이 없어(0.8.2부터 POL-022로 적고 있었음) 판만 0.8.3 → 0.8.4로 올리고 기록했습니다. 영역 → 정책 연결 150개 그대로."
+    },
+    {
+      "run_id": "RUN-041",
+      "agent": "qa",
+      "started_at": "2026-12-01T16:08:00+09:00",
+      "finished_at": "2026-12-01T16:25:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/requirements.json",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/workflow.json",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/screens/",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/_meta/status.json",
+        "projects/ux-ai-studio/_meta/changes.json",
+        "reference/uxui-registry-mock/blocks/",
+        "docs/data/policies.json",
+        "viewer/blocks.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/QA-REPORT.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "QA-02를 닫으러 돈 screen 두 바퀴(RUN-039 WU-001, RUN-040 WU-002) 뒤의 재판정입니다. 통과 6 · 실패 1 (0.5.0은 5/2). QA-02가 닫혔고 QA-05는 부분 일치를 버리고 완전 일치로만 봐도 유지됩니다(짝 150, 예외 의무 243, 빠진 것 0). 남은 것은 QA-06 하나이고 owner는 총괄입니다. 지적 넷 가운데 총괄이 바로 닫을 수 있는 둘을 닫았습니다 — changes.json에 CHG-029·CHG-030을 더하고(0.4.0 → 0.5.0), status.json의 QA 줄에서 승인 세 필드를 비웠습니다. 남은 둘(WU-001·WU-002 재승인, POL-021)은 사람이 PR을 병합해야 닫힙니다. 규칙 밖 알림으로 STORYBOARD 1586행의 POL-003이 실제로는 POL-016이라는 지적을 받았는데, 그 자리는 승인된 WU-003이라 작업 단위를 다시 열어야 고칠 수 있어 넘겨 둡니다."
     }
   ]
 }
