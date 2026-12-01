@@ -1,12 +1,15 @@
 {
   "doc": "UI",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "figma": {
     "file_key": "6sNGJRUgMlVSCDuym6e08z",
     "file_name": "UX AI Studio 블록",
     "page": "block",
-    "synced_at": "2026-11-27",
-    "url": "https://www.figma.com/design/6sNGJRUgMlVSCDuym6e08z/?node-id=1-2"
+    "synced_at": "2026-12-01",
+    "url": "https://www.figma.com/design/6sNGJRUgMlVSCDuym6e08z/?node-id=1-2",
+    "sections": [
+      "05 Blocks · SCR-008 · 추가 요청 19:1027 — BRQ-0020이 선 자리. BRQ-0017·BRQ-0018도 같은 섹션에 있다"
+    ]
   },
   "note": "뷰어가 쓰는 블록의 목록이다. 데이터 규격 5절이 예고한 blocks.json이며 파이프라인 v2의 07 UI Implementation이 한 줄씩 채운다. 1차는 레지스트리를 기다리지 않고 뷰어가 직접 만든다(DEV 8절). path·props·block_id·version을 적어 두면 나중에 레지스트리의 코드 연결 정보로 그대로 올라간다.",
   "items": [
@@ -557,6 +560,33 @@
       "note": "**MVP 밖이라 만들지 않고 자리만 메웠다.** 열린 PR의 실시간 조회를 미뤘고(DRM 2절) 조회가 없으면 다음 쪽을 불러올 일도 없다. Figma에도 이 블록이 없다. 화면설계서는 고치지 않았다. 자리를 비우지 않고 왜 비었는지 보인다.",
       "origin": "ai",
       "updated_at": "2026-11-27"
+    },
+    {
+      "block_id": "BRQ-0020",
+      "name": "범위 고르개",
+      "version": "0.2.0",
+      "range": "^0",
+      "source": "request",
+      "state": "검토 필요",
+      "component": "ScopePicker",
+      "path": "viewer/src/blocks/ScopePicker/ScopePicker.tsx",
+      "figma_node": "19:1056",
+      "props": [
+        "scopes",
+        "activeScopeId",
+        "onScopeChange",
+        "showCounts",
+        "emptyMessage",
+        "errorPath",
+        "errorKind"
+      ],
+      "areas": [
+        "SCR-004-A08"
+      ],
+      "assets": [],
+      "note": "작업 단위 묶음과 '전체'를 한 줄에 늘어놓고 **보는 범위**를 바꾼다. 거르는 블록이 아니라 SCR-004-A01의 '다이어그램을 거르는 검색을 두지 않는다'와 어긋나지 않는다 — 검색 칸도 조건도 두지 않았다. 묶음·수·차례를 만들지 않고 `ia.json`의 `work_units`에서 읽혀 넘어온 것을 그대로 늘어놓는다(REQ-020, R8). '전체'는 선택지로 남긴다(R7). Figma의 state는 Default 19:1028 · Empty 19:1049이고 Base/ScopeChip 18:1057(Default 18:1051 · Active 18:1054)을 함께 만들었다. **`errorPath`·`errorKind` 둘은 설계 props에 없는 제안이다.** SCR-004-A08의 예외 6번(\"`ia.json`을 읽지 못하면 '읽지 못했습니다'와 파일 경로를 보인다\")과 4번(\"JSON이 깨져 있으면 '읽을 수 없습니다'\")을 담을 자리가 props 다섯에 없다. BLK-0001의 `onSearch`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 08이 아직 넘기지 않으므로 지금은 비어 있다. **0.2.0은 보이는 모양만 시안(19:1028 · 19:1049)에 맞춘 판이다.** 받는 prop도 예외 처리도 그대로다. 고친 것은 여섯이다. ① '보는 범위'를 aria-label에서 꺼내 칩 왼쪽의 보이는 글자로 두고 radiogroup은 aria-labelledby로 그 글자를 가리킨다. ② 빈 상태의 차례를 '보는 범위' → 빈 안내 → '전체' 칩으로 바꿨다. ③ '전체' 칩 앞에 1 × 20의 세로 구분선(border/default)을 뒀다. ④ 띠의 좌우 여백을 24에서 16으로, 사이 간격을 12에서 8로 줄여 높이 48을 맞추고 시안에 없는 아래 테두리를 지웠다. ⑤ Base/ScopeChip을 알약 꼴(radius/full, 높이 32)로 바꾸고 이름을 text/primary, 수를 text/secondary로 고쳤다(고른 칩의 수는 흰색 70%). ⑥ 수의 글꼴을 고정폭에서 본문 글꼴로 바꿨다 — Figma의 type/code/s가 Pretendard Regular 12다. ④의 아래 테두리와 ⑥은 시안 그림에 비추어 지운 것이라 사람이 보고 되돌릴 수 있다.",
+      "origin": "ai",
+      "updated_at": "2026-12-01"
     }
   ],
   "pending": [],
@@ -610,12 +640,18 @@
         "figma_node": "9:793",
         "path": "viewer/src/base/FlowNode/FlowNode.tsx",
         "note": "플로우 단계 노드. 유형을 글자로도 적는다."
+      },
+      {
+        "name": "ScopeChip",
+        "figma_node": "18:1057",
+        "path": "viewer/src/base/ScopeChip/ScopeChip.tsx",
+        "note": "보는 범위 칩. State=Default 18:1051 · State=Active 18:1054. 고른 것을 색만이 아니라 aria-checked로도 알린다. 수는 받은 값을 그대로 보이고 세지 않는다. 모양은 시안대로 알약 꼴이다 — radius/full, 높이 32, 좌우 space/12. 이름은 text/primary, 수는 text/secondary이고 고른 칩에서는 흰색과 흰색 70%다."
       }
     ]
   },
   "coverage": {
-    "areas": 48,
-    "rendered": 48,
-    "note": "영역 48개가 모두 블록으로 그려진다. BLK-0013은 MVP 밖이라 자리만 메웠다."
+    "areas": 57,
+    "rendered": 55,
+    "note": "화면 여덟 장의 영역 57개 가운데 55개가 블록을 가졌다. 남은 둘은 BRQ-0017(SCR-008-A03)·BRQ-0018(SCR-008-A06)이고 다음 차례다. 0.3.0이 48 / 48로 적고 있던 것은 SCR-008 여덟 영역과 SCR-004-A08을 세지 않은 수다(IQ-08). **여기의 rendered는 blocks.json이 블록을 가진 영역의 수다.** 화면에 실제로 서는지는 `src/render/blockRegistry.ts`가 쥐고 있고 그것은 08 render의 몫이라 이 판에서 건드리지 않았다. BLK-0013은 MVP 밖이라 자리만 메웠다."
   }
 }

@@ -8,7 +8,10 @@
  *
  * A-0에서는 레지스트리 목업의 토큰 *이름*만 있고 값이 없어 임시로 지어냈다.
  * 이제 실제 값으로 바꿨다. 늘어난 것은 icon·inverse·disabled·border-strong과
- * 상태 색의 subtle 짝, 그리고 space-4·radius-4·type/label/m이다. */
+ * 상태 색의 subtle 짝, 그리고 space-4·radius-4·type/label/m이다.
+ *
+ * 2026-12-01에 radius-full을 더했다. BRQ-0020의 시안 그림에서 Base/ScopeChip이
+ * 알약 꼴이고 Figma의 토큰 이름이 radius/full(999)이라 그대로 받았다. */
 
 :root {
   /* ---- color ---- */
@@ -53,6 +56,8 @@
 
   /* ---- radius ---- */
   --radius-4: 4px;
+  /* radius/full. 알약 꼴의 모서리다. Base/ScopeChip 18:1057이 쓴다. */
+  --radius-full: 999px;
 
   /* ---- typography ---- */
   --font-sans: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", system-ui,

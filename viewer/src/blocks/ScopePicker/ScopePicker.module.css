@@ -1,0 +1,71 @@
+/* Figma node 19:1056. 칩을 한 줄에 늘어놓는다. 층이 없다.
+ * A02 플로우 고르개(BLK-0020 탭 띠) 옆에 나란히 놓이므로 탭 꼴을 쓰지 않는다.
+ *
+ * 값은 시안 그림에서 쟀다 (state=Default 19:1028 · state=Empty 19:1049).
+ *   띠 높이 48 = 칩 32 + 위아래 space/8
+ *   좌우 안쪽 여백 16, 사이 간격 8 (레이블↔칩, 칩↔칩, 칩↔구분선 모두 8)
+ *   바탕은 흰색(bg/surface)이고 둘레의 #fafafa는 Figma 쪽 캔버스(bg/canvas)다
+ */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-bg-surface);
+  overflow-x: auto;
+}
+
+/* '보는 범위'. 시안은 이 글자를 숨기지 않고 칩 왼쪽에 둔다.
+ * 숨은 레이블이 아니므로 radiogroup은 aria-labelledby로 이 글자를 가리킨다. */
+.label {
+  flex-shrink: 0;
+  font-size: var(--type-label-m-size);
+  font-weight: var(--type-label-m-weight);
+  line-height: var(--type-label-m-line);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* '전체' 앞의 얇은 세로 금. 시안에서 1 × 20이고 색은 border/default다.
+ * 20은 토큰이 아니라 시안이 정한 금의 길이다 (칩 32보다 짧다). */
+.divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-default);
+}
+
+/* state=Empty 19:1049. 묶음이 하나도 없을 때.
+ * 시안에서 레이블과 같은 회색(text/secondary)이고 '전체' 칩 앞에 선다. */
+.empty {
+  flex-shrink: 0;
+  font-size: var(--type-caption-s-size);
+  line-height: var(--type-caption-s-line);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ia.json을 읽지 못했을 때. 파일 경로를 함께 적는다.
+ * 시안에 이 상태의 그림은 없다. 예외 4·6번이 적은 문구를 보이는 자리다. */
+.failed {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--type-caption-s-size);
+  line-height: var(--type-caption-s-line);
+  color: var(--color-status-danger);
+  white-space: nowrap;
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: var(--type-code-s-size);
+  line-height: var(--type-code-s-line);
+}
