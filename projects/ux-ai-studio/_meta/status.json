@@ -14,60 +14,60 @@
       "state": "승인",
       "approved_by": "luckyjayden",
       "approved_at": "2026-12-01",
-      "pr": 28
+      "pr": 30
     },
     {
       "doc": "UF",
       "state": "승인",
       "approved_by": "luckyjayden",
       "approved_at": "2026-12-01",
-      "pr": 28
+      "pr": 30
     },
     {
       "doc": "WF",
       "state": "승인",
       "approved_by": "luckyjayden",
       "approved_at": "2026-12-01",
-      "pr": 28
+      "pr": 30
     },
     {
       "doc": "IA",
       "state": "승인",
       "approved_by": "luckyjayden",
       "approved_at": "2026-12-01",
-      "pr": 28
+      "pr": 30
     },
     {
       "doc": "QA",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 28,
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 30,
       "note": "PR #28 병합으로 0.5.0이 2026-12-01에 승인됐으나 QA-02를 고친 뒤 0.6.0으로 재판정해 다시 내려왔습니다. 승인 세 필드를 비운 것은 QA-06 ③의 지적을 따른 것입니다."
     },
     {
       "doc": "SB",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 28,
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-01",
+      "pr": 30,
       "work_units": [
         {
           "id": "WU-001",
           "title": "프로젝트와 진행 현황",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 28,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-01",
+          "pr": 30,
           "note": "QA-02 실패. SCR-002-A05의 디스크립션이 아직 POL-004라고 적어 플로우와 말이 갈립니다. PR #28 병합으로 2026-12-01에 승인됐으나 사람이 고치려고 다시 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-002",
           "title": "문서와 플로우 보기",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 28,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-01",
+          "pr": 30,
           "note": "QA-02 실패. SCR-003-A02의 디스크립션이 아직 POL-004라고 적습니다. 이 영역은 policies에 POL-022가 이미 있어 한 줄만 고치면 됩니다. PR #28 병합으로 2026-12-01에 승인됐으나 사람이 고치려고 다시 내렸습니다(PR #27 전례)."
         },
         {
