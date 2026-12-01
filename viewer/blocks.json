@@ -1,6 +1,6 @@
 {
   "doc": "UI",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "figma": {
     "file_key": "6sNGJRUgMlVSCDuym6e08z",
     "file_name": "UX AI Studio 블록",
@@ -8,7 +8,7 @@
     "synced_at": "2026-12-01",
     "url": "https://www.figma.com/design/6sNGJRUgMlVSCDuym6e08z/?node-id=1-2",
     "sections": [
-      "05 Blocks · SCR-008 · 추가 요청 19:1027 — BRQ-0020이 선 자리. BRQ-0017·BRQ-0018도 같은 섹션에 있다"
+      "05 Blocks · SCR-008 · 추가 요청 19:1027 — BRQ-0020·BRQ-0018이 선 자리. BRQ-0017도 같은 섹션에 있다"
     ]
   },
   "note": "뷰어가 쓰는 블록의 목록이다. 데이터 규격 5절이 예고한 blocks.json이며 파이프라인 v2의 07 UI Implementation이 한 줄씩 채운다. 1차는 레지스트리를 기다리지 않고 뷰어가 직접 만든다(DEV 8절). path·props·block_id·version을 적어 두면 나중에 레지스트리의 코드 연결 정보로 그대로 올라간다.",
@@ -587,6 +587,36 @@
       "note": "작업 단위 묶음과 '전체'를 한 줄에 늘어놓고 **보는 범위**를 바꾼다. 거르는 블록이 아니라 SCR-004-A01의 '다이어그램을 거르는 검색을 두지 않는다'와 어긋나지 않는다 — 검색 칸도 조건도 두지 않았다. 묶음·수·차례를 만들지 않고 `ia.json`의 `work_units`에서 읽혀 넘어온 것을 그대로 늘어놓는다(REQ-020, R8). '전체'는 선택지로 남긴다(R7). Figma의 state는 Default 19:1028 · Empty 19:1049이고 Base/ScopeChip 18:1057(Default 18:1051 · Active 18:1054)을 함께 만들었다. **`errorPath`·`errorKind` 둘은 설계 props에 없는 제안이다.** SCR-004-A08의 예외 6번(\"`ia.json`을 읽지 못하면 '읽지 못했습니다'와 파일 경로를 보인다\")과 4번(\"JSON이 깨져 있으면 '읽을 수 없습니다'\")을 담을 자리가 props 다섯에 없다. BLK-0001의 `onSearch`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 08이 아직 넘기지 않으므로 지금은 비어 있다. **0.2.0은 보이는 모양만 시안(19:1028 · 19:1049)에 맞춘 판이다.** 받는 prop도 예외 처리도 그대로다. 고친 것은 여섯이다. ① '보는 범위'를 aria-label에서 꺼내 칩 왼쪽의 보이는 글자로 두고 radiogroup은 aria-labelledby로 그 글자를 가리킨다. ② 빈 상태의 차례를 '보는 범위' → 빈 안내 → '전체' 칩으로 바꿨다. ③ '전체' 칩 앞에 1 × 20의 세로 구분선(border/default)을 뒀다. ④ 띠의 좌우 여백을 24에서 16으로, 사이 간격을 12에서 8로 줄여 높이 48을 맞추고 시안에 없는 아래 테두리를 지웠다. ⑤ Base/ScopeChip을 알약 꼴(radius/full, 높이 32)로 바꾸고 이름을 text/primary, 수를 text/secondary로 고쳤다(고른 칩의 수는 흰색 70%). ⑥ 수의 글꼴을 고정폭에서 본문 글꼴로 바꿨다 — Figma의 type/code/s가 Pretendard Regular 12다. ④의 아래 테두리와 ⑥은 시안 그림에 비추어 지운 것이라 사람이 보고 되돌릴 수 있다.",
       "origin": "ai",
       "updated_at": "2026-12-01"
+    },
+    {
+      "block_id": "BRQ-0018",
+      "name": "작업 단위 묶음 목록",
+      "version": "0.1.0",
+      "range": "^0",
+      "source": "request",
+      "state": "검토 필요",
+      "component": "WorkUnitList",
+      "path": "viewer/src/blocks/WorkUnitList/WorkUnitList.tsx",
+      "figma_node": "19:1183",
+      "props": [
+        "units",
+        "selectedUnitId",
+        "onSelectUnit",
+        "onSelectScreen",
+        "onOpenFlow",
+        "showStatus",
+        "emptyMessage",
+        "selectedScreenId"
+      ],
+      "areas": [
+        "SCR-008-A06"
+      ],
+      "assets": [
+        "chevron-right-dark.svg"
+      ],
+      "note": "묶음 머리와 **그 아래 속한 화면**을 두 층으로 세로로 편다. 머리에는 작업 단위 ID 배지·이름·상태 배지가 서고 그 아래에 속한 화면 칩, 맨 아래에 '이 묶음의 유저 플로우 보기'가 한 줄 선다. **누르는 자리가 셋이고 하는 일이 다 다르다** — 머리는 `onSelectUnit`(지도의 강조가 바뀐다), 화면 칩은 `onSelectScreen`(지도에서 그 카드를 고른 것과 같아진다. 화면을 옮기지 않는다), 플로우 줄은 `onOpenFlow`(SCR-004로 간다. 범위는 묶음 ID를 그대로 넘기고 뷰어가 다시 가르지 않는다. WF-045·POL-012)다. 셋이 중첩되지 않게 형제 버튼으로 두었다. 묶음도 화면도 수도 차례도 만들지 않고 `ia.json`의 `work_units`에서 읽혀 넘어온 것을 그대로 늘어놓는다(REQ-020, POL-004, POL-009). 상태 배지는 `_meta/status.json`의 `work_units`에서 온 값을 POL-005의 다섯 값으로 보이고, **묶음 한 줄에 작업 단위 하나라 POL-006의 '뒤처진 쪽' 규칙은 걸지 않는다**(A06 디스크립션 3번). 다섯 값 밖이면 Base/Badge의 '알 수 없음' 꼴(점선)로 구분한다. Figma의 state는 Default 19:1058 · Empty 19:1180이고 Base/ScreenChip 18:1066(Default 18:1058 · Selected 18:1062)을 함께 만들었다. **`selectedScreenId`는 설계 props에 없는 제안이다.** A06의 인터랙션 2번(\"지도에서 그 화면 카드를 고른 것과 같게 둔다\")과 시안의 Selected 칩을 받을 자리가 props 일곱에 없다. 내보내는 `onSelectScreen`은 있는데 들어오는 자리가 없다. BLK-0001의 `onSearch`, BRQ-0020의 `errorPath`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 08이 아직 넘기지 않으므로 지금은 null이다. 모양은 시안을 픽셀로 재어 맞췄다. 묶음 줄의 안쪽 높이 124(= 12 + 머리 21.4 + 8 + 칩 줄 29 + 12 + 플로우 줄 26.2 + 16), 좌우 여백 16, 묶음마다 아래 금 1px, 고른 줄은 bg/selected에 왼쪽 2px 먹색 금이 서서 안쪽이 2px 밀린다. 빈 상태는 위아래 space/24에 body/m 14 · text/secondary다. **'이 묶음의 유저 플로우 보기' 줄이 13px Regular인데 tokens.css에 13 Regular 토큰이 없다.** 이름을 지어내지 않고 label/m의 크기·줄높이에 body/m의 굵기를 맞춰 쓰고 까닭을 CSS에 적었다. 같은 줄의 화살표가 icon/default 색이라 `chevron-right-dark.svg`를 더했다 — 있던 오른쪽 셰브론 둘은 #8A8A8A·#9A5B00이다.",
+      "origin": "ai",
+      "updated_at": "2026-12-01"
     }
   ],
   "pending": [],
@@ -646,12 +676,18 @@
         "figma_node": "18:1057",
         "path": "viewer/src/base/ScopeChip/ScopeChip.tsx",
         "note": "보는 범위 칩. State=Default 18:1051 · State=Active 18:1054. 고른 것을 색만이 아니라 aria-checked로도 알린다. 수는 받은 값을 그대로 보이고 세지 않는다. 모양은 시안대로 알약 꼴이다 — radius/full, 높이 32, 좌우 space/12. 이름은 text/primary, 수는 text/secondary이고 고른 칩에서는 흰색과 흰색 70%다."
+      },
+      {
+        "name": "ScreenChip",
+        "figma_node": "18:1066",
+        "path": "viewer/src/base/ScreenChip/ScreenChip.tsx",
+        "note": "묶음에 속한 화면 칩. State=Default 18:1058 · State=Selected 18:1062. 안에 Base/IdTag를 그대로 쓴다. 누르면 지도에서 그 카드를 고른 것과 같아질 뿐 화면을 옮기지 않아 링크가 아니라 버튼이고, 고른 것을 색만이 아니라 aria-pressed로도 알린다. 모양은 시안대로 radius/4(알약이 아니다), 높이 29, 좌우 space/8, 이름은 type/caption/s 12 · text/primary다. 끊긴 참조는 IdTag의 broken으로 보인다(POL-011)."
       }
     ]
   },
   "coverage": {
     "areas": 57,
-    "rendered": 55,
-    "note": "화면 여덟 장의 영역 57개 가운데 55개가 블록을 가졌다. 남은 둘은 BRQ-0017(SCR-008-A03)·BRQ-0018(SCR-008-A06)이고 다음 차례다. 0.3.0이 48 / 48로 적고 있던 것은 SCR-008 여덟 영역과 SCR-004-A08을 세지 않은 수다(IQ-08). **여기의 rendered는 blocks.json이 블록을 가진 영역의 수다.** 화면에 실제로 서는지는 `src/render/blockRegistry.ts`가 쥐고 있고 그것은 08 render의 몫이라 이 판에서 건드리지 않았다. BLK-0013은 MVP 밖이라 자리만 메웠다."
+    "rendered": 56,
+    "note": "화면 여덟 장의 영역 57개 가운데 56개가 블록을 가졌다. 남은 하나는 BRQ-0017(SCR-008-A03)이고 다음 차례다. 0.3.0이 48 / 48로 적고 있던 것은 SCR-008 여덟 영역과 SCR-004-A08을 세지 않은 수다(IQ-08). **여기의 rendered는 blocks.json이 블록을 가진 영역의 수다.** 화면에 실제로 서는지는 `src/render/blockRegistry.ts`가 쥐고 있고 그것은 08 render의 몫이라 이 판에서 건드리지 않았다. BLK-0013은 MVP 밖이라 자리만 메웠다."
   }
 }

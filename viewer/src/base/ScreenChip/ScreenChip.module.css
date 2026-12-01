@@ -1,0 +1,53 @@
+/* Figma node 18:1066. State=Default 18:1058 — 흰 바탕에 옅은 테두리.
+ * State=Selected 18:1062 — bg/selected 바탕에 먹색 테두리.
+ *
+ * 값은 시안 그림(base-ScreenChip 18:1066, Block/WorkUnitList 19:1183)에서 쟀다.
+ *   모서리는 radius/4다. 알약 꼴이 아니다 — Base/ScopeChip과 다른 점이다
+ *   높이 29는 테두리 1 + 위아래 space/4 + IdTag 19.4로 저절로 나오는 값이라
+ *   따로 박지 않는다 (시안의 칩도 24..52로 29였다)
+ *   좌우 안쪽 여백 space/8, ID와 이름 사이 space/8
+ *   이름은 type/caption/s 12이고 색은 text/primary다. 흐리지 않다
+ *     — 시안에서 가장 짙은 점이 (54,54,54)라 text/secondary(#5c5c5c)일 수 없다
+ *   고른 칩 안의 IdTag도 바탕이 bg/subtle 그대로다. 색을 바꾸지 않는다
+ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-shrink: 0;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-4);
+  background: var(--color-bg-surface);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-bg-subtle);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 1px;
+}
+
+/* State=Selected 18:1062. 색만이 아니라 aria-pressed로도 고른 것을 알린다. */
+.selected {
+  background: var(--color-bg-selected);
+  border-color: var(--color-border-strong);
+}
+
+.selected:hover {
+  background: var(--color-bg-selected);
+}
+
+.title {
+  font-size: var(--type-caption-s-size);
+  font-weight: var(--type-caption-s-weight);
+  line-height: var(--type-caption-s-line);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}

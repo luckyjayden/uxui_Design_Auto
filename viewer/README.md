@@ -214,7 +214,7 @@ UF-012, UF-025 → UF-006 등 일곱 개) 깊이를 완화로만 재면 같은 �
 영역의 수를 화면 파일과 같게 유지하는 것(POL-014, QA-04)과 부딪히는 자리라
 설계에서 정해야 합니다.
 
-## A-2에서 설계와 부딪힌 것 셋
+## 설계와 부딪힌 것 일곱
 
 구현하면서 드러났습니다. **고치지 않고 적어 둡니다.** 어느 쪽을 고칠지는 사람이
 정할 일입니다.
@@ -292,6 +292,41 @@ BRQ-0020 0.2.0은 보이는 모양을 시안(`19:1028`·`19:1049`)에 맞춘 판
   `16`·`47`은 본문 글꼴입니다. Figma의 `type/code/s`도 `Pretendard
   Regular 12`라 글꼴 지정을 뺐습니다. ID 태그 쪽 고정폭은 그대로입니다.
 
+### 6. 작업 단위 묶음 목록이 **고른 화면**을 담을 자리가 없습니다
+
+`SCR-008-A06`(BRQ-0018)의 인터랙션 2번이 이렇게 적었습니다.
+
+> 묶음의 화면 배지를 누르면 **지도에서 그 화면 카드를 고른 것과 같게 두고**
+> A04·A05를 그 화면의 것으로 바꾼다
+
+시안(`19:1058`)도 묶음 안의 화면 칩 하나를 `Base/ScreenChip`의
+`State=Selected`(`18:1062`)로 그립니다. 그런데 그 영역의 `props`는
+`units`·`selectedUnitId`·`onSelectUnit`·`onSelectScreen`·`onOpenFlow`·
+`showStatus`·`emptyMessage` 일곱뿐이라 **무엇이 고른 화면인지 받을 자리가
+없습니다.** 내보내는 `onSelectScreen`은 있는데 들어오는 자리가 없습니다.
+
+`selectedScreenId`를 **제안으로 더해** 구현했습니다. `onSearch`,
+BRQ-0020의 `errorPath`·`errorKind`와 같은 꼴입니다. 08 `render`가 아직
+넘기지 않아 지금은 null이고 어느 칩도 고른 꼴이 되지 않습니다. 값은
+`src/data/screenState.ts`의 `scr008`이 이미 `selectedScreenId`로 세워 두고
+있어 **설계에 prop 한 줄만 더하면 그대로 이어집니다**(POL-026).
+
+### 7. 13px Regular에 짝이 되는 타이포 토큰이 없습니다
+
+BRQ-0018 시안의 **'이 묶음의 유저 플로우 보기'** 줄은 13px Regular입니다.
+같은 글자 `로`를 묶음 이름 줄과 나란히 놓고 견주니 굵기가 다르고, 글자
+폭으로 잰 크기는 둘 다 13이었습니다. 그런데 `tokens.css`의 13px은
+`type/label/m` 하나뿐이고 그것은 **Medium**입니다.
+
+이름을 지어내지 않았습니다. `label/m`의 크기·줄높이에 `body/m`의 굵기를
+맞춰 쓰고 까닭을 CSS에 적었습니다. Figma에 `type/body/s`처럼 13 Regular인
+토큰이 따로 있다면 그 이름을 그대로 받아야 합니다. 사람이 Figma에서 보고
+정해 주십시오.
+
+같은 줄의 화살표도 `icon/default`(`#1a1a1a`) 셰브론인데 `src/assets/icons/`의
+오른쪽 셰브론 둘이 각각 `#8A8A8A`·`#9A5B00`이라 쓸 수 없었습니다.
+`chevron-right-dark.svg`를 같은 path로 더했습니다.
+
 ## 토큰
 
 `src/tokens/tokens.css`가 **Figma의 변수를 그대로 받습니다.** Figma 쪽 이름이
@@ -331,7 +366,7 @@ Vite가 작은 SVG를 data URI로 인라인하므로 빌드 결과에 파일 이
 src/
 ├── tokens/     레지스트리 토큰 → CSS 변수
 ├── data/       저장소를 읽는 유일한 통로
-├── base/       블록이 쓰는 화면 요소 (Badge · IdTag · SectionHeader · RefRow)
+├── base/       블록이 쓰는 화면 요소 (Badge · IdTag · SectionHeader · RefRow · ScopeChip · ScreenChip)
 ├── blocks/     블록 컴포넌트
 ├── render/     영역 렌더러 (A-1)
 │   ├── blockRegistry.ts  블록 ID → 컴포넌트. 블록을 찾는 유일한 자리

@@ -1044,6 +1044,31 @@
       "attempt": 2,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "범위 고르개입니다. 설계가 Figma의 새 섹션 '05 Blocks · SCR-008 · 추가 요청'(19:1027)에 섰습니다. Block/ScopePicker 19:1056. 08(RUN-042)이 값을 이미 세워 두었고 컴포넌트만 없어 SCR-004-A08이 못 그려졌습니다. 08은 아직 열린 채입니다. attempt 1은 게이트 실패가 아니라 서브에이전트가 Figma에 닿지 못해(ToolSearch와 mcp__claude_ai_Figma__* 가 꺼져 있음) 시안을 보지 못한 채 저장소 안의 것만으로 만든 것입니다. 총괄이 맞대어 보니 '보는 범위' 레이블이 화면에 안 보이고, 빈 상태의 차례가 시안과 반대이며, '전체' 앞 구분선이 없었습니다. 총괄이 시안 그림을 스크래치패드에 내려 주고 토큰 이름을 뽑아 넘긴 뒤 attempt 2로 다시 불렀습니다. attempt 2는 총괄이 내려 준 시안 PNG를 Read로 직접 보고 픽셀을 재어 맞췄습니다. 총괄이 짚은 셋(보이는 레이블·빈 상태 차례·구분선) 밖에 일곱을 더 찾았습니다 — 알약 꼴, 칩 높이 32, 글자색 둘, 빈 안내 색, 띠 여백 16/8, 아래 테두리 없음, 칩의 수 글꼴. radius-full 토큰이 없어 Figma의 radius/full을 그대로 더했습니다. 시안에 없어 지운 둘은 사람이 되돌릴 수 있게 README에 남겼습니다. 총괄이 검산해 게이트 통과, 239 통과/0 실패, build 통과, 경계 위반 0건을 확인했습니다."
+    },
+    {
+      "run_id": "RUN-044",
+      "agent": "implement",
+      "block": "BRQ-0018",
+      "started_at": "2026-12-01T17:55:00+09:00",
+      "finished_at": "2026-12-01T18:20:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "viewer/src/data/screenState.ts",
+        "viewer/src/base/Badge/",
+        "viewer/src/tokens/tokens.css",
+        "스크래치패드의 Figma 시안 PNG 세 장 (19:1058 · 19:1180 · 18:1066)"
+      ],
+      "wrote": [
+        "viewer/src/blocks/WorkUnitList/",
+        "viewer/src/base/ScreenChip/",
+        "viewer/src/assets/icons/chevron-right-dark.svg",
+        "viewer/blocks.json",
+        "viewer/README.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "작업 단위 묶음 목록입니다(2/3). Block/WorkUnitList 19:1183. 베이스 Base/ScreenChip 18:1066도 코드에 없어 함께 만듭니다. BRQ-0020에서 통한 방법대로 총괄이 시안 PNG를 스크래치패드에 내려 주고 토큰을 뽑아 넘깁니다. 08(RUN-042)은 아직 열린 채입니다. 한 바퀴로 끝났습니다. 시안을 먼저 쥐여 준 덕에 BRQ-0020 같은 재작업이 없었습니다. props 일곱이 글자 그대로 같고, 제안 prop 하나(selectedScreenId)를 더했습니다 — 인터랙션 2번과 시안은 고른 칩을 그리는데 들어오는 자리가 props에 없습니다. screenState.ts의 scr008이 이미 같은 이름으로 값을 세워 두어 설계에 한 줄만 더하면 이어집니다. 총괄이 검산해 게이트 통과, 267 통과/0 실패, build 통과, 경계 위반 0건을 확인했습니다."
     }
   ]
 }
