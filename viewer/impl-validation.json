@@ -1,58 +1,44 @@
 {
   "doc": "IQA",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "items": [
     {
       "id": "IQ-01",
-      "rule": "IQ-01",
       "title": "영역 덮기",
-      "description": "화면 여덟 장의 영역 57개 가운데 실제로 그려지는 것은 48개다(48/57 = 0.842). render.json은 화면 일곱 장 영역 48개를 모두 그렸다고 적지만 화면 파일은 여덟 장 57개다. SCR-004-A08은 블록 BRQ-0020이 레지스트리에 없어 블록을 그리지 못했습니다로 선다. SCR-008은 여덟 영역이 한 자리도 서지 않는다 — screenState.ts의 BUILDERS에 SCR-008이 없어 counts가 {}로 남고 SCR-008-A02의 MetricSummary가 metrics.filter is not a function으로 던져 화면 전체가 죽는다(viewer/src/blocks/MetricSummary/MetricSummary.tsx:29). 오류 경계가 없어 한 영역의 예외가 화면 여덟 영역을 모두 가져간다.",
-      "result": "실패",
-      "targets": [
-        "SCR-004-A08",
-        "SCR-008-A01",
-        "SCR-008-A02",
-        "SCR-008-A03",
-        "SCR-008-A04",
-        "SCR-008-A05",
-        "SCR-008-A06",
-        "SCR-008-A07",
-        "SCR-008-A08"
-      ],
-      "owner_agent": "render",
-      "metric": 0.842,
+      "description": "화면 여덟 장의 영역 57개가 모두 그려진다. 57/57 = 1.0 (지난 판 48/57 = 0.842). 두 갈래로 맞대어 봤다. (1) 정적 대조 — 화면 파일 여덟 장이 쓰는 블록 ID 23종을 blockRegistry.ts의 키 23종과 맞대니 빠진 것이 하나도 없다. 07이 BRQ-0020(ScopePicker) · BRQ-0018(WorkUnitList) · BRQ-0017(ScreenMap)을 만들어 마지막 세 자리 SCR-004-A08 · SCR-008-A06 · SCR-008-A03이 메워졌고, render.json의 missing_blocks와 여덟 장의 areas_unrendered가 모두 비었다. (2) 실제로 그려 세기 — ScreenView.test.tsx가 화면 여덟 장을 jsdom에 띄워 data-rendered=\"false\"인 자리를 모으는데 빈 배열이고, 'SCR-008의 영역 여덟이 차례대로 모두 선다'가 data-rendered=\"true\"를 여덟 셋다. 지난 판에 화면 전체를 죽이던 MetricSummary.tsx:29의 metrics.filter is not a function은 screenState.ts에 scr008 빌더가 서면서 멎었고, 그 위에 render/AreaBoundary.tsx가 영역마다 걸려 한 자리가 터져도 나머지가 선다. 터진 자리도 data-area-id를 들고 서므로 영역의 수와 차례가 흔들리지 않는다. 시험 311건이 모두 통과한다(지난 판 171 통과 / 18 실패).",
+      "result": "통과",
+      "targets": [],
+      "owner_agent": null,
+      "metric": 1.0,
       "refs": [
         "POL-014"
       ],
+      "rule": "IQ-01",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-02",
-      "rule": "IQ-02",
       "title": "props 이름",
-      "description": "영역 57개의 props 키를 레지스트리에 걸린 컴포넌트의 prop 이름과 글자 그대로 맞춰 봤다. 쉰둘은 같고 다섯이 어긋난다. 이름이 다른 것 둘: SCR-003-A02가 BLK-0020에 tabAction·onTabAction을 주는데 TabContent는 tabs·activeTabId·onTabChange·emptyMessage 넷뿐이라 탭 액션이 떨어진다(BRQ-0019 확장 요청이 코드에 반영되지 않음). SCR-004-A03이 BRQ-0009에 boundaryTags를 주는데 FlowDiagram에 그 prop이 없어 경계 꼬리표가 그려지지 않는다. 맞춰 볼 수조차 없는 것 셋: SCR-004-A08(BRQ-0020)·SCR-008-A03(BRQ-0017)·SCR-008-A06(BRQ-0018)은 컴포넌트가 없다. POL-026은 설계와 레지스트리 중 어느 쪽을 고칠지 사람이 정한다고 하므로, 담당은 고치는 사람이 아니라 블록을 쥔 implement로 둔다.",
+      "description": "영역 57개의 props 키를 blockRegistry가 걸어 둔 컴포넌트의 prop 선언과 글자 그대로 맞대어 봤다. 지난 판의 다섯 가운데 셋이 풀렸다 — 컴포넌트가 없어 맞춰 볼 수조차 없던 SCR-004-A08(BRQ-0020) · SCR-008-A03(BRQ-0017) · SCR-008-A06(BRQ-0018)이 생겼고, 화면 파일이 주는 키가 셋 다 컴포넌트의 prop과 하나도 빠짐없이 같다. 남은 둘은 그대로다. (1) SCR-003-A02가 BLK-0020에 tabAction·onTabAction을 주는데 TabContent.tsx의 TabContentProps는 tabs·activeTabId·onTabChange·emptyMessage 넷뿐이라 둘이 떨어진다. 08이 transitions.ts:261에서 같은 이름으로 덧씌우지만 컴포넌트가 받는 자리가 없어 탭 띠에 '구조로 보기'가 서지 않는다. 설계가 BRQ-0019로 낸 확장 요청이 코드에 닿지 않은 자리다(IQ-08). (2) SCR-004-A03이 BRQ-0009에 boundaryTags를 주는데 FlowDiagram의 prop은 nodes·edges·selectedNodeId·onSelectNode·showBranchCondition·emptyMessage 여섯뿐이라 경계 꼬리표가 그려지지 않는다. 08이 ia.json에서 boundaryTags를 세워 state에 담아 두었으나 받을 자리가 없다. 따로 적어 둘 것이 하나 더 있다. 07이 새 블록 셋에 제안 prop 여섯을 더했다 — BRQ-0020의 errorPath·errorKind, BRQ-0018의 selectedScreenId, BRQ-0017의 highlightGroupTitle·emptyDescription·showBoundaryTags. 여섯 모두 화면 파일의 props에 없는 이름이고 08도 넘기지 않아 기본값으로 선다(ScreenView.test.tsx '제안 prop 다섯을 08이 지어 넣지 않는다'가 이것을 지킨다). 화면 파일이 주는 키 쪽은 어긋나지 않으므로 이 여섯을 실패로 세지 않았다 — 설계가 주지 않는 선택 prop을 컴포넌트가 더 가진 것은 블록 23종 가운데 열둘이 이미 그러하고(BLK-0001의 actionsHref·onSearch, BLK-0003의 primaryHref 따위) 08이 덧씌우기로 채우는 자리다. 다만 여섯 가운데 errorPath·errorKind·emptyDescription은 SCR-004-A08과 SCR-008-A03의 예외를 담으려고 07이 만든 자리이고 showBoundaryTags는 경계 꼬리표를 켜는 자리인데, 화면 파일에 그 키가 없어 지금은 켤 길이 없다. 어느 쪽을 고칠지는 사람이 정한다(POL-026). 고치라고 적지 않고 어긋난 것만 적는다.",
       "result": "실패",
       "targets": [
         "SCR-003-A02",
-        "SCR-004-A03",
-        "SCR-004-A08",
-        "SCR-008-A03",
-        "SCR-008-A06"
+        "SCR-004-A03"
       ],
       "owner_agent": "implement",
       "metric": null,
       "refs": [
         "POL-026"
       ],
+      "rule": "IQ-02",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-03",
-      "rule": "IQ-03",
       "title": "영역 차례",
-      "description": "그려지는 자리의 차례는 화면 파일과 같다. AreaSlot은 블록을 못 찾아도 건너뛰지 않고 그 자리에 안내를 세우므로 SCR-004-A08도 여덟째 자리를 지킨다. ScreenView.test.tsx의 영역의 수와 차례가 화면 파일과 같다 (POL-014)와 Wireframe.test.tsx의 자리를 바꾸거나 빼지 않는다가 SCR-001부터 SCR-007까지 영역 49개를 차례대로 대조해 모두 같았다. ScreenView가 헤더(A01)를 따로 떼어 폭을 다 쓰게 하지만 뒤의 영역 차례는 바뀌지 않는다. SCR-008은 그려지지 않아(IQ-01) 차례를 볼 자리가 없고, 뒤집힌 자리는 한 곳도 없다.",
+      "description": "지난 판에도 통과였으나 SCR-008이 서지 않아 여덟째 화면의 차례를 볼 자리가 없었다. 이번에는 여덟 장이 모두 서므로 57개 전부를 대조했고, 뒤집히거나 빠진 자리가 한 곳도 없다. 코드 쪽을 보면 차례를 흔들 자리가 없다 — AreaList.tsx는 areas.map으로 받은 차례 그대로 늘어놓고 거르거나 다시 정렬하지 않으며, ScreenView.tsx가 [header, ...rest]로 A01만 떼어 폭을 다 쓰게 하지만 header를 먼저 그리고 rest를 뒤에 이어 붙이므로 원래 차례와 같다. AreaSlot은 블록을 못 찾아도 건너뛰지 않고 그 자리에 안내를 세운다. 새로 든 AreaBoundary도 children을 함수로 받아 <section data-area-id>까지 경계 안에 두므로 터진 자리도 ID를 들고 선다 — AreaSlot.test.tsx의 '터진 자리도 영역 ID와 블록 ID를 그대로 들고 선다 (POL-014)'가 던지는 블록을 끼워 이것을 누른다. 실제로 그려 센 것은 둘이다. ScreenView.test.tsx '영역의 수와 차례가 화면 파일과 같다 (POL-014)'와 Wireframe.test.tsx '자리를 바꾸거나 빼지 않는다 — 모든 화면에서'가 화면 여덟 장을 돌며 data-area-id를 뽑아 화면 파일의 차례와 toEqual로 맞대고, 'SCR-008의 영역 여덟이 차례대로 모두 선다'가 여덟째 화면을 따로 한 번 더 본다. 미리보기가 안쪽에 다른 화면을 그리는 SCR-005-A03도 바깥 화면의 영역으로 세지 않도록 걸러 세어 겹치지 않는다. render.json의 areas_rendered도 여덟 장 모두 화면 파일의 차례와 글자까지 같고 areas_unrendered는 비어 있다.",
       "result": "통과",
       "targets": [],
       "owner_agent": null,
@@ -60,35 +46,34 @@
       "refs": [
         "POL-014"
       ],
+      "rule": "IQ-03",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-04",
-      "rule": "IQ-04",
       "title": "인터랙션",
-      "description": "인터랙션 163건의 set 키를 좇았다. 키 이름은 163건 모두 그 화면의 state에 있다. 그러나 값이 실제로 바뀌는 길이 없는 것이 14건이다. 길은 둘뿐이다 — 영역의 on* props가 그 키를 가리켜 사람이 바꾸거나, screenState.ts의 builder가 저장소에서 다시 만들거나. SCR-004: boundaryTags·scopeId·scopes 셋은 scr004 builder가 만들지 않고 어느 영역의 on* props도 가리키지 않아 화면 파일의 기본값([], WU-001)에 머문다(SCR-004-A03 1건, SCR-004-A08 4건). SCR-008: screenState.ts의 BUILDERS에 SCR-008이 아예 없어 state 키 열두 가운데 열이 죽어 있고 그 가운데 아홉 건의 인터랙션이 돌지 않는다. 더구나 counts가 {}로 남아 SCR-008-A02가 던지므로 화면 자체가 서지 않는다.",
+      "description": "인터랙션 163건의 set 키를 다시 좇았다. 키 이름은 163건 모두 그 화면의 state에 있고, 화면 여덟 장의 state 키 76개가 screenState.ts의 빌더에서 하나도 빠짐없이 만들어진다(지난 판에는 SCR-004의 다섯과 SCR-008의 열둘이 비어 있었다). 지난 판의 죽은 인터랙션 열넷 가운데 아홉이 풀렸다 — scr008 빌더가 서면서 counts·screenNodes·screenEdges·selectedScreenCard·selectedScreenState·screenLinks·outgoingTransitions·workUnits가 살아났고, scr004가 scopes·scopeId·boundaryTags를 ia.json에서 세워 SCR-004-A03과 A08이 돈다. 남은 것이 다섯 건, 영역 넷이다. 모두 뿌리가 하나다 — **블록에는 핸들러 prop이 있는데 화면 파일의 props가 그것을 가리키지 않아** resolveProps가 undefined를 넘긴다. (1) SCR-001-A01 '검색어를 입력한다' → keyword. GlobalHeader.tsx:120의 검색 칸이 onSearch를 부르는데 화면 파일의 props는 showSearch: true만 주고 onSearch 키가 없다. 08의 WIRING에도 SCR-001-A01은 없다. 그래서 글자를 쳐도 keyword가 ui.keyword ?? \"\"에 머문다. (2) SCR-001-A02 '검색어가 바뀐다' → keyword. (1)의 결과라 같이 선다. 카드를 거를 길이 없다. (3)(4) SCR-002-A04 '화면설계서 단계를 펼친다'·'플로우 단계를 펼친다' → expandedStage. StageProgress.tsx:83이 onExpand를 부르는데 화면 파일은 expandedId만 주고 onExpand가 없다. 08도 render.json의 RND-D3으로 이것을 적어 두고 넘겼다. (5) SCR-002-A06 '목록 끝까지 스크롤한다' → pullRequests. BLK-0013 InfiniteList가 목록 대신 'PR을 뷰어 안에서 조회하는 것은 이번 범위 밖입니다'라는 빈 상태를 세워 스크롤할 목록 자체가 없다. 화면 파일은 열린 PR 목록을 그리라고 적고 있으므로 설계와 코드가 갈린 자리다. 다섯 건 모두 블록 쪽에는 받을 자리가 이미 있으므로 고칠 곳은 엮는 자리다. 다만 (1)~(4)는 화면 파일의 props에 키가 없는 것이라 08이 WIRING으로 덮을지 05 screen이 props를 더할지 갈릴 수 있다 — 08이 RND-D3·RND-D4로 screen에 넘기겠다고 적어 둔 것과 같은 자리다.",
       "result": "실패",
       "targets": [
-        "SCR-004-A03",
-        "SCR-004-A08",
-        "SCR-008-A02",
-        "SCR-008-A03",
-        "SCR-008-A04",
-        "SCR-008-A05",
-        "SCR-008-A06"
+        "SCR-001-A01",
+        "SCR-001-A02",
+        "SCR-002-A04",
+        "SCR-002-A06"
       ],
       "owner_agent": "render",
       "metric": null,
-      "refs": [],
+      "refs": [
+        "POL-004"
+      ],
+      "rule": "IQ-04",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-05",
-      "rule": "IQ-05",
       "title": "예외 재현",
-      "description": "영역 57개가 적어 둔 예외 312건을 화면에서 만들어 볼 수 있는지 봤다. 열 영역은 다 만들 수 있고 마흔일곱은 적어도 한 건을 만들 수 없다. 가장 크게 막히는 것은 읽기 실패 두 갈래다. '파일을 읽지 못하면 그 자리에 「읽지 못했습니다」와 파일 경로를 보인다'가 영역 44곳에 적혀 있고 'JSON이 깨져 있으면 「읽을 수 없습니다」를 보인다'가 42곳에 적혀 있는데, load.ts의 read()는 없으면 null을 돌려줄 뿐 실패를 알리지 않고 screenState의 builder가 빈 배열로 메워 버린다. 그래서 그 자리에는 '읽지 못했습니다'가 아니라 빈 상태 글이 선다. '읽을 수 없습니다'라는 글자는 viewer/src 어디에도 없다. 게다가 데이터가 빌드 때 묶여 들어와 화면에서 읽기 실패를 만들 길 자체가 없다. 그 밖에 예외가 이름까지 적어 요구하는 글이 코드에도 props에도 없는 것이 22가지다 — '구조로 보기'(6곳), '알 수 없는 블록'(2곳), '그리지 못한 영역'(2곳), '폐기된 블록', '버전 범위 없음', '판정 없음', '알 수 없는 판정', '수치 없음', '넘길 담당이 적혀 있지 않습니다', '고른 항목이 없습니다', '고른 분기가 없습니다', '고른 영역이 없습니다', '고른 규칙이 없습니다', '고른 변경이 없습니다', '작업 단위 없음', '전체', '속한 작업 단위가 없습니다', '속한 화면이 없습니다', '화면설계서 보기', '이 묶음의 유저 플로우 보기' 등. 블록이 없는 셋(SCR-004-A08·SCR-008-A03·SCR-008-A06)은 예외를 담을 그릇조차 없다.",
+      "description": "영역 57개가 적어 둔 예외 314건을 화면에서 만들어 볼 수 있는지 다시 봤다. 열 영역(SCR-001-A03 · SCR-001-A04 · SCR-002-A02 · SCR-002-A06 · SCR-003-A06 · SCR-004-A04 · SCR-004-A05 · SCR-004-A07 · SCR-007-A07 · SCR-008-A08)은 적어 둔 예외를 다 만들 수 있고, 마흔일곱은 적어도 한 건을 만들 수 없다. 수는 지난 판과 같은 47이지만 안이 바뀌었다 — 블록이 없어 예외를 담을 그릇조차 없던 SCR-004-A08 · SCR-008-A03 · SCR-008-A06에 그릇이 생겼고, SCR-008의 여덟 영역이 이제 서서 빈 상태 글이 실제로 보인다. 그래도 막히는 뿌리는 그대로다. (1) 읽기 실패 두 갈래가 영역 42곳을 한꺼번에 막는다. '파일을 읽지 못하면 그 자리에 「읽지 못했습니다」와 파일 경로를 보인다'와 'JSON이 깨져 있으면 「읽을 수 없습니다」를 보인다'가 42곳에 나란히 적혀 있는데, load.ts의 read()는 지난 판과 똑같이 'hit === undefined ? null : hit'으로 없으면 null만 돌려주고 실패를 알리지 않는다(load.ts:85). 빌더가 그 null을 ?? [] 로 메우므로 그 자리에는 '읽지 못했습니다'가 아니라 빈 상태 글이 선다. 깨진 JSON은 import.meta.glob이 eager라 빌드가 깨져 실행에 닿지도 못한다. 데이터가 빌드 때 묶여 들어오므로 화면에서 읽기 실패를 만들 길 자체가 없다. (2) 그 글자를 처음으로 가진 블록이 하나 생겼으나 켤 길이 없다. 07이 BRQ-0020 ScopePicker에 errorKind('읽지 못했습니다' / '읽을 수 없습니다')와 errorPath를 두어 ScopePicker.tsx:97~98에 글자가 섰고 ScopePicker.test.tsx가 둘을 갈라 보인다. 그러나 화면 파일 SCR-004-A08의 props에 그 두 키가 없고 08도 넘기지 않으므로 (ScreenView.test.tsx '제안 prop 다섯을 08이 지어 넣지 않는다') 뷰어에서는 끝내 서지 않는다. 블록 안에만 있는 길이다. (3) 예외가 글자까지 적어 요구하는데 코드에도 화면 props에도 없는 말이 열넷이다 — '알 수 없는 블록'(SCR-005-A06 · SCR-006-A06), '그리지 못한 영역'(SCR-005-A07 · SCR-005-A08), '작업 단위 없음'(SCR-002-A04), '고른 항목이 없습니다'(SCR-003-A01), '고른 분기가 없습니다'(SCR-004-A01), '고른 영역이 없습니다'(SCR-005-A01), '버전 범위 없음'(SCR-005-A06), '고른 규칙이 없습니다'(SCR-006-A01), '수치 없음'(SCR-006-A02), '판정 없음'(SCR-006-A03), '넘길 담당이 적혀 있지 않습니다'(SCR-006-A04), '폐기된 블록'(SCR-006-A06), '고른 변경이 없습니다'(SCR-007-A01), '알 수 없는 판정'(SCR-007-A04). 지난 판이 없다고 적은 스물둘 가운데 여덟은 거두어들인다 — '구조로 보기'는 transitions.ts에 섰고, '검증 결과가 없습니다' · '고른 화면이 없습니다' · '걸린 정책이 없습니다' · '적힌 예외가 없습니다' · '실패한 항목이 없습니다' · '영향받는 산출물이 없습니다' · '고칠 곳이 없습니다'는 코드에는 없어도 화면 파일이 emptyMessage로 넘겨 주므로 블록이 그대로 세운다. (4) SCR-002-A06은 예외 셋이 열린 PR 목록을 전제하는데 BLK-0013이 '이번 범위 밖입니다' 빈 상태로 서서 그 상황을 만들 수 없다(IQ-04와 같은 자리). 고치는 쪽은 블록이 예외 상태를 담을 자리를 갖는 일이라 implement에 둔다. 다만 (1)의 뿌리인 read()가 실패를 알리지 않는 것은 data/ 아래라 08의 몫이기도 하다 — 사람이 가를 자리다. 고치라고 적지 않고 어긋난 것만 적는다.",
       "result": "실패",
       "targets": [
         "SCR-001-A01",
@@ -141,75 +126,74 @@
       ],
       "owner_agent": "implement",
       "metric": null,
-      "refs": [],
+      "refs": [
+        "POL-004",
+        "POL-011"
+      ],
+      "rule": "IQ-05",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-06",
-      "rule": "IQ-06",
       "title": "이동",
-      "description": "ia.json의 이동은 27건인데 transitions.ts의 HOPS는 21건이고 render.json의 transitions_wired도 21건이다. 걸리지 않은 여섯 — SCR-002 → SCR-008 (정보 구조도 단계 카드의 구조로 보기, SCR-002-A05), SCR-003 → SCR-008 (정보 구조도 탭에서 구조로 보기, SCR-003-A02), SCR-008 → SCR-005 (화면 카드의 화면설계서 보기, SCR-008-A04), SCR-008 → SCR-003 (화면 카드의 항목으로 읽기, SCR-008-A04), SCR-008 → SCR-004 (작업 단위 묶음의 이 묶음의 유저 플로우 보기, SCR-008-A06), SCR-008 → SCR-002 (헤더의 뒤로가기). 앞의 다섯은 transitions.ts에 글자조차 없고, 여섯째는 글자는 있으나 SCR-008이 그려지지 않아 눌릴 자리가 없다. 들어가는 길 둘이 모두 끊겨 SCR-008은 주소를 직접 치지 않으면 닿을 수 없고, 쳐도 던져서 서지 않는다. POL-022가 한 쌍으로 두라고 한 목록 ↔ 지도 두 길도 한쪽도 서 있지 않다. transitions.test.tsx의 수가 같다가 21 대 27로 떨어지며 이것을 그대로 보인다.",
+      "description": "ia.json의 이동 27건을 transitions.ts의 HOPS와 한 줄씩 맞대어 봤다. 표 쪽은 다 찼다 — HOPS가 27줄이고 from·to·trigger가 저장소의 것과 글자까지 같으며, 저장소에 없는 길을 지어낸 줄도 없고, 방아쇠가 달린 영역 27개가 모두 그 화면에 실제로 있다. 지난 판에 글자조차 없던 다섯(SCR-002→SCR-008, SCR-003→SCR-008, SCR-008→SCR-005, SCR-008→SCR-003, SCR-008→SCR-004)이 들어왔고 SCR-008→SCR-002도 화면이 서면서 눌릴 자리를 얻었다. 끊긴 길은 하나 남았다. **SCR-003 → SCR-008 '정보 구조도 탭에서 「구조로 보기」를 누른다'(SCR-003-A02, prop onTabAction)는 표에도 있고 08이 WIRING에서 onTabAction을 채우지만, 받을 쪽인 TabContent.tsx의 TabContentProps에 tabAction·onTabAction이 없어 props가 그대로 떨어진다.** 그래서 탭 띠에 '구조로 보기'라는 글자가 서지 않고 누를 자리가 생기지 않는다. 뷰어 어디에도 그 글자가 뜨는 자리는 transitions.ts:261의 넘기는 쪽뿐이다. transitions.test.tsx의 '목록 ↔ 지도가 한 쌍으로 선다 (POL-022)'는 HOPS 표의 글자만 보고 지나가고, SCR-002의 '구조로 보기'는 눌러 보는 시험이 둘 있으나(280·287줄) SCR-003의 것을 눌러 보는 시험은 없다. POL-022가 한 쌍으로 두라고 한 목록 ↔ 지도 가운데 SCR-002 ↔ SCR-008 한 쌍은 양쪽이 다 서고, SCR-003 ↔ SCR-008 한 쌍은 지도에서 목록으로 돌아오는 '항목으로 읽기'만 서고 목록에서 지도로 들어가는 쪽이 비어 반쪽이다. 담당을 implement로 둔다. **08은 할 일을 다 했다** — 표에 줄을 넣었고 핸들러도 같은 이름으로 넘기고 있으며 render.json도 RND-D7로 이 자리를 적어 implement에 넘긴다고 밝혔다. 남은 것은 BLK-0020이 BRQ-0019가 요청한 탭 액션 슬롯을 갖는 일이고 그것은 블록을 쥔 쪽의 몫이다(IQ-02 · IQ-08과 같은 뿌리). 어느 쪽을 고칠지는 사람이 정한다(POL-026).",
       "result": "실패",
       "targets": [
-        "SCR-002-A05",
-        "SCR-003-A02",
-        "SCR-008-A01",
-        "SCR-008-A03",
-        "SCR-008-A04",
-        "SCR-008-A06"
+        "SCR-003-A02"
       ],
-      "owner_agent": "render",
+      "owner_agent": "implement",
       "metric": null,
       "refs": [
-        "POL-022"
+        "POL-022",
+        "POL-026"
       ],
+      "rule": "IQ-06",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-07",
-      "rule": "IQ-07",
       "title": "경계",
-      "description": "쓰기 호출·승인 버튼·실행 버튼이 없다 (DEV 9절). viewer/src 전체에서 fetch/XHR/POST/localStorage/파일 쓰기가 하나도 없고, 바깥으로 나가는 자리는 모두 target=_blank 링크다. 화면 파일이 주는 액션 글은 PR 열기·저장소 열기·변경 영향 보기·다시 시도 넷뿐이고 승인·실행 버튼은 없다. 파일 읽기도 data/load.ts 하나를 거친다.",
+      "description": "블록 셋과 베이스 넷이 새로 들어와 코드가 늘었으므로 DEV 9절의 경계 여섯을 viewer/src 59개 파일에 대해 처음부터 다시 훑었다. 한 군데도 깨져 있지 않다. (1) 저장소에 쓰지 않는다(POL-034) — fetch·XMLHttpRequest·axios·sendBeacon·localStorage·sessionStorage·indexedDB·writeFile·navigator.clipboard·method:POST/PUT/PATCH/DELETE가 0건이고 import.meta.env·process.env·TOKEN·Bearer·apiKey도 0건이다. 쓰기 경로가 애초에 없다(DEV 5.2절). (2) 승인하지 않는다(POL-002) — 코드의 '승인'은 모두 Badge의 상태 글자이거나 주석이다. 승인·반려·병합 버튼이 없고, 새 블록 셋의 핸들러는 onSelectNode·onSelectUnit·onSelectScreen·onOpenFlow·onScopeChange뿐으로 모두 화면 상태만 바꾼다. blocks-p1.test.tsx의 '승인·실행 버튼을 두지 않는다 (POL-002)'와 ScreenMap.test.tsx:372 '승인하거나 실행하는 버튼이 없다 (POL-002)'가 이것을 지킨다. (3) 에이전트를 실행하지 않는다(FSD 7절) — exec·spawn·window.open·form action이 0건이고 바깥으로 나가는 자리 여덟은 모두 <a target=_blank rel=noreferrer noopener>다. ButtonGroup은 주소가 없으면 aria-disabled로 세우고 '연결할 곳이 없습니다'를 적는다. 화면 파일의 행동 글은 PR 열기·저장소 열기·변경 영향 보기·진행 현황으로 돌아가기·새 프로젝트 세션 열기·세션에서 수정 요청·GitHub에서 고치기·세션에서 알리기·내보내기 둘뿐이고 승인·실행 버튼은 없다. (4) 판정은 한 곳에서만 한다(DEV 5.4절) — screenState.ts는 validation.json에 적힌 result를 세기만 하고(441~451, 494) 새로 매기지 않는다. 주석이 POL-019를 들어 못을 박아 두었다. 블록 없음·버전 어긋남은 통과/실패가 아니라 경고로 세운다. (5) 항목 ID를 다시 매기지 않는다(POL-014) — SCR/BLK/BRQ/WU 문자열을 이어 붙여 ID를 만드는 자리가 없고 router.tsx의 'SCR-001'은 첫 화면 가리킴이다. 새로 든 AreaBoundary는 터진 자리도 data-area-id를 들고 서게 해 오히려 ID와 차례를 지킨다. (6) 파일 접근은 data/load.ts를 거친다(DEV 5.2절) — import.meta.glob이 load.ts:67 한 곳뿐이고 다른 파일에 저장소 경로 문자열이 없다.",
       "result": "통과",
       "targets": [],
       "owner_agent": null,
       "metric": null,
       "refs": [
         "POL-002",
+        "POL-014",
+        "POL-019",
         "POL-034"
       ],
+      "rule": "IQ-07",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     },
     {
       "id": "IQ-08",
-      "rule": "IQ-08",
       "title": "블록 유효성",
-      "description": "blocks.json 0.3.0이 적은 블록 20종은 저마다는 맞다 — 라이브러리 다섯(BLK-0001 ^2↔2.1.0, BLK-0003 ^2↔2.1.1, BLK-0012 ^1↔1.2.1, BLK-0013 ^2↔2.0.0, BLK-0020 ^2↔2.1.0)이 reference/uxui-registry-mock에 모두 실재하고 범위도 맞으며, 나머지 열다섯은 STORYBOARD.md 9절의 등록 요청 BRQ-0001~0015와 짝이 맞는다. 맞지 않는 것은 목록 자체다. (1) 화면이 쓰는 BRQ-0017(SCR-008-A03)·BRQ-0018(SCR-008-A06)·BRQ-0020(SCR-004-A08) 셋이 blocks.json에 없다. 설계는 등록 요청 스물을 냈는데 코드는 열일곱만 안다. (2) pending이 빈 배열이라 라이브러리 확장 요청 둘이 어디에도 적혀 있지 않다. BLK-0001을 2.2.0으로 올려 적었으나 레지스트리는 2.1.0이고 그 차이를 메우는 BRQ-0016이 pending에 없다. BLK-0020의 props도 tabs·activeTabId·onTabChange·emptyMessage 넷뿐이라 BRQ-0019가 요청한 tabAction·onTabAction이 빠져 SCR-003-A02를 덮지 못한다. (3) areas 목록이 SCR-008을 모르는 블록이 여섯이다(BLK-0001·BLK-0003·BLK-0012·BRQ-0002·BRQ-0004·BRQ-0008 각 한 자리씩). (4) coverage가 areas 48 / rendered 48로 남아 있어 실제 57과 다르다.",
+      "description": "blocks.json 0.6.0의 블록 23종을 레지스트리와 등록 요청에 맞대어 봤다. 지난 판에 걸렸던 것 가운데 셋이 풀렸다 — 화면이 쓰는 BRQ-0017·BRQ-0018·BRQ-0020이 들어와 화면 파일이 쓰는 블록 ID 23종과 blocks.json의 23종이 한 치도 어긋나지 않고, 23종 모두 path의 파일이 실재하며, 적어 둔 props가 그 컴포넌트가 선언한 prop의 부분집합이다(RefList·ItemList를 나눠 쓰는 BRQ-0008/0013/0015·0007/0014는 저마다 제 몫만 적었다). 라이브러리 다섯도 맞다 — BLK-0003 2.1.1 · BLK-0012 1.2.1 · BLK-0013 2.0.0 · BLK-0020 2.1.0이 reference/uxui-registry-mock의 것과 같고 범위 ^2·^1·^2·^2 안이며 모두 active다. BLK-0001만 2.2.0으로 레지스트리의 2.1.0보다 높은데 이것은 BRQ-0016이 readAt·onRefresh를 더해 달라고 낸 MINOR 확장과 글자까지 맞으므로 '등록 요청과 맞는' 쪽이다. 지난 판이 pending이 비었다고 지적한 것은 거두어들인다 — pending은 아직 만들지 않은 블록을 담는 자리이고 23종을 다 만들었으므로 비어 있는 것이 맞다. 그래도 둘이 남았다. (1) 적어 둔 areas가 화면 파일보다 여섯 자리 모자라다. BLK-0001이 SCR-008-A01, BLK-0003이 SCR-008-A08, BLK-0012가 SCR-008-A07, BRQ-0002가 SCR-008-A02, BRQ-0004가 SCR-008-A04, BRQ-0008이 SCR-008-A05를 빠뜨렸다. 23종의 areas를 모두 더하면 51인데 같은 파일의 coverage는 areas 57 / rendered 57이라 blocks.json이 제 안에서 어긋난다. BLK-0001은 제 note와 STORYBOARD 9절(BRQ-0016 '여덟 곳')이 SCR-008-A01을 세는데 areas만 일곱이다. (2) BRQ-0019가 blocks.json 어디에도 없다. 설계는 SCR-003-A02에 탭 액션 슬롯을 더해 달라고 BRQ-0019(BLK-0020 2.1.0 → 2.2.0, tabAction·onTabAction)를 냈고 화면 파일도 그 둘을 props에 적는데, blocks.json의 BLK-0020은 2.1.0에 tabs·activeTabId·onTabChange·emptyMessage 넷뿐이고 note도 BRQ-0019를 들지 않는다. TabContent.tsx의 TabContentProps에도 그 둘이 없다. 그래서 08이 transitions.ts:261에서 tabAction='구조로 보기'를 넘겨도 컴포넌트가 받지 않아 떨어진다. BLK-0001은 확장 요청을 반영했는데 BLK-0020은 같은 꼴의 요청을 반영하지 않아 두 라이브러리 블록의 처리가 갈렸다.",
       "result": "실패",
       "targets": [
-        "BRQ-0017",
-        "BRQ-0018",
-        "BRQ-0020",
-        "BRQ-0016",
-        "BRQ-0019",
         "BLK-0001",
         "BLK-0003",
         "BLK-0012",
         "BLK-0020",
         "BRQ-0002",
         "BRQ-0004",
-        "BRQ-0008"
+        "BRQ-0008",
+        "BRQ-0019"
       ],
       "owner_agent": "implement",
       "metric": null,
       "refs": [
+        "POL-018",
         "POL-026"
       ],
+      "rule": "IQ-08",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-02"
     }
   ]
 }

@@ -1108,6 +1108,29 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "화면 지도입니다(3/3). Block/ScreenMap 20:1167. 셋 가운데 가장 큽니다 — 노드·선·묶음 테두리·꼬리표가 모두 듭니다. 베이스 둘(Base/ScreenNode 18:1041, Base/BoundaryTag 18:1050)도 코드에 없어 함께 만듭니다. 총괄이 시안 PNG 넷을 내려 주고 토큰을 뽑아 넘깁니다. 08(RUN-042)은 아직 열린 채입니다. 한 바퀴로 끝났습니다. props 여섯이 글자 그대로 같고 제안 prop 셋을 더했습니다(highlightGroupTitle, showBoundaryTags 기본 꺼짐, emptyDescription). 설계자가 시안에 '9건만 그렸으니 실제로는 27건을 다 긋고 trigger가 다르면 따로 그으라'고 달아 둔 말을 시험 다섯으로 못 박았습니다. Chrome headless로 실제 렌더를 찍어 글이 포개지던 것 둘을 고쳤습니다. 총괄이 검산해 게이트 통과, 307 통과/0 실패, build 통과, 경계 위반 0건, blocks.json coverage 57/57을 확인했습니다."
+    },
+    {
+      "run_id": "RUN-046",
+      "agent": "impl-qa",
+      "started_at": "2026-12-02T11:31:00+09:00",
+      "finished_at": "2026-12-02T11:48:00+09:00",
+      "read": [
+        "viewer/src/",
+        "viewer/blocks.json",
+        "viewer/render.json",
+        "projects/ux-ai-studio/screens/",
+        "projects/ux-ai-studio/ia.json",
+        "docs/10-dev-architecture.md",
+        "reference/uxui-registry-mock/blocks/"
+      ],
+      "wrote": [
+        "viewer/impl-validation.json",
+        "viewer/IMPL-QA-REPORT.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "RUN-038의 재판정입니다. 그 사이 08이 두 바퀴(RUN-042), 07이 세 바퀴(RUN-043·044·045) 돌아 영역 덮기가 48/57에서 57/57이 되고 블록 셋이 생겼습니다. 여섯 실패를 모두 다시 봅니다. 통과 3 · 실패 5 (0.1.0은 2/6). IQ-01이 1.0으로 닫혔고 IQ-07은 코드 59개 파일을 처음부터 다시 훑어 통과를 유지했습니다. IQ-02·06·08이 한 뿌리로 묶입니다 — TabContentProps에 tabAction·onTabAction이 없는데 08은 transitions.ts에서 같은 이름으로 이미 넘기고 있어 IQ-06의 owner를 render가 아닌 implement로 두었습니다. 제안 prop 여섯은 실패로 세지 않고 POL-026 미결로 적었습니다. blocks.json 자체 모순도 짚혔습니다(23종의 areas 합 51 대 coverage 57). 총괄이 검산해 게이트 통과와 그 수들을 확인했습니다."
     }
   ]
 }
