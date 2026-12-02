@@ -117,7 +117,8 @@
       "state": "검토 필요",
       "approved_by": null,
       "approved_at": null,
-      "pr": 29
+      "pr": null,
+      "note": "0.2.0은 승인되지 않았습니다. PR #29로 0.1.0이 병합됐으나 record_approval.py가 projects/ 아래만 다루어 승인이 기록된 적은 없습니다. 승인이 아니므로 pr을 비웁니다(QA-06 ④)."
     },
     {
       "doc": "PRV",
