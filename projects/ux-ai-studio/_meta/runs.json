@@ -1203,6 +1203,28 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "설계가 0.8.4에서 0.8.6으로 두 차례 바뀐 뒤의 재판정입니다. RUN-047(WU-002, errorPath·errorKind)과 RUN-048(WU-005, prop 셋 + 경계 꼬리표의 주인 결정)을 받습니다. 통과 6 · 실패 1. 남은 것은 QA-06(총괄)이고 지적 넷 가운데 둘이 닫히고 둘이 새로 생겼습니다. 경계 꼬리표를 플로우가 쥐게 한 판단은 어긋나지 않는다고 판정했고, 설계가 들지 않은 더 센 근거 둘을 찾았습니다 — 승인된 IA.md 6절 표가 이미 'SCR-004-A03이 boundaryTags로 꼬리표를 받는다'고 적었고, 꼬리표를 요구하는 정책 POL-012를 건 영역 여섯에 SCR-008-A03이 없습니다. 다섯째 근거(POL-022)만 겨눔이 빗나가 근거 문장을 POL-012와 IA 6절로 바꿔 적기를 권했습니다. 규칙 밖으로 큰 것을 하나 찾았습니다 — selectedUnitTitle을 세우는 인터랙션이 여덟 영역 어디에도 없어 묶음 이름표에 늘 ID만 서고 이름은 영영 오지 않습니다. 총괄이 직접 확인해 사실임을 검산했습니다."
+    },
+    {
+      "run_id": "RUN-050",
+      "agent": "screen",
+      "work_unit": "WU-005",
+      "started_at": "2026-12-02T17:50:00+09:00",
+      "finished_at": "2026-12-02T18:05:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/QA-REPORT.md",
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/screens/SCR-008.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "06 재판정(validation 0.7.0)이 찾은 둘을 고칩니다. ① selectedUnitTitle을 세우는 인터랙션이 없어 묶음 이름표에 이름이 영영 오지 않습니다. ② 경계 꼬리표 근거 다섯째(POL-022)의 겨눔이 빗나가 POL-012와 IA.md 6절 표로 바꿔 적기를 권고받았습니다. 결론은 그대로입니다. 둘 다 닫혔습니다. selectedUnitTitle을 세우는 줄을 A03에 두었습니다 — 같은 화면의 파생 키 셋이 모두 값을 읽는 영역에 줄을 두는 꼴을 따랐고(selectedScreenCard는 A03에서 비롯하나 줄은 A04에 있음), 고른 묶음이 없으면 null이라 테두리 자체가 서지 않습니다. 근거는 다섯에서 여섯이 되었고 POL-022를 아주 지우지 않고 겨눔만 바로잡아 남겼습니다. 총괄이 검산해 게이트 통과와 set 키가 모두 state에 있음을 확인했습니다. STORYBOARD 0.8.6 → 0.8.7."
     }
   ]
 }
