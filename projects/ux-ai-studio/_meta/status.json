@@ -39,9 +39,9 @@
     },
     {
       "doc": "QA",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-12-01",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 30,
       "note": "PR #28 병합으로 0.5.0이 2026-12-01에 승인됐으나 QA-02를 고친 뒤 0.6.0으로 재판정해 다시 내려왔습니다. 승인 세 필드를 비운 것은 QA-06 ③의 지적을 따른 것입니다."
     },

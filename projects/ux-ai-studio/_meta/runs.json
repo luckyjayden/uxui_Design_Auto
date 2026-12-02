@@ -1178,6 +1178,31 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "제안 prop 넷을 설계에 넣습니다. SCR-008-A06의 selectedScreenId, SCR-008-A03의 highlightGroupTitle·emptyDescription, 그리고 showBoundaryTags입니다. 마지막 것은 prop 한 줄이 아니라 '경계 꼬리표를 어느 영역이 쥐는가'라는 설계 판단이라 screen이 정합니다. 셋을 넣었습니다 — selectedScreenId(이미 있던 state 키를 되읽음), highlightGroupTitle(state selectedUnitTitle을 새로 둠), emptyDescription(글자 그대로). showBoundaryTags는 넣지 않기로 정했습니다. 경계 꼬리표를 플로우(SCR-004-A03)가 쥔다는 판단이고 근거 다섯을 STORYBOARD 12절에 적었습니다 — 꼬리표는 그리지 않은 노드를 대신하는 표시인데 지도는 건너편을 늘 그리고(디스크립션 5번), R5가 사는 자리가 flow_scope_rule이며, 받는 쪽이 이미 SCR-004-A03에 있고, 꼬리표의 짝이 플로우 단계이며, POL-022가 자리마다 맡는 일을 가르기 때문입니다. 총괄이 검산해 설계−구현 차집합이 양쪽 다 공집합이고 구현 쪽에 showBoundaryTags 하나만 남는 것(일부러 안 받은 것)을 확인했습니다. STORYBOARD 0.8.5 → 0.8.6."
+    },
+    {
+      "run_id": "RUN-049",
+      "agent": "qa",
+      "started_at": "2026-12-02T17:25:00+09:00",
+      "finished_at": "2026-12-02T17:45:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/screens/",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/IA.md",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "viewer/impl-validation.json",
+        "viewer/blocks.json",
+        "projects/ux-ai-studio/_meta/"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/QA-REPORT.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "설계가 0.8.4에서 0.8.6으로 두 차례 바뀐 뒤의 재판정입니다. RUN-047(WU-002, errorPath·errorKind)과 RUN-048(WU-005, prop 셋 + 경계 꼬리표의 주인 결정)을 받습니다. 통과 6 · 실패 1. 남은 것은 QA-06(총괄)이고 지적 넷 가운데 둘이 닫히고 둘이 새로 생겼습니다. 경계 꼬리표를 플로우가 쥐게 한 판단은 어긋나지 않는다고 판정했고, 설계가 들지 않은 더 센 근거 둘을 찾았습니다 — 승인된 IA.md 6절 표가 이미 'SCR-004-A03이 boundaryTags로 꼬리표를 받는다'고 적었고, 꼬리표를 요구하는 정책 POL-012를 건 영역 여섯에 SCR-008-A03이 없습니다. 다섯째 근거(POL-022)만 겨눔이 빗나가 근거 문장을 POL-012와 IA 6절로 바꿔 적기를 권했습니다. 규칙 밖으로 큰 것을 하나 찾았습니다 — selectedUnitTitle을 세우는 인터랙션이 여덟 영역 어디에도 없어 묶음 이름표에 늘 ID만 서고 이름은 영영 오지 않습니다. 총괄이 직접 확인해 사실임을 검산했습니다."
     }
   ]
 }
