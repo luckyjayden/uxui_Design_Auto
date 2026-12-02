@@ -1,0 +1,68 @@
+/* Figma node 18:1057. State=Default 18:1051 — 테두리만. State=Active 18:1054 — 먹색.
+ *
+ * 값은 시안 그림(19:1028 · 19:1049)에서 쟀다.
+ *   알약 꼴이다. 모서리가 radius/full(999)이고 높이는 32로 고정이다
+ *   좌우 안쪽 여백 space/12, 이름과 수 사이 space/4
+ *   이름은 text/primary, 수는 text/secondary다 (고른 칩에서는 흰색과 흐린 흰색)
+ *   수는 고정폭 글꼴이 아니라 본문 글꼴이다 (type/code/s도 Pretendard Regular 12다)
+ * 높이 32는 여백 토큰으로 떨어지지 않는 시안의 칩 크기라 min-height로 둔다.
+ */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-bg-subtle);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 1px;
+}
+
+/* 고른 칩. 색만이 아니라 aria-checked로도 고른 것을 알린다. */
+.active {
+  background: var(--color-brand-primary);
+  border-color: var(--color-border-strong);
+}
+
+.active:hover {
+  background: var(--color-brand-primary);
+}
+
+.label {
+  font-size: var(--type-label-m-size);
+  font-weight: var(--type-label-m-weight);
+  line-height: var(--type-label-m-line);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.active .label {
+  color: var(--color-text-inverse);
+}
+
+/* 묶음의 노드 수. 받은 값을 그대로 보인다(REQ-020). */
+.count {
+  font-size: var(--type-code-s-size);
+  line-height: var(--type-code-s-line);
+  color: var(--color-text-secondary);
+}
+
+/* 고른 칩에서는 흰 글자를 흐리게 둔다. 시안에서 이름은 흰색까지 가고
+ * 수는 그만큼 밝지 않다 (#1a1a1a 위의 흰색 70%). */
+.active .count {
+  color: var(--color-text-inverse);
+  opacity: 0.7;
+}

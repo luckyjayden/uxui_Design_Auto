@@ -1,5 +1,5 @@
-import type { Area } from "../data/load";
-import { STAGES, type UiState } from "../data/screenState";
+import { screenIds, type Area } from "../data/load";
+import { STAGES, screenLinksFor, type UiState } from "../data/screenState";
 
 /* 화면 사이의 이동을 라우팅으로 거는 자리다. 파이프라인 v2의 08이 맡는다.
  *
@@ -50,6 +50,9 @@ export const HOPS: Hop[] = [
     area: "SCR-002-A05", prop: "links" },
   { from: "SCR-002", to: "SCR-007", trigger: "변경 영향 알림을 누른다",
     area: "SCR-002-A07", prop: "onAction" },
+  // POL-022의 '목록 → 지도' 한 쌍 가운데 하나다. 정보 구조도 단계 카드에만 선다.
+  { from: "SCR-002", to: "SCR-008", trigger: "정보 구조도 단계 카드의 '구조로 보기'를 누른다",
+    area: "SCR-002-A05", prop: "links" },
 
   { from: "SCR-003", to: "SCR-004", trigger: "참조 패널의 유저 플로우·워크 플로우 항목을 누른다",
     area: "SCR-003-A04", prop: "onSelect" },
@@ -57,6 +60,9 @@ export const HOPS: Hop[] = [
     area: "SCR-003-A04", prop: "onSelect" },
   { from: "SCR-003", to: "SCR-002", trigger: "헤더의 뒤로가기를 눌러 진행 현황으로 돌아간다",
     area: "SCR-003-A01", prop: "onBack" },
+  // POL-022의 다른 한 쌍. 짝이 되는 '지도 → 목록'이 SCR-008-A04의 '항목으로 읽기'다.
+  { from: "SCR-003", to: "SCR-008", trigger: "정보 구조도 탭에서 '구조로 보기'를 누른다",
+    area: "SCR-003-A02", prop: "onTabAction" },
 
   { from: "SCR-004", to: "SCR-003", trigger: "분기에 걸린 정책 ID를 누른다",
     area: "SCR-004-A04", prop: "onSelect" },
@@ -85,6 +91,16 @@ export const HOPS: Hop[] = [
     area: "SCR-007-A04", prop: "onSelect" },
   { from: "SCR-007", to: "SCR-002", trigger: "헤더의 뒤로가기를 눌러 진행 현황으로 돌아간다",
     area: "SCR-007-A01", prop: "onBack" },
+
+  // 지도에서 나가는 길 넷. 카드의 링크 둘은 같은 prop(`links`)에 함께 달린다.
+  { from: "SCR-008", to: "SCR-005", trigger: "화면 카드의 '화면설계서 보기'를 누른다",
+    area: "SCR-008-A04", prop: "links" },
+  { from: "SCR-008", to: "SCR-004", trigger: "작업 단위 묶음의 '이 묶음의 유저 플로우 보기'를 누른다",
+    area: "SCR-008-A06", prop: "onOpenFlow" },
+  { from: "SCR-008", to: "SCR-003", trigger: "화면 카드의 '항목으로 읽기'를 누른다",
+    area: "SCR-008-A04", prop: "links" },
+  { from: "SCR-008", to: "SCR-002", trigger: "헤더의 뒤로가기를 눌러 진행 현황으로 돌아간다",
+    area: "SCR-008-A01", prop: "onBack" },
 ];
 
 /* ---------------------------------------------------------------- ID로 갈 곳 */
@@ -167,8 +183,25 @@ function follow(c: NavContext, id: string) {
   c.go(t.to, t.carry);
 }
 
-/** SCR-002-A05의 '문서 보기'. 어느 화면으로 갈지는 그 단계의 문서 코드가 정한다. */
-function docLink(c: NavContext) {
+/** 지도로 그릴 것이 있는가. `ia.json`이 아직 없으면 '구조로 보기'를 누를 수 없다.
+ *
+ * 없는 길을 만들어 내지 않는다(POL-004). 지도를 열어 빈 화면을 보이지 않는다. */
+function hasMap(c: NavContext): boolean {
+  return screenIds(c.projectId).length > 0;
+}
+
+/** 뷰어 안에서 옮기는 링크 한 줄. 누를 수 없으면 `onClick`이 없다. */
+interface InnerLink {
+  label: string;
+  internal: true;
+  onClick?: () => void;
+}
+
+/** SCR-002-A05의 '문서 보기'. 어느 화면으로 갈지는 그 단계의 문서 코드가 정한다.
+ *
+ * 정보 구조도 단계에만 '구조로 보기'(SCR-008)가 하나 더 붙는다. 같은 산출물을
+ * 다르게 보는 두 갈래라 한 카드에 나란히 둔다(POL-022, UF-011의 여섯째 갈래). */
+function docLink(c: NavContext): InnerLink[] {
   const stage = STAGES.find((s) => s.id === c.ui.selectedStage);
   const code = stage?.docs[0];
   // 고른 단계가 없거나 읽을 문서가 없는 단계(프로젝트 정의서)면 링크를 두지 않는다.
@@ -180,7 +213,31 @@ function docLink(c: NavContext) {
       : to === "SCR-004"
         ? { flowKind: code === "UF" ? "user" : "work" }
         : {};
-  return [{ label: "문서 보기", internal: true, onClick: () => c.go(to, carry) }];
+  const links: InnerLink[] = [
+    { label: "문서 보기", internal: true, onClick: () => c.go(to, carry) },
+  ];
+  // 다른 여섯 단계의 카드에서는 이 행동을 보이지 않는다.
+  if (stage?.id === "ia") {
+    links.push({
+      label: "구조로 보기",
+      internal: true,
+      onClick: hasMap(c) ? () => c.go("SCR-008") : undefined,
+    });
+  }
+  return links;
+}
+
+/** SCR-008-A04의 나가는 길 둘. 목록은 `screenState`가 만들고 여기서 누를 수 있게 한다.
+ *
+ * '항목으로 읽기'가 POL-022의 '지도 → 목록'이고 짝이 되는 '목록 → 지도'가
+ * SCR-003-A02의 '구조로 보기'다. */
+function mapCardLinks(c: NavContext): InnerLink[] {
+  return screenLinksFor(c.projectId, c.ui.selectedScreenId ?? null).map((l) => ({
+    label: l.label,
+    internal: true as const,
+    // 화면 파일이 없는 길은 누를 수 없다. 없는 화면을 그려 내지 않는다.
+    onClick: l.disabled ? undefined : () => c.go(l.to, l.carry),
+  }));
 }
 
 /** 영역 ID → 그 영역에 덧씌울 props. 여기에 없는 영역은 아무것도 덧씌우지 않는다. */
@@ -198,6 +255,13 @@ const WIRING: Record<string, (c: NavContext) => Record<string, unknown>> = {
   "SCR-002-A07": (c) => ({ onAction: () => c.go("SCR-007") }),
 
   "SCR-003-A01": (c) => ({ onBack: () => c.go("SCR-002") }),
+  // 정보 구조도 탭이 활성일 때만 탭 띠에 '구조로 보기'가 선다. 다른 탭에서는
+  // 글자도 핸들러도 비운다. 요구사항·정책서는 구조로 볼 것이 없다.
+  "SCR-003-A02": (c) => ({
+    tabAction: c.ui.docCode === "IA" ? "구조로 보기" : undefined,
+    onTabAction:
+      c.ui.docCode === "IA" && hasMap(c) ? () => c.go("SCR-008") : undefined,
+  }),
   "SCR-003-A04": (c) => ({ onSelect: (id: string) => follow(c, id) }),
 
   "SCR-004-A01": (c) => ({ onBack: () => c.go("SCR-002") }),
@@ -213,6 +277,14 @@ const WIRING: Record<string, (c: NavContext) => Record<string, unknown>> = {
 
   "SCR-007-A01": (c) => ({ onBack: () => c.go("SCR-002") }),
   "SCR-007-A04": (c) => ({ onSelect: (id: string) => follow(c, id) }),
+
+  "SCR-008-A01": (c) => ({ onBack: () => c.go("SCR-002") }),
+  "SCR-008-A04": (c) => ({ links: mapCardLinks(c) }),
+  // 받은 작업 단위를 그대로 보는 범위로 넘긴다. 뷰어가 범위를 다시 가르지
+  // 않는다(WF-045). A08이 받는 값과 같은 `work_units`의 ID다.
+  "SCR-008-A06": (c) => ({
+    onOpenFlow: (unitId: string) => c.go("SCR-004", { scopeId: unitId, flowKind: "user" }),
+  }),
 };
 
 /** 그 영역에 덧씌울 props. 걸린 길이 없으면 undefined. */

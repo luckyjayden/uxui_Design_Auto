@@ -15,6 +15,9 @@ import { RefList } from "../blocks/RefList/RefList";
 import { EmptyState } from "../blocks/EmptyState/EmptyState";
 import { ButtonGroup } from "../blocks/ButtonGroup/ButtonGroup";
 import { TabContent } from "../blocks/TabContent/TabContent";
+import { ScopePicker } from "../blocks/ScopePicker/ScopePicker";
+import { WorkUnitList } from "../blocks/WorkUnitList/WorkUnitList";
+import { ScreenMap } from "../blocks/ScreenMap/ScreenMap";
 import { Wireframe } from "./Wireframe";
 
 /* 블록 ID → 컴포넌트 대응표.
@@ -22,7 +25,7 @@ import { Wireframe } from "./Wireframe";
  * **이것이 블록을 찾는 유일한 자리다.** 화면이나 렌더러가 컴포넌트를 직접
  * import하지 않는다. 여기에 없는 블록은 '그리지 못한 블록'이 된다.
  *
- * 블록을 만들 때마다 한 줄씩 는다. 지금은 스물이고 영역 48개를 모두 덮는다.
+ * 블록을 만들 때마다 한 줄씩 는다. 지금은 스물셋이고 영역 57개를 모두 덮는다.
  * 빠진 자리가 생기면 그 영역이 '블록을 그리지 못했습니다'로 그려진다.
  *
  * 키는 화면 파일의 `block.id`와 글자 그대로 같아야 한다. `BLK-0001`처럼
@@ -83,6 +86,23 @@ const REGISTRY: Record<string, BlockComponent> = {
 
   // A-20. MVP 밖이라 만들지 않고 자리만 메운다. 화면설계서는 고치지 않았다.
   "BLK-0013": InfiniteList,
+
+  /* 아래 셋은 08의 둘째 바퀴에서 더했다. 비어 있던 영역 셋(SCR-004-A08,
+   * SCR-008-A03, SCR-008-A06)이 이것으로 메워져 덮기가 57/57이 된다.
+   *
+   * 셋 다 07이 '설계 props에 없는 제안 prop'을 남겨 두었으나(BRQ-0020의
+   * errorPath·errorKind, BRQ-0018의 selectedScreenId, BRQ-0017의
+   * highlightGroupTitle·emptyDescription·showBoundaryTags) **여기서 넘기지
+   * 않는다.** 화면 파일의 props에 없는 값을 08이 지어 넣으면 사람이 아직
+   * 정하지 않은 것을 정해 버리는 셈이다(POL-026). 기본값이 안전하게 잡혀
+   * 있어 넘기지 않아도 블록이 선다. */
+
+  // A-21. SCR-004-A08. 거르는 블록이 아니라 보는 범위를 바꾸는 블록이다.
+  "BRQ-0020": ScopePicker,
+  // A-22. SCR-008-A06. 묶음 머리·화면 칩·'유저 플로우 보기' 셋이 서로 다른 일을 한다.
+  "BRQ-0018": WorkUnitList,
+  // A-23. SCR-008-A03. 같은 두 화면 사이라도 trigger가 다르면 화살표를 따로 긋는다.
+  "BRQ-0017": ScreenMap,
 };
 
 /** 그 블록의 컴포넌트. 아직 만들지 않았으면 undefined. */

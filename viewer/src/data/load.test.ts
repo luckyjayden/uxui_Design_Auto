@@ -7,6 +7,7 @@ import {
   screen,
   screenIds,
   status,
+  transitions,
   workUnits,
 } from "./load";
 
@@ -18,17 +19,18 @@ describe("load — 저장소를 읽는 유일한 통로", () => {
     expect(projectIds()).toContain("ux-ai-studio");
   });
 
-  it("화면 일곱 장을 ia.json 순서로 돌려준다", () => {
+  it("화면 여덟 장을 ia.json 순서로 돌려준다", () => {
     expect(screenIds("ux-ai-studio")).toEqual([
       "SCR-001", "SCR-002", "SCR-003", "SCR-004", "SCR-005", "SCR-006", "SCR-007",
+      "SCR-008",
     ]);
   });
 
-  it("화면 파일을 읽고 영역이 48개다", () => {
+  it("화면 파일을 읽고 영역이 57개다", () => {
     const total = screenIds("ux-ai-studio")
       .map((id) => screen("ux-ai-studio", id)?.areas.length ?? 0)
       .reduce((a, b) => a + b, 0);
-    expect(total).toBe(48);
+    expect(total).toBe(57);
   });
 
   it("영역마다 블록과 요구사항과 정책이 하나 이상 있다", () => {
@@ -43,14 +45,24 @@ describe("load — 저장소를 읽는 유일한 통로", () => {
 
   it("문서 항목을 읽는다", () => {
     expect(items("ux-ai-studio", "REQ")).toHaveLength(21);
-    expect(items("ux-ai-studio", "POL")).toHaveLength(21);
-    expect(items("ux-ai-studio", "UF")).toHaveLength(42);
-    expect(items("ux-ai-studio", "WF")).toHaveLength(42);
+    expect(items("ux-ai-studio", "POL")).toHaveLength(22);
+    expect(items("ux-ai-studio", "UF")).toHaveLength(47);
+    expect(items("ux-ai-studio", "WF")).toHaveLength(47);
   });
 
-  it("작업 단위 넷을 읽는다", () => {
+  it("작업 단위 다섯을 읽는다", () => {
     const wu = workUnits("ux-ai-studio");
-    expect(wu.map((w) => w.id)).toEqual(["WU-001", "WU-002", "WU-003", "WU-004"]);
+    expect(wu.map((w) => w.id)).toEqual([
+      "WU-001", "WU-002", "WU-003", "WU-004", "WU-005",
+    ]);
+  });
+
+  it("이동 27건을 화면 항목에서 펼친다", () => {
+    const list = transitions("ux-ai-studio");
+    expect(list).toHaveLength(27);
+    // 들어가는 길 둘과 나오는 길 넷이 모두 저장소에 적혀 있다(POL-022).
+    expect(list.filter((t) => t.to === "SCR-008")).toHaveLength(2);
+    expect(list.filter((t) => t.from === "SCR-008")).toHaveLength(4);
   });
 
   it("문서 상태를 읽는다. 뷰어는 바꾸지 않는다", () => {

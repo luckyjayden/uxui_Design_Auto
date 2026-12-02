@@ -1,0 +1,54 @@
+/* Figma node 18:1050. 값은 시안 그림(base-BoundaryTag 18:1050)을 픽셀로 쟀다.
+ *
+ *   꼬리표 높이 24. 바탕 bg/subtle(#f5f5f5), 모서리 radius/4
+ *   테두리는 **점선 1px**이고 색이 #a3a3a3이다. 점은 3.5 긋고 1.5 쉬어
+ *     다섯 픽셀마다 되풀이한다 — `3 2`로 옮겼다
+ *   좌우 안쪽 여백 space/8(테두리 1 + 8이면 화살표 먹이 x=33에서 시작하는데
+ *     시안이 34였다), 화살표와 글 사이 space/4
+ *   글은 type/caption/s 12 Regular · text/primary다. 시안에서 글자 폭이 199,
+ *     Pretendard 12 Regular가 192였다(그림이 1.03배 넓게 나온다). 가장 짙은
+ *     점이 (26,26,26)이라 #1a1a1a다
+ *   화살표는 10 × 8의 가는 선이고 굵기가 1 남짓이다
+ *
+ * **점선 색 #a3a3a3에 맞는 border 토큰이 tokens.css에 없다.**
+ * border/default는 #e3e3e3, border/strong은 #1a1a1a라 둘 다 아니다.
+ * 값이 똑같은 것은 `--color-text-disabled`(#a3a3a3) 하나뿐이라 그것을 쓰고
+ * 까닭을 여기 적는다. Figma에 `border/muted`처럼 이 값을 가진 토큰이 따로
+ * 있다면 그 이름을 그대로 받아야 한다. 이름을 지어내지 않았다. */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  min-height: 24px;
+  padding: 0 var(--space-8);
+  border: 1px dashed var(--color-text-disabled);
+  border-radius: var(--radius-4);
+  background: var(--color-bg-subtle);
+  font-size: var(--type-caption-s-size);
+  font-weight: var(--type-caption-s-weight);
+  line-height: var(--type-caption-s-line);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.arrow {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ID도 본문 글꼴이다. 고정폭으로 찍으면 글자 폭이 시안과 어긋난다 —
+ * 시안의 글자 폭 199는 Pretendard 12 Regular로 잰 192와 맞고, Figma의
+ * `type/code/s`도 Pretendard Regular 12다(BRQ-0020이 같은 자리에서 고쳤다). */
+.ids {
+  color: var(--color-text-primary);
+}
+
+.label {
+  color: var(--color-text-primary);
+}
