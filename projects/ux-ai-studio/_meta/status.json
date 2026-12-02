@@ -47,9 +47,9 @@
     },
     {
       "doc": "SB",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-12-01",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 30,
       "work_units": [
         {
@@ -64,11 +64,11 @@
         {
           "id": "WU-002",
           "title": "문서와 플로우 보기",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-12-01",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
           "pr": 30,
-          "note": "QA-02 실패. SCR-003-A02의 디스크립션이 아직 POL-004라고 적습니다. 이 영역은 policies에 POL-022가 이미 있어 한 줄만 고치면 됩니다. PR #28 병합으로 2026-12-01에 승인됐으나 사람이 고치려고 다시 내렸습니다(PR #27 전례)."
+          "note": "09 재판정(IQ-05)을 받아 다시 내립니다. SCR-004-A08의 예외가 'ia.json을 읽지 못하면 파일 경로를 보인다'고 적는데 그 경로를 받을 prop이 props에 없어 뷰어에서 설 수 없습니다. errorPath·errorKind를 설계에 넣으러 엽니다. PR #30 병합으로 2026-12-01에 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-003",
@@ -89,11 +89,11 @@
         {
           "id": "WU-005",
           "title": "정보 구조도 지도",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-12-01",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
           "pr": 28,
-          "note": "정보 구조도 0.5.0이 SCR-008을 담으려 새로 세운 묶음입니다."
+          "note": "09 재판정(IQ-05)을 받아 다시 내립니다. SCR-008-A06의 인터랙션 2번이 '지도에서 고른 화면 카드와 같게 둔다'는데 들어오는 자리가 없고, SCR-008-A03은 묶음 이름표와 빈 상태 둘째 줄을 받을 자리가 없습니다. selectedScreenId·highlightGroupTitle·emptyDescription과, 경계 꼬리표를 어느 영역이 쥐는지(showBoundaryTags)를 정하러 엽니다. PR #28 병합으로 2026-12-01에 승인됐으나 사람이 정해 내렸습니다."
         }
       ]
     },
