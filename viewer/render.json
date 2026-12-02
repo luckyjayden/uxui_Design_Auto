@@ -1,6 +1,6 @@
 {
   "doc": "RND",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "note": "화면 여덟 장에 무엇이 그려졌고 무엇이 비었는지 적는다. 파이프라인 v2의 08 Wireframe Rendering이 만든다. areas_rendered + areas_unrendered는 화면 파일의 areas와 수도 차례도 같아야 하고, transitions_wired는 ia.json의 transitions를 글자 그대로 옮긴 것이다. 여기에 적은 것이 참인지는 viewer/src/screens/ScreenView.test.tsx(그린 영역)와 viewer/src/screens/transitions.test.tsx(걸린 길)가 눌러 보며 지킨다.",
   "entry": {
     "router": "viewer/src/router.tsx",
@@ -9,16 +9,17 @@
     "wiring": "viewer/src/screens/transitions.ts",
     "note": "화면은 파일 경로를 직접 알지 않는다. 저장소로 가는 길은 data/load.ts 하나뿐이다(DEV 9절). 뷰어는 읽기만 한다(POL-034). 영역 하나가 던진 예외는 AreaBoundary가 그 자리에서 멈춰 세우므로 한 영역이 죽어도 나머지 영역은 선다.",
     "boundary": "viewer/src/render/AreaBoundary.tsx",
-    "state": "viewer/src/data/screenState.ts"
+    "state": "viewer/src/data/screenState.ts",
+    "registry": "viewer/src/render/blockRegistry.ts"
   },
   "coverage": {
     "screens": 8,
     "areas": 57,
-    "rendered": 54,
-    "unrendered": 3,
-    "ratio": 0.947,
+    "rendered": 57,
+    "unrendered": 0,
+    "ratio": 1.0,
     "transitions": 27,
-    "note": "영역 57개 가운데 54개가 블록으로 그려진다(54/57 = 0.947). 남은 셋은 블록이 레지스트리에 없어 그리지 못한 자리이고 08이 만들지 않는다 — missing_blocks에 적어 07 implement로 넘긴다. 이동 27건이 모두 눌리는 자리를 갖는다."
+    "note": "영역 57개가 모두 블록으로 그려진다(57/57 = 1.0). 못 그린 자리가 하나도 없다 — 07이 BRQ-0020·0018·0017을 만들어 마지막 셋(SCR-004-A08, SCR-008-A03, SCR-008-A06)이 메워졌고 blockRegistry에 줄 셋이 늘었다. 이동 27건이 모두 눌리는 자리를 갖는다. 영역이 저장소의 값으로 서는지는 viewer/src/screens/ScreenView.test.tsx가 ia.json을 세어 맞대어 본다."
   },
   "deferred": [
     {
@@ -85,7 +86,7 @@
       "id": "RND-D11",
       "target": "SCR-008",
       "owner_agent": "총괄",
-      "detail": "게이트가 이 줄을 통과시키지 못한다. check_gate.py의 complete_render는 areas_rendered + areas_unrendered를 **이어 붙여** 화면 파일의 areas와 글자까지 맞대어 본다. 그래서 못 그린 영역이 맨 뒤에 몰려 있을 때만 통과한다 — SCR-004는 A08 하나가 끝에 있어 맞지만 SCR-008은 A03과 A06이 가운데라 어떤 차례로 적어도 이어 붙인 것이 A01..A08이 되지 않는다. 형식 자체가 가운데가 빈 것을 담지 못한다. 두 목록은 저마다 화면 파일 차례를 지키고 합치면 영역 여덟이 빠짐없이 나온다. PIPELINE_V2 5절이 요구하는 '그린 자리(안내 포함)의 수와 차례'는 지켜져 있으므로 고칠 곳은 render.json이 아니라 게이트의 대조 방법이다. 렌더러가 고칠 자리가 아니라 적어 넘긴다."
+      "detail": "이 판에서는 걸리지 않는다. 못 그린 영역이 하나도 없어 areas_unrendered가 모두 비었고, areas_rendered만으로 화면 파일의 areas와 수도 차례도 같아졌다. **다만 대조 방법의 한계는 그대로다.** check_gate.py의 complete_render는 areas_rendered + areas_unrendered를 **이어 붙여** 화면 파일의 areas와 맞대어 보므로, 앞으로 어느 화면이든 **가운데가 비면** 어떤 차례로 적어도 통과할 수 없다. 앞서 SCR-008이 그랬다 — A03과 A06이 가운데라 이어 붙인 것이 A01..A08이 되지 않았다. 형식 자체가 가운데가 빈 것을 담지 못한다. 고칠 곳은 render.json이 아니라 게이트의 대조 방법이고, 렌더러가 고칠 자리가 아니라 적어 둔다. 게이트는 08이 고치지 않았다."
     }
   ],
   "items": [
@@ -238,11 +239,10 @@
         "SCR-004-A04",
         "SCR-004-A05",
         "SCR-004-A06",
-        "SCR-004-A07"
-      ],
-      "areas_unrendered": [
+        "SCR-004-A07",
         "SCR-004-A08"
       ],
+      "areas_unrendered": [],
       "transitions_wired": [
         {
           "to": "SCR-003",
@@ -259,7 +259,7 @@
           "prop": "onBack"
         }
       ],
-      "note": "A03과 A04가 화면 파일에서 둘 다 `edges`를 가리킨다. 한 객체가 다이어그램의 선과 참조 줄의 두 모양을 함께 들도록 채웠고 값은 모두 플로우 JSON의 것이다. 그래서 A04는 '고른 분기 노드의 연결'이 아니라 연결 전부를 보인다 — 디스크립션과 어긋나는 자리로 05에 넘긴다. 워크 플로우에는 `next`가 하나도 없어 탭을 바꾸면 선이 없고 A04는 '정책 없음'이 선다. A08(범위 고르개)은 BRQ-0020이 레지스트리에 없어 '블록을 그리지 못했습니다'로 선다. 값은 다 차 있다 — scopes는 work_units 다섯과 '전체', scopeId의 기본값은 첫 묶음(WU-001), boundaryTags는 flow_scope의 boundary_out·boundary_in이다. 그래서 A03은 지금도 고른 범위의 노드 16개와 선 16개만 그린다. 범위는 지도(SCR-008)의 '이 묶음의 유저 플로우 보기'로 들어올 때도 바뀐다."
+      "note": "A03과 A04가 화면 파일에서 둘 다 `edges`를 가리킨다. 한 객체가 다이어그램의 선과 참조 줄의 두 모양을 함께 들도록 채웠고 값은 모두 플로우 JSON의 것이다. 그래서 A04는 '고른 분기 노드의 연결'이 아니라 연결 전부를 보인다 — 디스크립션과 어긋나는 자리로 05에 넘긴다. 워크 플로우에는 `next`가 하나도 없어 탭을 바꾸면 선이 없고 A04는 '정책 없음'이 선다. A08(범위 고르개)이 BRQ-0020으로 섰다 — 칩 여섯이 늘어서고(work_units 다섯 + '전체') 기본값은 첫 묶음(WU-001)이다. 그래서 A03은 고른 범위의 노드 16개와 선 16개만 그리고, 범위 밖으로 나가는 선은 boundaryTags로 넘어가 있다(BRQ-0009에 그 prop이 없어 아직 그려지지는 않는다 — RND-D8). 범위는 지도(SCR-008)의 '이 묶음의 유저 플로우 보기'로 들어올 때도 바뀐다."
     },
     {
       "screen_id": "SCR-005",
@@ -392,15 +392,14 @@
       "areas_rendered": [
         "SCR-008-A01",
         "SCR-008-A02",
+        "SCR-008-A03",
         "SCR-008-A04",
         "SCR-008-A05",
+        "SCR-008-A06",
         "SCR-008-A07",
         "SCR-008-A08"
       ],
-      "areas_unrendered": [
-        "SCR-008-A03",
-        "SCR-008-A06"
-      ],
+      "areas_unrendered": [],
       "transitions_wired": [
         {
           "to": "SCR-005",
@@ -431,35 +430,18 @@
           "prop": "onBack"
         }
       ],
-      "note": "영역 여덟 가운데 여섯이 선다. A03(BRQ-0017)과 A06(BRQ-0018)은 블록이 없어 자리만 지킨다. 수는 ia.json에서 센 것이다 — 화면 8, 이동 27, 작업 단위 5를 화면에 박아 두지 않았다(REQ-020). 화면을 고르는 자리가 지도(A03)라 그 블록이 없는 동안에는 A05의 이동 줄을 눌러 고른 카드를 옮긴다. 줄을 눌러도 화면을 떠나지 않는다(POL-022). 나가는 길 둘은 A04의 카드에 함께 달리고 화면 파일이 없는 화면은 '화면설계서 보기'를 누를 수 없다. SCR-004로 가는 길은 걸어 두었으나 누를 자리(A06)가 아직 없다."
+      "note": "영역 여덟이 모두 선다. 수는 ia.json에서 센 것이다 — 화면 8, 이동 27, 작업 단위 5를 화면에 박아 두지 않았다(REQ-020). A03(BRQ-0017)이 화면 카드 8개를 늘어놓고 이동 27건을 하나도 묶지 않고 긋는다. 같은 두 화면 사이라도 trigger가 다르면 화살표가 둘이다(SCR-006 → SCR-002). 카드를 눌러도 화면을 떠나지 않고 고른 것만 바뀌어 A04·A05가 따라 바뀐다. A06(BRQ-0018)이 묶음 다섯과 속한 화면 칩 8개를 보이고 상태 배지는 _meta/status.json의 SB 줄에서 읽는다. '이 묶음의 유저 플로우 보기'가 SCR-004로 가는 길의 누르는 자리다. 나가는 길 둘은 A04의 카드에 함께 달리고 화면 파일이 없는 화면은 '화면설계서 보기'를 누를 수 없다. 경계 꼬리표(showBoundaryTags)는 07이 제안으로 둔 것이라 켜지 않았다."
     }
   ],
   "origin": "ai",
-  "updated_at": "2026-12-01",
-  "missing_blocks": [
-    {
-      "block": "BRQ-0020",
-      "area": "SCR-004-A08",
-      "title": "범위 고르개",
-      "owner_agent": "implement",
-      "detail": "컴포넌트가 없어 그 자리에 블록 ID와 '블록을 그리지 못했습니다'가 선다. 영역은 여덟째 자리를 그대로 지킨다(POL-014). 넘길 값은 이미 다 있다 — screenState가 scopes·scopeId·boundaryTags를 ia.json의 work_units에서 만들어 두었으므로 컴포넌트가 생기면 바로 선다."
-    },
-    {
-      "block": "BRQ-0017",
-      "area": "SCR-008-A03",
-      "title": "화면 지도",
-      "owner_agent": "implement",
-      "detail": "지도가 없어 화면 카드를 눌러 고르는 자리가 서지 않는다. 노드 8개와 화살표 27개는 screenNodes·screenEdges에 이미 들어 있다. 고른 화면은 A05의 이동 줄을 눌러 옮길 수 있어 A04·A05는 그대로 돈다."
-    },
-    {
-      "block": "BRQ-0018",
-      "area": "SCR-008-A06",
-      "title": "작업 단위 묶음 목록",
-      "owner_agent": "implement",
-      "detail": "묶음 목록이 없어 '이 묶음의 유저 플로우 보기'를 누를 자리가 없다. SCR-008 → SCR-004의 길은 transitions.ts에 걸어 두었고 묶음 다섯과 상태는 workUnits에 들어 있다. 컴포넌트가 생기면 누르는 자리만 붙는다."
-    }
-  ],
+  "updated_at": "2026-12-02",
+  "missing_blocks": [],
   "history": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-02",
+      "change": "07이 만든 BRQ-0020 범위 고르개·BRQ-0018 작업 단위 묶음 목록·BRQ-0017 화면 지도를 blockRegistry에 걸어 비어 있던 영역 셋을 메웠다. 영역 덮기 54/57 → 57/57, missing_blocks가 비었다. 07이 제안으로만 남긴 prop 여섯(errorPath·errorKind·selectedScreenId·highlightGroupTitle·emptyDescription·showBoundaryTags)은 화면 파일의 props에 없어 넘기지 않았다(POL-026). 블록도 blocks.json도 고치지 않았다."
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-01",

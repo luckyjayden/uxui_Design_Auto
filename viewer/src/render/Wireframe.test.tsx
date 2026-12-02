@@ -37,7 +37,7 @@ describe("Wireframe (BRQ-0011) — 블록이 없어도 선다", () => {
       "BLK-0001", "BLK-0003", "BLK-0012", "BLK-0013", "BLK-0020",
       "BRQ-0001", "BRQ-0002", "BRQ-0003", "BRQ-0004", "BRQ-0005", "BRQ-0006",
       "BRQ-0007", "BRQ-0008", "BRQ-0009", "BRQ-0010", "BRQ-0011", "BRQ-0012",
-      "BRQ-0013", "BRQ-0014", "BRQ-0015",
+      "BRQ-0013", "BRQ-0014", "BRQ-0015", "BRQ-0017", "BRQ-0018", "BRQ-0020",
     ]);
   });
 
@@ -48,17 +48,15 @@ describe("Wireframe (BRQ-0011) — 블록이 없어도 선다", () => {
     expect(query.queryAllByText("블록을 그리지 못했습니다")).toHaveLength(missing.length);
   });
 
-  /* 못 그린 자리는 **블록이 아직 없는 셋뿐**이다. 블록은 07 implement의 몫이고
-   * 08은 만들지 않는다. 이 줄이 07로 돌려보낼 목록이다. */
-  it("블록이 없어 못 그린 자리는 셋뿐이다", () => {
+  /* 블록이 없어 못 그린 자리가 **하나도 없다.** 07이 BRQ-0020·0018·0017을
+   * 만들어 마지막 셋(SCR-004-A08, SCR-008-A03, SCR-008-A06)이 메워졌다.
+   * 이 줄이 비어 있는 동안은 07로 돌려보낼 자리가 없다는 뜻이고, 새 화면이
+   * 들어와 블록이 모자라면 여기에 다시 줄이 선다. */
+  it("블록이 없어 못 그린 자리가 하나도 없다", () => {
     const missing = screenIds(P).flatMap((id) =>
       unrenderedOf(id).map((a) => `${a.id} ${a.block.id}`),
     );
-    expect(missing).toEqual([
-      "SCR-004-A08 BRQ-0020",
-      "SCR-008-A03 BRQ-0017",
-      "SCR-008-A06 BRQ-0018",
-    ]);
+    expect(missing).toEqual([]);
   });
 
   it("블록이 있는 자리는 블록으로 그린다", () => {

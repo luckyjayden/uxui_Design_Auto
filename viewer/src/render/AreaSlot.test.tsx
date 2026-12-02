@@ -119,3 +119,35 @@ describe("AreaSlot — 미리보기 장치는 chrome에만 달린다", () => {
     expect(query.getByText("그려진 블록")).toBeInTheDocument();
   });
 });
+
+/* 블록이 그리다 던졌을 때. 08의 둘째 바퀴에서 여기로 옮겼다.
+ *
+ * 앞서는 SCR-008이 실제로 던져서 ScreenView의 시험이 이것을 함께 보았는데,
+ * 그 뿌리를 뽑고 나니 저장소에 던지는 블록이 하나도 없다. 경계가 일하는지를
+ * 저장소의 사고에 기대지 않도록 던지는 가짜 블록을 끼워 본다. */
+describe("AreaSlot — 블록이 그리다 던졌을 때", () => {
+  function drawThrowing() {
+    // React가 경계에 잡힌 예외를 콘솔로 한 번 더 흘린다. 시험의 소리만 줄인다.
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    lookup.mockReturnValue(() => {
+      throw new Error("counts가 배열이 아닙니다");
+    });
+    const out = draw();
+    quiet.mockRestore();
+    return out;
+  }
+
+  it("그 자리에 무엇이 터졌는지 적고 고치지 않는다", () => {
+    drawThrowing();
+    expect(query.getByText(/블록이 그리다 멈췄습니다/)).toBeInTheDocument();
+    expect(query.getByText(/counts가 배열이 아닙니다/)).toBeInTheDocument();
+  });
+
+  it("터진 자리도 영역 ID와 블록 ID를 그대로 들고 선다 (POL-014)", () => {
+    const { container } = drawThrowing();
+    const slot = container.querySelector("[data-area-id]")!;
+    expect(slot).toHaveAttribute("data-area-id", "SCR-005-A03");
+    expect(slot).toHaveAttribute("data-block-id", "BRQ-0011");
+    expect(slot).toHaveAttribute("data-rendered", "false");
+  });
+});
