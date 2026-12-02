@@ -1131,6 +1131,29 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "RUN-038의 재판정입니다. 그 사이 08이 두 바퀴(RUN-042), 07이 세 바퀴(RUN-043·044·045) 돌아 영역 덮기가 48/57에서 57/57이 되고 블록 셋이 생겼습니다. 여섯 실패를 모두 다시 봅니다. 통과 3 · 실패 5 (0.1.0은 2/6). IQ-01이 1.0으로 닫혔고 IQ-07은 코드 59개 파일을 처음부터 다시 훑어 통과를 유지했습니다. IQ-02·06·08이 한 뿌리로 묶입니다 — TabContentProps에 tabAction·onTabAction이 없는데 08은 transitions.ts에서 같은 이름으로 이미 넘기고 있어 IQ-06의 owner를 render가 아닌 implement로 두었습니다. 제안 prop 여섯은 실패로 세지 않고 POL-026 미결로 적었습니다. blocks.json 자체 모순도 짚혔습니다(23종의 areas 합 51 대 coverage 57). 총괄이 검산해 게이트 통과와 그 수들을 확인했습니다."
+    },
+    {
+      "run_id": "RUN-047",
+      "agent": "screen",
+      "work_unit": "WU-002",
+      "started_at": "2026-12-02T12:05:00+09:00",
+      "finished_at": "2026-12-02T17:05:00+09:00",
+      "read": [
+        "viewer/impl-validation.json",
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/src/blocks/ScopePicker/ScopePicker.tsx",
+        "viewer/blocks.json",
+        "viewer/src/render/resolveProps.ts",
+        "projects/ux-ai-studio/screens/SCR-004.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "09 재판정의 IQ-05를 닫으러 돕니다. SCR-004-A08의 props에 errorPath·errorKind를 넣습니다. 07이 제안으로만 두었고 사람이 설계에 넣기로 정했습니다. errorPath·errorKind를 넣고 값을 받을 자리로 state에 iaErrorPath·iaErrorKind(초기값 null)를 두었습니다. 경로를 글자 그대로 박으면 errorPath가 늘 참이라 평소에도 오류 줄이 서므로 state 키로 가리키는 쪽이 맞습니다(resolveProps의 규칙). 설계·blocks.json·컴포넌트 세 집합의 prop 이름이 일곱으로 완전히 같음을 확인했습니다. exceptions·블록·interactions·refs는 한 글자도 고치지 않았습니다. STORYBOARD 0.8.4 → 0.8.5. 설계가 바뀌어 시험 둘이 낡은 기대값이 되었고(ScopePicker.test.tsx의 '다섯', ScreenView.test.tsx의 '제안 prop 다섯을 08이 지어 넣지 않는다'), 그 둘은 viewer 아래라 07·08의 몫이라 건드리지 않았습니다. iaErrorPath에 값을 세우는 것도 08의 몫입니다 — load.ts의 read()가 아직 실패를 알리지 않습니다."
     }
   ]
 }
