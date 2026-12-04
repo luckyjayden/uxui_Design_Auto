@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen as query, fireEvent } from "@testing-library/react";
-import { ScreenMap, type ScreenMapEdge } from "./ScreenMap";
+import { ScreenMap, type ScreenMapEdge, type ScreenMapProps } from "./ScreenMap";
 import { ScreenNode } from "../../base/ScreenNode/ScreenNode";
 import { BoundaryTag } from "../../base/BoundaryTag/BoundaryTag";
 import { screen as loadScreen } from "../../data/load";
@@ -37,17 +37,21 @@ const labels = () => [...document.querySelectorAll("[data-edge-label]")];
 const cards = () => [...document.querySelectorAll("[data-screen-node]")];
 
 describe("BRQ-0017 화면 지도 — 설계가 적은 props를 그대로 받는다 (POL-026)", () => {
-  it("SCR-008-A03의 props 키 여섯이 컴포넌트의 prop 이름과 글자 그대로 같다", () => {
-    expect(Object.keys(a03.props).sort()).toEqual(
-      [
-        "nodes",
-        "edges",
-        "selectedNodeId",
-        "onSelectNode",
-        "highlightGroupId",
-        "emptyMessage",
-      ].sort(),
-    );
+  it("SCR-008-A03의 props 키 여덟이 컴포넌트의 prop 이름과 글자 그대로 같다", () => {
+    // keyof로 묶어 두어 컴포넌트가 이 이름을 받지 않으면 tsc -b가 먼저 깨진다.
+    // highlightGroupTitle·emptyDescription은 PR #33(f98cc4a)이 설계에 넣은 둘이다.
+    // showBoundaryTags는 설계에 없는 제안으로 남아 있어 여기에 들지 않는다.
+    const names: (keyof ScreenMapProps)[] = [
+      "nodes",
+      "edges",
+      "selectedNodeId",
+      "onSelectNode",
+      "highlightGroupId",
+      "emptyMessage",
+      "highlightGroupTitle",
+      "emptyDescription",
+    ];
+    expect(Object.keys(a03.props).sort()).toEqual([...names].sort());
   });
 
   it("이 블록을 쓰는 영역은 SCR-008-A03 하나다", () => {

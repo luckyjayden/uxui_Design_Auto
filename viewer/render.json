@@ -1,6 +1,6 @@
 {
   "doc": "RND",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "note": "화면 여덟 장에 무엇이 그려졌고 무엇이 비었는지 적는다. 파이프라인 v2의 08 Wireframe Rendering이 만든다. areas_rendered + areas_unrendered는 화면 파일의 areas와 수도 차례도 같아야 하고, transitions_wired는 ia.json의 transitions를 글자 그대로 옮긴 것이다. 여기에 적은 것이 참인지는 viewer/src/screens/ScreenView.test.tsx(그린 영역)와 viewer/src/screens/transitions.test.tsx(걸린 길)가 눌러 보며 지킨다.",
   "entry": {
     "router": "viewer/src/router.tsx",
@@ -259,7 +259,7 @@
           "prop": "onBack"
         }
       ],
-      "note": "A03과 A04가 화면 파일에서 둘 다 `edges`를 가리킨다. 한 객체가 다이어그램의 선과 참조 줄의 두 모양을 함께 들도록 채웠고 값은 모두 플로우 JSON의 것이다. 그래서 A04는 '고른 분기 노드의 연결'이 아니라 연결 전부를 보인다 — 디스크립션과 어긋나는 자리로 05에 넘긴다. 워크 플로우에는 `next`가 하나도 없어 탭을 바꾸면 선이 없고 A04는 '정책 없음'이 선다. A08(범위 고르개)이 BRQ-0020으로 섰다 — 칩 여섯이 늘어서고(work_units 다섯 + '전체') 기본값은 첫 묶음(WU-001)이다. 그래서 A03은 고른 범위의 노드 16개와 선 16개만 그리고, 범위 밖으로 나가는 선은 boundaryTags로 넘어가 있다(BRQ-0009에 그 prop이 없어 아직 그려지지는 않는다 — RND-D8). 범위는 지도(SCR-008)의 '이 묶음의 유저 플로우 보기'로 들어올 때도 바뀐다."
+      "note": "A03과 A04가 화면 파일에서 둘 다 `edges`를 가리킨다. 한 객체가 다이어그램의 선과 참조 줄의 두 모양을 함께 들도록 채웠고 값은 모두 플로우 JSON의 것이다. 그래서 A04는 '고른 분기 노드의 연결'이 아니라 연결 전부를 보인다 — 디스크립션과 어긋나는 자리로 05에 넘긴다. 워크 플로우에는 `next`가 하나도 없어 탭을 바꾸면 선이 없고 A04는 '정책 없음'이 선다. A08(범위 고르개)이 BRQ-0020으로 섰다 — 칩 여섯이 늘어서고(work_units 다섯 + '전체') 기본값은 첫 묶음(WU-001)이다. 그래서 A03은 고른 범위의 노드 16개와 선 16개만 그리고, 범위 밖으로 나가는 선은 boundaryTags로 넘어가 있다(BRQ-0009에 그 prop이 없어 아직 그려지지는 않는다 — RND-D8). 범위는 지도(SCR-008)의 '이 묶음의 유저 플로우 보기'로 들어올 때도 바뀐다. A08은 PR #33으로 설계가 준 errorPath·errorKind를 state의 iaErrorPath·iaErrorKind에서 받는다. ia.json을 읽지 못했을 때만 그 저장소 경로와 \"missing\"이 서고, 읽었으면 둘 다 null이다. \"broken\"은 세우지 않는다 — 뷰어는 빌드 때 JSON을 묶어 들이므로 실행 중에는 깨진 것과 없는 것을 가를 수 없다."
     },
     {
       "screen_id": "SCR-005",
@@ -430,13 +430,18 @@
           "prop": "onBack"
         }
       ],
-      "note": "영역 여덟이 모두 선다. 수는 ia.json에서 센 것이다 — 화면 8, 이동 27, 작업 단위 5를 화면에 박아 두지 않았다(REQ-020). A03(BRQ-0017)이 화면 카드 8개를 늘어놓고 이동 27건을 하나도 묶지 않고 긋는다. 같은 두 화면 사이라도 trigger가 다르면 화살표가 둘이다(SCR-006 → SCR-002). 카드를 눌러도 화면을 떠나지 않고 고른 것만 바뀌어 A04·A05가 따라 바뀐다. A06(BRQ-0018)이 묶음 다섯과 속한 화면 칩 8개를 보이고 상태 배지는 _meta/status.json의 SB 줄에서 읽는다. '이 묶음의 유저 플로우 보기'가 SCR-004로 가는 길의 누르는 자리다. 나가는 길 둘은 A04의 카드에 함께 달리고 화면 파일이 없는 화면은 '화면설계서 보기'를 누를 수 없다. 경계 꼬리표(showBoundaryTags)는 07이 제안으로 둔 것이라 켜지 않았다."
+      "note": "영역 여덟이 모두 선다. 수는 ia.json에서 센 것이다 — 화면 8, 이동 27, 작업 단위 5를 화면에 박아 두지 않았다(REQ-020). A03(BRQ-0017)이 화면 카드 8개를 늘어놓고 이동 27건을 하나도 묶지 않고 긋는다. 같은 두 화면 사이라도 trigger가 다르면 화살표가 둘이다(SCR-006 → SCR-002). 카드를 눌러도 화면을 떠나지 않고 고른 것만 바뀌어 A04·A05가 따라 바뀐다. A06(BRQ-0018)이 묶음 다섯과 속한 화면 칩 8개를 보이고 상태 배지는 _meta/status.json의 SB 줄에서 읽는다. '이 묶음의 유저 플로우 보기'가 SCR-004로 가는 길의 누르는 자리다. 나가는 길 둘은 A04의 카드에 함께 달리고 화면 파일이 없는 화면은 '화면설계서 보기'를 누를 수 없다. A03은 PR #33으로 설계가 준 highlightGroupTitle(state의 selectedUnitTitle, A06에서 고른 묶음의 work_units 제목)과 emptyDescription(글자 그대로)을, A06은 selectedScreenId(지도와 같은 state 키)를 받는다. 경계 꼬리표(showBoundaryTags)는 여전히 화면 파일의 props에 없어 넘기지 않았다(POL-026)."
     }
   ],
   "origin": "ai",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-04",
   "missing_blocks": [],
   "history": [
+    {
+      "version": "0.4.0",
+      "date": "2026-12-04",
+      "change": "PR #33(승인 병합)으로 화면설계서 props가 된 다섯을 블록까지 잇는다. SCR-008의 selectedUnitTitle을 고른 묶음의 work_units 제목으로 세우고(A03 highlightGroupTitle), SCR-004의 iaErrorPath·iaErrorKind를 ia.json을 읽지 못했을 때만 세운다(A08 errorPath·errorKind, 예외 6번). A03 emptyDescription과 A06 selectedScreenId는 이미 그대로 넘어가고 있었다. 08이 지어 넣지 않는 경계를 '블록에 가는 prop은 화면 파일의 props와 ia.json 이동이 정한 콜백 자리뿐'으로 시험이 화면 파일에서 읽어 지키게 했고, showBoundaryTags는 여전히 넘기지 않는다. SCR-007 시험이 변경 건수를 박지 않고 저장소의 changes.json과 ID를 차례까지 맞댄다. 영역 덮기 57/57, 이동 27은 그대로다."
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-02",

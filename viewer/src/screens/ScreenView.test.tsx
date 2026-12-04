@@ -2,8 +2,11 @@ import { describe, expect, it } from "vitest";
 import { render, screen as query } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { ScreenView } from "./ScreenView";
-import { screen as loadScreen, screenIds, transitions, workUnits } from "../data/load";
+import { repoPath, screen as loadScreen, screenIds, transitions, workUnits } from "../data/load";
+import { buildState } from "../data/screenState";
 import { lookup } from "../render/blockRegistry";
+import { resolveProps } from "../render/resolveProps";
+import { HOPS, wire } from "./transitions";
 
 /* 맞댈 수는 **저장소에서 센다.** 시험에 수를 박아 두면 ia.json이 바뀌었을 때
  * 거짓으로 통과한다(REQ-020). 모두 data/load.ts 하나를 거쳐 읽는다(DEV 9절). */
@@ -13,9 +16,9 @@ const TRANSITIONS = transitions(P).length;
 const UNITS = workUnits(P).length;
 const UNIT_SCREENS = workUnits(P).reduce((n, u) => n + (u.screens ?? []).length, 0);
 
-function at(screenId: string) {
+function at(screenId: string, carry?: Record<string, unknown>) {
   return render(
-    <MemoryRouter initialEntries={["/ux-ai-studio"]}>
+    <MemoryRouter initialEntries={[{ pathname: "/ux-ai-studio", state: carry ?? null }]}>
       <Routes>
         <Route path=":projectId" element={<ScreenView screenId={screenId} />} />
       </Routes>
@@ -129,19 +132,104 @@ describe("render.json이 적을 것 — 화면 여덟 장을 실제로 그려 �
     flow.unmount();
   });
 
-  /* 07이 '설계 props에 없다'고 적어 넘긴 제안 prop 다섯을 08이 넘기지 않는다.
-   * 사람이 아직 어느 쪽을 고칠지 정하지 않았다(POL-026). 기본값이 서야 한다.
-   * `showBoundaryTags`가 꺼져 있으므로 지도에 경계 꼬리표가 하나도 없다. */
-  it("제안 prop 다섯을 08이 지어 넣지 않는다", () => {
-    const names = ["errorPath", "errorKind", "selectedScreenId", "highlightGroupTitle",
-      "emptyDescription", "showBoundaryTags"];
-    for (const [sid, aid] of [["SCR-004", "SCR-004-A08"], ["SCR-008", "SCR-008-A03"],
-      ["SCR-008", "SCR-008-A06"]] as const) {
-      const props = loadScreen("ux-ai-studio", sid)!.areas.find((a) => a.id === aid)!.props;
-      for (const n of names) expect(Object.keys(props)).not.toContain(n);
+  /* 경계는 하나다. **블록에 가는 prop은 화면 파일의 `props`에 적힌 것뿐이다.**
+   *
+   * PR #33으로 07이 제안했던 다섯(errorPath·errorKind·highlightGroupTitle·
+   * emptyDescription·selectedScreenId)이 화면설계서의 props가 되었다. 이제 그것은
+   * 설계가 준 값이라 08이 넘겨야 하고, 설계에 여전히 없는 것(ScreenMap의
+   * `showBoundaryTags`)은 08이 지어 넣지 않는다(POL-026). 어느 쪽인지는 시험에
+   * 박지 않고 화면 파일에서 읽는다 — 설계가 바뀌면 경계도 따라 옮겨 간다. */
+  it("블록에 가는 prop은 화면 파일의 props뿐이다 — 08이 지어 넣지 않는다 (POL-026)", () => {
+    const nav = { projectId: P, screenId: "", ui: {}, go: () => {}, set: () => {} };
+    for (const sid of screenIds(P)) {
+      const data = loadScreen(P, sid)!;
+      const state = buildState(P, sid);
+      for (const area of data.areas) {
+        const designed = Object.keys(area.props).sort();
+        // resolveProps가 내는 키는 설계의 키와 하나도 다르지 않다
+        expect(Object.keys(resolveProps(area.props, state, () => {})).sort(), area.id).toEqual(
+          designed,
+        );
+        // 이동을 거는 쪽이 덧씌우는 키는 설계의 props이거나, ia.json의 이동 한 줄이
+        // 누르는 자리로 정한 prop이다(HOPS는 transitions.test가 ia.json과 글자로 맞댄다).
+        // 머리의 `onBack`처럼 props에 없는 콜백 자리가 뒤의 것이다. 값을 싣는 prop은
+        // 이 길로 들어오지 않는다.
+        const routed = HOPS.filter((h) => h.area === area.id).map((h) => h.prop);
+        const over = Object.keys(wire(area, { ...nav, screenId: sid }) ?? {});
+        for (const k of over) {
+          expect([...designed, ...routed], `${area.id}.${k}`).toContain(k);
+        }
+      }
     }
+    // 설계에 없는 것은 지금도 없다. 꺼진 채라 지도에 경계 꼬리표가 하나도 없다.
+    const a03 = loadScreen(P, "SCR-008")!.areas.find((a) => a.id === "SCR-008-A03")!;
+    expect(Object.keys(a03.props)).not.toContain("showBoundaryTags");
     const { container } = at("SCR-008");
     expect(container.querySelectorAll("[data-boundary-tag]")).toHaveLength(0);
+  });
+
+  /* 설계가 준 다섯이 화면 파일에서 블록까지 실제로 가는지 그려서 본다.
+   * 값은 모두 저장소에서 읽은 것과 맞댄다. */
+  it("설계가 준 prop 다섯이 블록까지 간다 — SCR-004-A08·SCR-008-A03·A06", () => {
+    const propsOf = (sid: string, aid: string) =>
+      loadScreen(P, sid)!.areas.find((a) => a.id === aid)!.props;
+
+    // SCR-008-A06 selectedScreenId: 지도에서 고른 화면이 묶음 안에서도 고른 꼴이다.
+    expect(propsOf("SCR-008", "SCR-008-A06").selectedScreenId).toBe("selectedScreenId");
+    const picked = screenIds(P)[2];
+    const map = at("SCR-008", { selectedScreenId: picked });
+    const a06 = map.container.querySelector('[data-area-id="SCR-008-A06"]')!;
+    const pressed = [...a06.querySelectorAll('[data-screen-id][aria-pressed="true"]')].map((n) =>
+      n.getAttribute("data-screen-id"),
+    );
+    expect(pressed).toEqual([picked]);
+    map.unmount();
+
+    // SCR-008-A03 highlightGroupTitle: 고른 묶음의 이름표가 ID와 work_units 제목이다.
+    expect(propsOf("SCR-008", "SCR-008-A03").highlightGroupTitle).toBe("selectedUnitTitle");
+    const unit = workUnits(P)[0];
+    const grouped = at("SCR-008", { selectedUnitId: unit.id });
+    const box = grouped.container.querySelector(
+      `[data-area-id="SCR-008-A03"] [data-group-box="${unit.id}"]`,
+    )!;
+    expect(box).toHaveTextContent(`${unit.id} ${unit.title}`);
+    grouped.unmount();
+    // 고른 묶음이 없으면 이름도 없다. 지어내지 않는다.
+    expect(buildState(P, "SCR-008").selectedUnitTitle).toBeNull();
+
+    // SCR-008-A03 emptyDescription: 글자 그대로의 값이라 그대로 넘어간다.
+    // 지금 저장소에는 화면이 있어 빈 상태가 서지 않으므로 넘기는 값까지만 본다.
+    const a03props = propsOf("SCR-008", "SCR-008-A03");
+    expect(typeof a03props.emptyDescription).toBe("string");
+    expect(resolveProps(a03props, buildState(P, "SCR-008")).emptyDescription).toBe(
+      a03props.emptyDescription,
+    );
+
+    // SCR-004-A08 errorPath·errorKind: ia.json을 읽었으므로 둘 다 null이고
+    // 고르개에 오류 줄이 서지 않는다. 경로를 지어내지 않는다(POL-004).
+    const a08props = propsOf("SCR-004", "SCR-004-A08");
+    expect([a08props.errorPath, a08props.errorKind]).toEqual(["iaErrorPath", "iaErrorKind"]);
+    const resolved = resolveProps(a08props, buildState(P, "SCR-004"));
+    expect([resolved.errorPath, resolved.errorKind]).toEqual([null, null]);
+    const flow = at("SCR-004");
+    const a08 = flow.container.querySelector('[data-area-id="SCR-004-A08"]')!;
+    expect(a08).not.toHaveTextContent("읽지 못했습니다");
+    flow.unmount();
+  });
+
+  /* ia.json이 없는 프로젝트에서는 그 파일의 저장소 경로가 '읽지 못했다'로 선다.
+   * 화면 파일은 ux-ai-studio의 것을 쓰고 상태만 없는 프로젝트에서 만든다. */
+  it("ia.json을 읽지 못하면 A08에 '읽지 못했습니다'와 그 파일 경로가 선다 (예외 6번)", () => {
+    const state = buildState("no-such-project", "SCR-004");
+    expect(state.iaErrorPath).toBe(repoPath("no-such-project", "ia.json"));
+    expect(state.iaErrorKind).toBe("missing");
+    // 묶음이 없으므로 범위는 '전체'다(예외 6번).
+    expect(state.scopeId).toBe("전체");
+    const a08 = loadScreen(P, "SCR-004")!.areas.find((a) => a.id === "SCR-004-A08")!;
+    const Block = lookup(a08.block.id)!;
+    const { container } = render(<Block {...resolveProps(a08.props, state)} />);
+    expect(container).toHaveTextContent("읽지 못했습니다");
+    expect(container).toHaveTextContent(repoPath("no-such-project", "ia.json"));
   });
 
   /* 영역 여덟이 모두 선다. 오류 경계가 그 자리를 지키는지는

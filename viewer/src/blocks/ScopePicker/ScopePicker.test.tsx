@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen as query, fireEvent } from "@testing-library/react";
-import { ScopePicker, ALL_SCOPE } from "./ScopePicker";
+import { ScopePicker, ALL_SCOPE, type ScopePickerProps } from "./ScopePicker";
 import { ScopeChip } from "../../base/ScopeChip/ScopeChip";
 import { screen as loadScreen } from "../../data/load";
 
@@ -22,14 +22,19 @@ const SCOPES = [
 ];
 
 describe("BRQ-0020 범위 고르개 — 설계가 적은 props를 그대로 받는다 (POL-026)", () => {
-  it("SCR-004-A08의 props 키 다섯이 컴포넌트의 prop 이름과 글자 그대로 같다", () => {
-    expect(Object.keys(a08.props).sort()).toEqual([
+  it("SCR-004-A08의 props 키 일곱이 컴포넌트의 prop 이름과 글자 그대로 같다", () => {
+    // keyof로 묶어 두어 컴포넌트가 이 이름을 받지 않으면 tsc -b가 먼저 깨진다.
+    // errorPath·errorKind는 PR #33(d56bb8a)이 설계에 넣은 둘이다.
+    const names: (keyof ScopePickerProps)[] = [
       "activeScopeId",
       "emptyMessage",
+      "errorKind",
+      "errorPath",
       "onScopeChange",
       "scopes",
       "showCounts",
-    ]);
+    ];
+    expect(Object.keys(a08.props).sort()).toEqual([...names].sort());
   });
 
   it("이 블록을 쓰는 영역은 SCR-004-A08 하나다", () => {
