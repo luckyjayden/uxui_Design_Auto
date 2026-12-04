@@ -1582,6 +1582,25 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "사람의 결정(2026-12-04)을 SCR-008 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D13, RND-D10, 꼬리표 제거로 낡은 STORYBOARD 12절. 결과: STORYBOARD 0.8.12. 헤더 읽기 실패, RND-D13 실패는 A07에, A05 emptyMessage '고른 화면이 없습니다'(RND-D10), 12절 꼬리표 근거를 '지도에 두지 않은 근거'로 다시 씀. 넘길 것: POL-022·POL-005 예외(02), IA 6절·ia.json boundary_in/out·WF-047(04·03), 07에 배지 자리 읽기 실패·BRQ-0017 showBoundaryTags 정리."
+    },
+    {
+      "run_id": "RUN-065",
+      "agent": "policy",
+      "started_at": "2026-12-04T17:50:00+09:00",
+      "finished_at": "2026-12-04T18:10:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/POLICY.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/POLICY.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)에 맞춰 정책 여섯을 고칩니다: POL-004(헤더도 깨진 파일을 보임), POL-005·POL-018·POL-019·POL-022(파일 없음·깨짐은 읽기 실패로, 빈 것과 구분), POL-012(꼬리표 대신 범위 밖 연결을 별도 목록으로). 결과: POLICY 0.4.0. 예외 다섯(POL-004 2번, 005 1번, 018 1번, 019, 022 1번)이 읽기 실패와 빈 상태를 가름. POL-012 조건: 범위 밖 연결은 꼬리표 없이 따로 둔 목록으로. 넘길 것: 05가 새 예외 글을 글자 그대로 옮김, POL-012가 범위 밖 연결 전부를 목록으로 요구, 03 UF-047·UF-025·WF-047, 04 IA 6절·boundary_in/out. 사람 확인: POL-004 조건 '파일이 아직 없는 단계는 비어 있음'의 경계."
     }
   ]
 }
