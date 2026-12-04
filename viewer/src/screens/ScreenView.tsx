@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { screen, type Area } from "../data/load";
 import { buildState, type UiState } from "../data/screenState";
+import { planAreas } from "../data/areaExtras";
 import { AreaList } from "../render/AreaList";
 import { lookup } from "../render/blockRegistry";
 import { pathTo, wire, type NavContext } from "./transitions";
@@ -64,7 +65,16 @@ export function ScreenView({ screenId }: { screenId: string }) {
     go: (to, carry = {}, pid = projectId!) => navigate(pathTo(pid, to), { state: carry }),
     set: (patch) => setUi((prev) => ({ ...prev, ...patch })),
   };
-  const overridesFor = (area: Area) => wire(area, nav);
+  /* 화면 파일의 props 위에 두 겹을 덧씌운다. 아래가 08이 저장소에서 읽어 넘기는 예외의
+   * 값(읽기 실패·고른 것이 사라짐·링크 까닭 …, data/areaExtras.ts), 위가 이동과 핸들러
+   * (transitions.ts)다. 상태에 따라 숨길 영역도 같은 자리에서 정한다. */
+  const plan = planAreas(projectId!, screenId, ui, current);
+  const overridesFor = (area: Area) => {
+    const extra = plan.extras[area.id];
+    const wired = wire(area, nav);
+    return extra || wired ? { ...extra, ...wired } : undefined;
+  };
+  const hiddenFor = (area: Area) => plan.hidden.has(area.id);
 
   return (
     <section>
@@ -74,6 +84,7 @@ export function ScreenView({ screenId }: { screenId: string }) {
           state={current}
           setState={setAt}
           overridesFor={overridesFor}
+          hiddenFor={hiddenFor}
         />
       ) : null}
 
@@ -93,6 +104,7 @@ export function ScreenView({ screenId }: { screenId: string }) {
           unrenderedMessage="블록을 그리지 못했습니다"
           emptyMessage="영역이 없습니다"
           overridesFor={overridesFor}
+          hiddenFor={hiddenFor}
         />
       </div>
     </section>

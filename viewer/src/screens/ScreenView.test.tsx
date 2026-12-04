@@ -6,7 +6,8 @@ import { repoPath, screen as loadScreen, screenIds, transitions, workUnits } fro
 import { buildState } from "../data/screenState";
 import { lookup } from "../render/blockRegistry";
 import { resolveProps } from "../render/resolveProps";
-import { HOPS, wire } from "./transitions";
+import { DECIDED_HANDLERS, HOPS, wire } from "./transitions";
+import { EXTRA_PROPS, planAreas } from "../data/areaExtras";
 
 /* 맞댈 수는 **저장소에서 센다.** 시험에 수를 박아 두면 ia.json이 바뀌었을 때
  * 거짓으로 통과한다(REQ-020). 모두 data/load.ts 하나를 거쳐 읽는다(DEV 9절). */
@@ -155,9 +156,18 @@ describe("render.json이 적을 것 — 화면 여덟 장을 실제로 그려 �
         // 머리의 `onBack`처럼 props에 없는 콜백 자리가 뒤의 것이다. 값을 싣는 prop은
         // 이 길로 들어오지 않는다.
         const routed = HOPS.filter((h) => h.area === area.id).map((h) => h.prop);
+        // 2026-12-04 사람 결정 — 화면 props에 없는 핸들러는 08의 WIRING이 채운다.
+        // 그 이름은 DECIDED_HANDLERS에 영역마다 적혀 있고 그 밖은 들어오지 않는다.
+        const decided = DECIDED_HANDLERS[area.id] ?? [];
         const over = Object.keys(wire(area, { ...nav, screenId: sid }) ?? {});
         for (const k of over) {
-          expect([...designed, ...routed], `${area.id}.${k}`).toContain(k);
+          expect([...designed, ...routed, ...decided], `${area.id}.${k}`).toContain(k);
+        }
+        // 예외가 서는 자리(읽기 실패·고른 것이 사라짐·링크 까닭 …)는 07이 블록에 만들고
+        // '08이 넘긴다'고 적은 이름뿐이다(data/areaExtras.ts EXTRA_PROPS).
+        const extra = Object.keys(planAreas(P, sid, {}, state).extras[area.id] ?? {});
+        for (const k of extra) {
+          expect([...EXTRA_PROPS], `${area.id}.${k}`).toContain(k);
         }
       }
     }

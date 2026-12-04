@@ -1342,6 +1342,74 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "RUN-053(BLK-0020 탭 액션 슬롯)·RUN-054(render 값 채움) 뒤의 재판정입니다. 지난 판 0.2.0은 통과 3 / 실패 5. 결과 0.3.0: 통과 4 / 실패 4. IQ-06이 통과로 바뀜(SCR-003→SCR-008). IQ-02 실패 1곳(SCR-004-A03, BRQ-0009 boundaryTags — POL-026), IQ-04 실패 23건(render; 화면을 띄워 방아쇠까지 보게 잣대를 바로잡음), IQ-05 실패 57곳(implement), IQ-08 실패 6종(blocks.json areas에 SCR-008 영역 여섯 빠짐). 사람이 정할 것 넷: boundaryTags 방향, 핸들러 열 건을 WIRING과 05 중 어디에 둘지, 내보내기·PR 목록의 MVP 여부, 읽기 실패를 보이는 방식."
+    },
+    {
+      "run_id": "RUN-056",
+      "agent": "implement",
+      "block": "BLK-0003",
+      "started_at": "2026-12-04T11:10:00+09:00",
+      "finished_at": "2026-12-04T12:45:00+09:00",
+      "read": [
+        "viewer/IMPL-QA-REPORT.md",
+        "projects/ux-ai-studio/screens/SCR-001~008.json",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "reference/uxui-registry-mock/blocks/core/ui/button-group.json",
+        "viewer/src/render/resolveProps.ts",
+        "viewer/src/screens/transitions.ts",
+        "scripts/check_gate.py"
+      ],
+      "wrote": [
+        "viewer/src/blocks/ButtonGroup/",
+        "viewer/src/blocks/ExportStatusBar/",
+        "viewer/src/base/ReadError/",
+        "viewer/src/base/notices.ts",
+        "viewer/src/base/MetricItem/",
+        "viewer/src/base/ItemRow/ItemRow.tsx",
+        "viewer/src/blocks/ (블록 열다섯)",
+        "viewer/src/blocks/blocks-iq05.test.tsx",
+        "viewer/blocks.json"
+      ],
+      "result": "완료",
+      "attempt": 2,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04): PNG·PPTX 내보내기를 만든다. 블록 쪽 몫 — BLK-0003 버튼 그룹이 내보내기를 일으킬 자리, BRQ-0010 내보내기 상태 줄의 다시 시도. 함께 IQ-08: blocks.json 여섯 줄의 areas에 빠진 SCR-008 영역을 더한다. 1회차: BLK-0003 동작 단추(onPrimaryAction·onSecondaryAction·loading, 버전 2.1.1 그대로), BRQ-0010 0.2.0, IQ-08 areas 57/57. 2회차: IQ-05 예외 글 자리 — base ReadError·notices, 블록 열다섯. 게이트: BLK-0003·BRQ-0010은 RUN-057이 '그리지 못한 영역'을 PPTX에 넣은 뒤 통과. BRQ-0009는 boundaryTags가 설계에 남아 미달 — 사람이 '설계에서 뺀다'로 정해 05 몫. vitest 410."
+    },
+    {
+      "run_id": "RUN-057",
+      "agent": "render",
+      "started_at": "2026-12-04T11:50:00+09:00",
+      "finished_at": "2026-12-04T12:45:00+09:00",
+      "read": [
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/blocks.json",
+        "viewer/src/base/notices.ts",
+        "viewer/src/base/ReadError",
+        "projects/ux-ai-studio/screens/SCR-001~008.json",
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/_meta/changes.json",
+        "projects/ux-ai-studio/_meta/status.json",
+        "scripts/check_gate.py"
+      ],
+      "wrote": [
+        "viewer/src/data/load.ts",
+        "viewer/src/data/screenState.ts",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/render/exporter.ts",
+        "viewer/src/render/AreaSlot.tsx",
+        "viewer/src/render/AreaList.tsx",
+        "viewer/src/router.tsx",
+        "viewer/src/screens/transitions.ts",
+        "viewer/src/screens/ScreenView.tsx",
+        "viewer/render.json",
+        "viewer/package.json",
+        "viewer/package-lock.json",
+        "시험 여섯"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 08에 옮깁니다: 핸들러 열 건은 WIRING으로, PNG·PPTX 내보내기를 실제로 만들고, 읽기 실패는 화면에 글로. 함께 IQ-04 (나) 상수 여섯, IQ-05 (1)(5), RUN-056이 넘긴 여덟 가지, render.json의 낡은 note. 결과: 핸들러 열 건 WIRING(DECIDED_HANDLERS), 상수 여섯 실제 값, PNG(html-to-image 1.11.13)·PPTX(pptxgenjs 4.0.1) 내보내기, load.ts를 ?raw + JSON.parse로 바꿔 missing/broken을 화면에, ia.json 없이도 SCR-004 주소, 빈 상태 일곱 숨김, 07이 넘긴 여덟 가지. render.json 0.5.0. vitest 456, 08·BLK-0003·BRQ-0010 게이트 통과. 남은 것: RND-D12(GlobalHeader errorKind, 07), D13·D15~D18(05), D14·D19(사람), D20·D21(qa). 실제 브라우저 내려받기는 돌려 보지 않음."
     }
   ]
 }

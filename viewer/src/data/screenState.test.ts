@@ -279,10 +279,12 @@ describe("buildState — SCR-008은 ia.json을 구조로 읽는다", () => {
 
   it("ia.json이 없는 프로젝트는 수를 0으로 지어내지 않는다", () => {
     const s = buildState("없는프로젝트", "SCR-008") as {
-      counts: { value: number | null; sub: string }[];
+      counts: { value: number | null; errorKind?: string; errorPath?: string }[];
     };
     expect(s.counts.map((m) => m.value)).toEqual([null, null, null]);
-    expect(s.counts[0].sub).toContain("읽지 못했습니다");
+    // 칸마다 '읽지 못했습니다'와 그 파일 경로가 선다. 0을 만들지 않는다(A02 예외).
+    expect(s.counts.map((m) => m.errorKind)).toEqual(["missing", "missing", "missing"]);
+    expect(s.counts[0].errorPath).toBe("projects/없는프로젝트/ia.json");
   });
 });
 

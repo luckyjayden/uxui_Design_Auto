@@ -1,16 +1,18 @@
 {
   "doc": "RND",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "note": "화면 여덟 장에 무엇이 그려졌고 무엇이 비었는지 적는다. 파이프라인 v2의 08 Wireframe Rendering이 만든다. areas_rendered + areas_unrendered는 화면 파일의 areas와 수도 차례도 같아야 하고, transitions_wired는 ia.json의 transitions를 글자 그대로 옮긴 것이다. 여기에 적은 것이 참인지는 viewer/src/screens/ScreenView.test.tsx(그린 영역)와 viewer/src/screens/transitions.test.tsx(걸린 길)가 눌러 보며 지킨다.",
   "entry": {
     "router": "viewer/src/router.tsx",
     "data": "viewer/src/data/load.ts",
     "renderer": "viewer/src/render/AreaList.tsx",
     "wiring": "viewer/src/screens/transitions.ts",
-    "note": "화면은 파일 경로를 직접 알지 않는다. 저장소로 가는 길은 data/load.ts 하나뿐이다(DEV 9절). 뷰어는 읽기만 한다(POL-034). 영역 하나가 던진 예외는 AreaBoundary가 그 자리에서 멈춰 세우므로 한 영역이 죽어도 나머지 영역은 선다.",
+    "note": "화면은 파일 경로를 직접 알지 않는다. 저장소로 가는 길은 data/load.ts 하나뿐이다(DEV 9절). 0.5.0부터 load.ts는 projects/ 아래 JSON을 `?raw` 글자로 묶어 들이고 실행 중에 JSON.parse한다 — 깨진 JSON이 빌드를 멈추지 않고 화면에 '읽을 수 없습니다'로, 없는 파일은 '읽지 못했습니다'와 저장소 경로로 선다(2026-12-04 사람 결정). 뷰어는 읽기만 한다(POL-034). 블록에 가는 값은 세 겹이다. 아래부터 화면 파일의 props(render/resolveProps.ts), 예외가 서는 자리(data/areaExtras.ts — errorKind·errorPath·lostMessage·disabledMessage 따위, 07이 '08이 넘긴다'고 적은 이름뿐), 이동과 핸들러(screens/transitions.ts의 WIRING — 2026-12-04 결정으로 화면 props에 없는 핸들러도 여기서 채운다). 상태에 따라 숨기는 영역은 <section hidden>으로 자리를 지켜 영역의 수와 차례가 흔들리지 않는다. 영역 하나가 던진 예외는 AreaBoundary가 그 자리에서 멈춰 세운다.",
     "boundary": "viewer/src/render/AreaBoundary.tsx",
     "state": "viewer/src/data/screenState.ts",
-    "registry": "viewer/src/render/blockRegistry.ts"
+    "registry": "viewer/src/render/blockRegistry.ts",
+    "extras": "viewer/src/data/areaExtras.ts",
+    "exporter": "viewer/src/render/exporter.ts"
   },
   "coverage": {
     "screens": 8,
@@ -19,14 +21,15 @@
     "unrendered": 0,
     "ratio": 1.0,
     "transitions": 27,
-    "note": "영역 57개가 모두 블록으로 그려진다(57/57 = 1.0). 못 그린 자리가 하나도 없다 — 07이 BRQ-0020·0018·0017을 만들어 마지막 셋(SCR-004-A08, SCR-008-A03, SCR-008-A06)이 메워졌고 blockRegistry에 줄 셋이 늘었다. 이동 27건이 모두 눌리는 자리를 갖는다. 영역이 저장소의 값으로 서는지는 viewer/src/screens/ScreenView.test.tsx가 ia.json을 세어 맞대어 본다."
+    "note": "영역 57개가 모두 블록으로 그려진다(57/57 = 1.0). 이동 27건이 모두 눌리는 자리를 갖는다. 0.5.0에서 상태에 따라 숨는 영역이 생겼다(빈 상태 일곱은 목록이 있으면, 내보내기 상태 줄은 '대기'이면, PNG 내보내기는 워크 플로우 탭에서, 사람을 기다리는 줄은 기다리는 일이 없으면). 숨어도 <section data-area-id hidden>으로 자리를 지키므로 areas_rendered는 화면 파일의 areas와 수도 차례도 같다. 'rendered'는 블록을 찾아 그릴 수 있는 영역의 수다."
   },
   "deferred": [
     {
       "id": "RND-D1",
       "target": "SCR-002-A03",
       "owner_agent": "screen",
-      "detail": "화면 파일이 `metrics`로 `stages`를 가리키는데 디스크립션은 '끝난 단계 수·검토 중 단계 수·만들어진 문서 수'의 셋을 말한다. 한 state 키가 A03의 수치와 A04의 단계 목록을 함께 맡을 수 없다. 고치지 않고 넘긴다."
+      "detail": "화면 파일이 `metrics`로 `stages`를 가리키는데 디스크립션은 '끝난 단계 수·검토 중 단계 수·만들어진 문서 수'의 셋을 말한다. 한 state 키가 A03의 수치와 A04의 단계 목록을 함께 맡을 수 없다. 고치지 않고 넘긴다.",
+      "resolved": "0.5.0 — 디스크립션이 정한 셋(끝난 단계·검토 중 단계·만들어진 문서)을 status.json과 폴더의 파일 목록에서 세어 A03의 metrics로 넘긴다(data/areaExtras.ts). 화면 파일의 `metrics: \"stages\"`는 그대로이고 08이 덮는다 — 화면 파일의 값을 state 키 하나로 바로잡는 일은 여전히 05의 몫이다."
     },
     {
       "id": "RND-D2",
@@ -38,7 +41,8 @@
       "id": "RND-D3",
       "target": "SCR-002-A04",
       "owner_agent": "screen",
-      "detail": "인터랙션에 '플로우 단계를 펼친다'(set: expandedStage)가 있으나 props에 `onExpand`가 없어 펼칠 자리가 서지 않는다. 블록(BRQ-0003)에는 `onExpand`가 있다."
+      "detail": "인터랙션에 '플로우 단계를 펼친다'(set: expandedStage)가 있으나 props에 `onExpand`가 없어 펼칠 자리가 서지 않는다. 블록(BRQ-0003)에는 `onExpand`가 있다.",
+      "resolved": "0.5.0 — 2026-12-04 사람 결정으로 onExpand를 08의 WIRING이 채운다. 플로우 단계와 화면설계서 단계(작업 단위별 상태)가 펼쳐진다."
     },
     {
       "id": "RND-D4",
@@ -62,19 +66,21 @@
       "id": "RND-D7",
       "target": "SCR-003-A02",
       "owner_agent": "implement",
-      "detail": "'구조로 보기'의 길은 걸었으나(onTabAction → SCR-008) BLK-0020에 tabAction·onTabAction prop이 없어 탭 띠에 그 글자가 서지 않는다. BRQ-0019가 요청한 슬롯이 코드에 닿지 않은 자리다(IQ-02). 블록은 고치지 않았다."
+      "detail": "0.4.0까지 'BLK-0020에 tabAction·onTabAction prop이 없다'고 적었으나 낡은 글이다. BLK-0020 2.2.0(RUN-053, BRQ-0019)이 두 prop을 받고, 정보 구조도 탭에서만 '구조로 보기'가 서며 누르면 SCR-008로 간다(구현 검증 0.3.0 IQ-02·IQ-06 확인).",
+      "resolved": "RUN-053(BLK-0020 2.2.0)에서 닫혔다. 0.5.0에서 글을 바로잡았다."
     },
     {
       "id": "RND-D8",
       "target": "SCR-004-A03",
-      "owner_agent": "implement",
-      "detail": "boundaryTags를 ia.json의 flow_scope에서 만들어 넘기지만 FlowDiagram에 그 prop이 없어 경계 꼬리표가 그려지지 않는다(IQ-02). 범위를 가르는 일은 모두 데이터 쪽에서 끝났고 남은 것은 블록의 자리뿐이다."
+      "owner_agent": "screen",
+      "detail": "2026-12-04 사람 결정 — 흐름도의 boundaryTags 꼬리표는 설계에서 뺀다. 05 screen이 따로 고치고 08은 넘기지 않는다. state의 boundaryTags는 화면 파일 state에 키가 남아 있는 동안 ia.json의 flow_scope에서 만든 값을 그대로 두지만 FlowDiagram은 받지 않는다."
     },
     {
       "id": "RND-D9",
       "target": "SCR-008-A04",
       "owner_agent": "implement",
-      "detail": "BRQ-0004의 SummaryLink에 '누를 수 없는 링크'를 나타낼 자리가 없다. 화면 파일은 화면 파일이 없을 때 '화면설계서 보기'를 비활성으로 두고 '아직 만들어지지 않았습니다'를 보이라 하는데, 지금은 onClick을 비우고 그 글을 카드의 meta 줄에 적었다. 같은 까닭으로 '속한 작업 단위가 없습니다'도 배지 자리가 아니라 meta에 적는다. 배지를 지어내지 않았다."
+      "detail": "BRQ-0004의 SummaryLink에 '누를 수 없는 링크'를 나타낼 자리가 없다. 화면 파일은 화면 파일이 없을 때 '화면설계서 보기'를 비활성으로 두고 '아직 만들어지지 않았습니다'를 보이라 하는데, 지금은 onClick을 비우고 그 글을 카드의 meta 줄에 적었다. 같은 까닭으로 '속한 작업 단위가 없습니다'도 배지 자리가 아니라 meta에 적는다. 배지를 지어내지 않았다.",
+      "resolved": "0.5.0 — BRQ-0004 0.2.0의 links[].disabledMessage로 '화면설계서 보기'가 비활성일 때 '아직 만들어지지 않았습니다'가 링크 자리에 선다. 곁줄(meta)에 적던 것은 걷었다. '속한 작업 단위가 없습니다'는 배지 자리를 받을 prop이 없어 여전히 meta에 적는다."
     },
     {
       "id": "RND-D10",
@@ -87,6 +93,66 @@
       "target": "SCR-008",
       "owner_agent": "총괄",
       "detail": "이 판에서는 걸리지 않는다. 못 그린 영역이 하나도 없어 areas_unrendered가 모두 비었고, areas_rendered만으로 화면 파일의 areas와 수도 차례도 같아졌다. **다만 대조 방법의 한계는 그대로다.** check_gate.py의 complete_render는 areas_rendered + areas_unrendered를 **이어 붙여** 화면 파일의 areas와 맞대어 보므로, 앞으로 어느 화면이든 **가운데가 비면** 어떤 차례로 적어도 통과할 수 없다. 앞서 SCR-008이 그랬다 — A03과 A06이 가운데라 이어 붙인 것이 A01..A08이 되지 않았다. 형식 자체가 가운데가 빈 것을 담지 못한다. 고칠 곳은 render.json이 아니라 게이트의 대조 방법이고, 렌더러가 고칠 자리가 아니라 적어 둔다. 게이트는 08이 고치지 않았다."
+    },
+    {
+      "id": "RND-D12",
+      "target": "SCR-001-A01 · SCR-002-A01 · SCR-003-A01 · SCR-004-A01 · SCR-005-A01 · SCR-006-A01 · SCR-007-A01 · SCR-008-A01",
+      "owner_agent": "implement",
+      "detail": "헤더 여덟의 예외 '파일을 읽지 못하면 그 자리에 「읽지 못했습니다」와 파일 경로', 'JSON이 깨져 있으면 「읽을 수 없습니다」'를 세울 자리가 BLK-0001 GlobalHeader 2.2.0에 없다(errorKind·errorPath가 없다, blocks.json 0.7.0). 08은 경로를 만들 수 있으나 넘길 prop이 없어 넘기지 않았다. 구현 검증 0.3.0 8절 (1)의 42곳 가운데 이 여덟이 남는다."
+    },
+    {
+      "id": "RND-D13",
+      "target": "SCR-003-A03/A05 · SCR-004-A03/A06 · SCR-005-A03/A09 · SCR-006-A02~A06/A07 · SCR-007-A02~A04/A06 · SCR-008-A03/A07",
+      "owner_agent": "screen",
+      "detail": "목록 영역과 그것을 대신하는 빈 상태가 둘 다 '읽지 못했습니다'·'읽을 수 없습니다' 예외를 적었는데 '둘이 같이 보이는 경우는 없다'. 08은 빈 상태 쪽 디스크립션('비어 있는 경우와 읽지 못한 경우를 문구로 구분한다')을 따라 **읽기 실패를 빈 상태 자리에** 세우고 목록 영역은 숨겼다. 그래서 목록 영역 자신의 읽기 실패 예외는 그 영역 안에서는 서지 않는다(값은 넘기지만 숨어 있다). SCR-005-A04~A06·SCR-008-A04~A06처럼 숨지 않는 곁 영역에는 같은 실패를 넘겨 그 자리에도 선다. 어느 영역이 실패를 쥘지 설계가 하나로 정해야 한다."
+    },
+    {
+      "id": "RND-D14",
+      "target": "SCR-006-A07 · SCR-007-A06 · SCR-002-A07 · SCR-006-A08",
+      "owner_agent": "사람",
+      "detail": "2026-12-04 결정은 '없는 파일이면 「읽지 못했습니다」와 파일 경로'인데, SCR-006-A07은 'validation.json이 아직 없을 때 보인다'(검증 전), SCR-007-A06은 '_meta/changes.json이 없거나 변경 줄이 하나도 없을 때 보인다'고 적는다. 08은 이 두 파일만 **없는 것을 실패로 보지 않고** 빈 상태('검증 결과가 없습니다'·'변경이 없습니다')를 세웠다(load.ts readError의 optional). 깨진 것은 언제나 '읽을 수 없습니다'다. 어긋남이 있어 적어 둔다."
+    },
+    {
+      "id": "RND-D15",
+      "target": "SCR-002-A02",
+      "owner_agent": "screen",
+      "detail": "title·description이 글자 그대로('정보 구조도의 승인을 기다립니다')라 기다리는 단계가 바뀌어도 머리 글이 바뀌지 않는다. 08은 '기다리는 일이 없으면 줄 자체를 보이지 않는다'를 영역 숨기기로 세우고 펼친 목록(others)은 실제 단계로 채웠지만, 머리 글을 덮지는 않았다 — 설계의 글자를 08이 바꾸는 셈이라서다. title을 state 키(이미 buildState에 waitingTitle이 있다)로 바꿀지 05가 정한다."
+    },
+    {
+      "id": "RND-D16",
+      "target": "SCR-002-A04",
+      "owner_agent": "screen",
+      "detail": "props의 currentIndex가 글자 그대로 0이라 지금 진행 중인 단계 표시가 늘 첫 단계에 선다. buildState는 currentIndex를 status.json에서 세어 두지만 화면 파일이 그 키를 가리키지 않는다. 08은 덮지 않았다."
+    },
+    {
+      "id": "RND-D17",
+      "target": "SCR-001-A03 · SCR-006-A06 · SCR-002-A03",
+      "owner_agent": "screen",
+      "detail": "화면 파일의 props 값을 **예외가 정한 글로** 08이 덮는 자리 셋이다. SCR-001-A03 검색 결과가 없을 때 title '검색 결과가 없습니다'·안내 description·action 없앰(A03 예외 3번), SCR-006-A06 QA-07 줄이 없을 때 emptyMessage '검증 결과가 없습니다'(A06 예외), SCR-002-A03 metrics(RND-D1). 셋 다 data/areaExtras.ts의 EXTRA_PROPS에 이름이 있고 시험이 그 밖을 막는다. 설계가 이 값을 state 키로 받게 바꾸면 덮을 일이 없어진다. 검색어를 지우라는 안내 문장('검색어를 지우면 프로젝트 목록이 다시 보입니다.')은 예외가 문장을 정하지 않아 08이 쓴 제안이다."
+    },
+    {
+      "id": "RND-D18",
+      "target": "SCR-005-A06",
+      "owner_agent": "screen",
+      "detail": "props의 `onSelect: \"selectedAreaId\"`를 그대로 풀면 블록 줄을 누를 때 **블록 ID가 영역 ID 자리에** 들어간다. 인터랙션은 'A03에서 그 블록을 쓴 영역을 고른다'이므로 08이 WIRING으로 그 블록을 쓴 첫 영역을 고르게 덮었다. 같은 블록을 여러 영역이 쓰면 첫 영역이다."
+    },
+    {
+      "id": "RND-D19",
+      "target": "SCR-005-A07 · SCR-005-A08",
+      "owner_agent": "사람",
+      "detail": "PPTX의 꼴은 08이 정한 제안이다. 화면 파일이 있는 화면마다 한 장(16:9). 왼쪽에 SCR-005-A03 와이어프레임과 같은 컴포넌트·같은 previewState(화면 파일의 state)로 화면 밖에 그려 찍은 그림, 오른쪽에 영역 줄('영역 ID 제목 · 블록 ID')과 그 디스크립션, 발표자 노트에 예외까지. 블록이 없는 영역은 줄 끝에 '그리지 못한 영역'을 글자 그대로 넣는다. 그림을 못 찍은 장은 그림 자리에 '화면을 그림으로 담지 못했습니다'. 라이브러리는 pptxgenjs 4.0.1, 그림은 html-to-image 1.11.13(둘 다 정확한 버전으로 고정, 번들되어 바깥 호출 없음)."
+    },
+    {
+      "id": "RND-D20",
+      "target": "SCR-006-A06",
+      "owner_agent": "qa",
+      "detail": "디스크립션은 '묶음은 validation.json의 QA-07 줄이 가른 것을 그대로 받는다'인데 QA-07 줄에는 묶음이 구조로 없다(targets가 비었고 갈래는 description 글 안에만 있다). 08은 QA-07 줄이 있을 때만 묶음을 세우고, 갈래는 viewer/blocks.json의 source(07이 레지스트리와 맞대어 적은 것)로 가른다. 레지스트리를 다시 뒤지지는 않는다. QA-07 줄이 묶음을 구조로 들면 그것을 읽게 바꾼다."
+    },
+    {
+      "id": "RND-D21",
+      "target": "SCR-006-A03",
+      "owner_agent": "qa",
+      "detail": "'규칙 일곱 가운데 줄이 없는 규칙은 「판정 없음」'을 세우려면 일곱의 목록이 있어야 하는데 저장소의 어느 JSON에도 없다. 08은 QA-01~QA-07을 data/screenState.ts의 QA_RULES로 두고, validation.json에 규칙 줄이 하나라도 있을 때만 빠진 번호를 판정 없이 덧붙인다(파일 차례 뒤에). 규칙 목록이 바뀌면 여기를 고쳐야 한다."
     }
   ],
   "items": [
@@ -111,7 +177,7 @@
           "prop": "onSelect"
         }
       ],
-      "note": "영역 넷을 적힌 차례대로 그린다. A01은 폭을 다 쓰고 나머지는 가운데로 모으지만 차례는 바뀌지 않는다. 프로젝트 카드를 누르면 그 카드의 프로젝트 ID가 다음 주소의 프로젝트가 된다."
+      "note": "영역 넷을 적힌 차례대로 그린다. 프로젝트 카드를 누르면 그 카드의 프로젝트 ID가 다음 주소의 프로젝트가 된다. 헤더 검색(onSearch, 2026-12-04 결정으로 WIRING)이 keyword를 바꿔 A02가 이미 읽어 둔 목록을 이름으로 거른다. 남는 카드가 없으면 A02가 숨고 A03이 '검색 결과가 없습니다'로 대신 선다(RND-D17). 목록이 있으면 A03은 숨는다. status.json을 읽지 못한 프로젝트는 카드가 서고 진행 상태 자리에만 까닭과 경로가 선다. A04의 두 링크는 주소가 없어 '연결할 곳이 없습니다'다."
     },
     {
       "screen_id": "SCR-002",
@@ -179,7 +245,7 @@
           "prop": "links"
         }
       ],
-      "note": "A03(요약 수치)은 화면 파일이 `metrics`로 `stages`를 가리키는데 `stages`에 셀 값이 없어 '셀 수 있는 것이 없습니다'가 선다. 뷰어가 수를 지어내지 않은 결과다(POL-004). 설계와 어긋나 보이는 자리로 05에 넘긴다. A06(열려 있는 PR)은 PR 조회가 MVP 밖이라 빈 목록이다. A05의 링크는 고른 단계가 정한다. 정보 구조도 단계에서만 '문서 보기'(SCR-003) 옆에 '구조로 보기'(SCR-008)가 한 줄 더 붙고 다른 여섯 단계에서는 보이지 않는다(POL-022). ia.json이 없으면 글자는 두되 누를 수 없게 둔다."
+      "note": "A02는 사람을 기다리는 단계가 있을 때만 서고 나머지 단계를 펼쳐 본다(others·expanded). 머리 글은 화면 파일의 글자 그대로다(RND-D15). A03은 디스크립션의 수치 셋(끝난 단계·검토 중 단계·만들어진 문서)을 세고 누르면 그 수치에 든 첫 단계를 A05에 세운다(RND-D1 닫힘). A04는 플로우 단계(UF·WF)와 화면설계서 단계(작업 단위별 상태)를 펼친다(RND-D3 닫힘). 작업 단위가 하나도 없으면 '작업 단위 없음'. A05의 링크는 고른 단계가 정한다. 정보 구조도 단계에서만 '문서 보기' 옆에 '구조로 보기'(SCR-008)가 붙는다(POL-022). 파일이 없으면 누를 수 없고 '아직 만들어지지 않았습니다', 바깥 길(PR 보기·실행·수정 요청)은 주소가 없어 까닭만 선다. A06(열려 있는 PR)은 MVP 밖이라 빈 목록이다. status.json을 읽지 못하면 A03·A05에, changes.json이 깨지면 A07에 그 까닭과 경로가 선다."
     },
     {
       "screen_id": "SCR-003",
@@ -225,7 +291,7 @@
           "prop": "onTabAction"
         }
       ],
-      "note": "A04의 줄을 누르면 ID의 종류가 갈 곳을 정한다. REQ·POL은 이 화면 안에서 옮기고 UF·WF는 SCR-004로, SCR은 SCR-005로 나간다. 저장소에 없는 ID는 끊긴 참조라 누를 수 없다(POL-011). A02는 정보 구조도 탭이 활성일 때만 '구조로 보기'를 내놓는다. 길은 걸었으나 BLK-0020에 tabAction·onTabAction이 아직 없어 탭 띠에 글자가 서지 않는다(RND-D7)."
+      "note": "A04의 줄을 누르면 ID의 종류가 갈 곳을 정한다. REQ·POL은 이 화면 안에서 옮기며 자취(visitedTrail)를 화면 상태에만 쌓고, UF·WF는 SCR-004로, SCR은 SCR-005로 나간다. 저장소에 없는 ID는 끊긴 참조라 누를 수 없다(POL-011). A02는 정보 구조도 탭이 활성일 때만 '구조로 보기'를 내놓고 누르면 SCR-008로 간다(BLK-0020 2.2.0). 탭을 바꾸면 고른 항목이 비워진다. 아직 파일이 없는 문서의 탭은 누를 수 없고 깨진 문서의 탭은 누를 수 있다. 항목이 없거나 문서를 읽지 못하면 A03이 숨고 A05가 그 자리에 '항목이 없습니다' 또는 '읽을 수 없습니다'·'읽지 못했습니다'와 경로로 선다(RND-D13). 고른 항목이 다시 읽은 문서에 없으면 A04에 '고른 항목이 없습니다'."
     },
     {
       "screen_id": "SCR-004",
@@ -259,7 +325,7 @@
           "prop": "onBack"
         }
       ],
-      "note": "A03과 A04가 화면 파일에서 둘 다 `edges`를 가리킨다. 한 객체가 다이어그램의 선과 참조 줄의 두 모양을 함께 들도록 채웠고 값은 모두 플로우 JSON의 것이다. 그래서 A04는 '고른 분기 노드의 연결'이 아니라 연결 전부를 보인다 — 디스크립션과 어긋나는 자리로 05에 넘긴다. 워크 플로우에는 `next`가 하나도 없어 탭을 바꾸면 선이 없고 A04는 '정책 없음'이 선다. A08(범위 고르개)이 BRQ-0020으로 섰다 — 칩 여섯이 늘어서고(work_units 다섯 + '전체') 기본값은 첫 묶음(WU-001)이다. 그래서 A03은 고른 범위의 노드 16개와 선 16개만 그리고, 범위 밖으로 나가는 선은 boundaryTags로 넘어가 있다(BRQ-0009에 그 prop이 없어 아직 그려지지는 않는다 — RND-D8). 범위는 지도(SCR-008)의 '이 묶음의 유저 플로우 보기'로 들어올 때도 바뀐다. A08은 PR #33으로 설계가 준 errorPath·errorKind를 state의 iaErrorPath·iaErrorKind에서 받는다. ia.json을 읽지 못했을 때만 그 저장소 경로와 \"missing\"이 서고, 읽었으면 둘 다 null이다. \"broken\"은 세우지 않는다 — 뷰어는 빌드 때 JSON을 묶어 들이므로 실행 중에는 깨진 것과 없는 것을 가를 수 없다."
+      "note": "A03과 A04가 화면 파일에서 둘 다 `edges`를 가리킨다. A04는 '고른 분기 노드의 연결'이 아니라 연결 전부를 보인다(RND-D2). A08(범위 고르개)의 기본값은 첫 묶음이고 A03은 고른 범위의 노드와 선만 그린다. boundaryTags는 2026-12-04 결정으로 설계에서 빠지며 08은 넘기지 않는다(RND-D8). A08은 ia.json이 없으면 '읽지 못했습니다'(missing), 깨졌으면 '읽을 수 없습니다'(broken)와 경로를 받고 범위는 '전체'다. router가 `:screenId`를 받아 ia.json이 없어도 이 주소가 선다. A05는 유저 플로우 탭에서만 서고 누르면 A03 다이어그램을 보이던 범위 그대로 PNG로 찍어 내려받는다. A07은 '대기'이면 숨고 내보내는 중 → 내려받음·내보내지 못함·내보낼 것 없음으로 바뀌며 실패하면 '다시 시도'가 같은 일을 다시 돌린다. 플로우에 단계가 없거나 플로우 파일을 읽지 못하면 A03이 숨고 A06이 대신 선다. 고른 노드가 다시 읽은 플로우에 없으면 A04에 '고른 분기가 없습니다'."
     },
     {
       "screen_id": "SCR-005",
@@ -294,7 +360,7 @@
           "prop": "onBack"
         }
       ],
-      "note": "A03은 와이어프레임이라 제 안에서 다른 화면을 한 겹 더 그린다. 안쪽은 미리보기라 길을 걸지 않는다 — 눌러도 뷰어가 그 화면으로 떠나지 않는다. A02의 탭이 바뀌면 안쪽이 그 화면의 영역을 적힌 차례대로 다시 그린다."
+      "note": "A03은 와이어프레임이라 제 안에서 다른 화면을 한 겹 더 그린다. 안쪽은 미리보기라 길을 걸지 않고 숨기기도 하지 않는다. A02의 탭은 ia.json의 화면이고 파일이 없는 화면은 누를 수 없다. 탭을 바꾸면 고른 영역과 미리보기 state가 새 화면의 것으로 바뀐다. A06은 blocks.json의 source로 라이브러리·등록 요청을 가르고 어디에도 없는 블록은 '알 수 없는 블록' 묶음에, 폐기된 블록은 따로 선다. 줄을 누르면 그 블록을 쓴 첫 영역을 고른다(RND-D18). A05의 정책 묶음이 비면 '걸린 정책이 없습니다'. A07은 화면 파일이 하나라도 있으면 서고 누르면 화면마다 한 장의 PPTX를 내려받는다(RND-D19). A08은 '대기'이면 숨는다. 영역이 없거나 화면 파일을 읽지 못하면 A03이 숨고 A09가 대신 서며 A04~A06에도 그 까닭이 선다."
     },
     {
       "screen_id": "SCR-006",
@@ -349,7 +415,7 @@
           "prop": "onBack"
         }
       ],
-      "note": "SCR-002로 가는 길이 둘이다. A07(빈 상태)이 돌려보내는 길과 A01의 뒤로가기로 떠나는 길은 trigger가 달라 두 길로 걸었다. A06(등록 요청 블록 목록)은 validation.json의 QA-07에 묶음이 비어 있어 '쓴 블록이 없습니다'가 선다. 뷰어가 레지스트리를 다시 뒤져 판정하지 않는다(POL-004)."
+      "note": "SCR-002로 가는 길이 둘이다. A07(빈 상태)이 돌려보내는 길과 A01의 뒤로가기로 떠나는 길은 trigger가 달라 두 길로 걸었다. A02를 누르면 그 수치에 든 첫 규칙이 골라지고 A03·A04·A05가 따른다. QA-01에 metric이 없으면 '수치 없음'. A03은 파일에 줄이 없는 규칙을 '판정 없음'으로 세운다(RND-D21). A04는 고른 규칙의 링크 둘(담당 에이전트에게 다시 요청·PR 보기)을 세우고 주소가 없어 까닭만 보인다 — 담당이 비면 '넘길 담당이 적혀 있지 않습니다'. A06은 QA-07 줄이 있을 때 화면설계서가 쓴 블록 전부를 라이브러리·등록 요청·알 수 없음으로 가른다(RND-D20). 줄이 없으면 '검증 결과가 없습니다'. validation.json이 없거나 규칙 줄이 없으면 A02~A06이 숨고 A07이 선다. 깨졌으면 A07 자리에 '읽을 수 없습니다'(RND-D14)."
     },
     {
       "screen_id": "SCR-007",
@@ -382,7 +448,7 @@
           "prop": "onBack"
         }
       ],
-      "note": "A05(고칠 곳 목록)의 'GitHub에서 고치기'·'세션에서 수정 요청'은 저장소에 주소가 없어 서지 않는다(POL-004). A02~A05는 _meta/changes.json이 비어 있어 비어 있다 — 변경 기록이 없다는 사실 그대로다."
+      "note": "A05(고칠 곳 목록)의 'GitHub에서 고치기'·'세션에서 수정 요청'은 저장소에 주소가 없어 서지 않는다(POL-004). A02~A04는 _meta/changes.json의 변경(지금 수십 건)으로 선다 — 0.4.0의 '비어 있다'는 글은 낡은 것이라 바로잡았다. A02를 누르면 그 판정이 든 첫 변경이 골라지고 A03이 따른다. A04는 고른 변경이 다시 읽은 파일에 없으면 '고른 변경이 없습니다', 두 판정 밖의 것은 '알 수 없는 판정' 묶음으로 따로 세운다. 변경이 없거나 파일이 없으면 A02~A04가 숨고 A06이 선다. 깨졌으면 A06 자리에 '읽을 수 없습니다'. A07의 두 링크는 주소가 없어 '연결할 곳이 없습니다'."
     },
     {
       "screen_id": "SCR-008",
@@ -430,13 +496,18 @@
           "prop": "onBack"
         }
       ],
-      "note": "영역 여덟이 모두 선다. 수는 ia.json에서 센 것이다 — 화면 8, 이동 27, 작업 단위 5를 화면에 박아 두지 않았다(REQ-020). A03(BRQ-0017)이 화면 카드 8개를 늘어놓고 이동 27건을 하나도 묶지 않고 긋는다. 같은 두 화면 사이라도 trigger가 다르면 화살표가 둘이다(SCR-006 → SCR-002). 카드를 눌러도 화면을 떠나지 않고 고른 것만 바뀌어 A04·A05가 따라 바뀐다. A06(BRQ-0018)이 묶음 다섯과 속한 화면 칩 8개를 보이고 상태 배지는 _meta/status.json의 SB 줄에서 읽는다. '이 묶음의 유저 플로우 보기'가 SCR-004로 가는 길의 누르는 자리다. 나가는 길 둘은 A04의 카드에 함께 달리고 화면 파일이 없는 화면은 '화면설계서 보기'를 누를 수 없다. A03은 PR #33으로 설계가 준 highlightGroupTitle(state의 selectedUnitTitle, A06에서 고른 묶음의 work_units 제목)과 emptyDescription(글자 그대로)을, A06은 selectedScreenId(지도와 같은 state 키)를 받는다. 경계 꼬리표(showBoundaryTags)는 여전히 화면 파일의 props에 없어 넘기지 않았다(POL-026)."
+      "note": "영역 여덟이 모두 자리를 지킨다. 수는 ia.json에서 센 것이다(REQ-020). A03(BRQ-0017)이 화면 카드를 늘어놓고 이동을 하나도 묶지 않고 긋는다. 카드를 눌러도 화면을 떠나지 않고 고른 것만 바뀌어 A04·A05가 따라 바뀐다. A06의 '이 묶음의 유저 플로우 보기'가 SCR-004로 가는 길이다. A04의 '화면설계서 보기'는 화면 파일이 없으면 누를 수 없고 링크 자리에 '아직 만들어지지 않았습니다'가 선다(RND-D9). ia.json을 읽지 못하면 A02의 칸마다 '읽지 못했습니다'·'읽을 수 없습니다'와 경로가 서고(0을 만들지 않는다), A03이 숨고 A07이 그 까닭으로 대신 서며, A04~A06에도 같은 까닭이 선다. 화면이 있으면 A07은 숨는다."
     }
   ],
   "origin": "ai",
   "updated_at": "2026-12-04",
   "missing_blocks": [],
   "history": [
+    {
+      "version": "0.5.0",
+      "date": "2026-12-04",
+      "change": "구현 검증 0.3.0의 IQ-04·IQ-05 render 몫과 2026-12-04 사람 결정 넷을 받았다. ① 핸들러 열 건을 WIRING으로 채웠다(SCR-001 onSearch, SCR-002-A02 others·expanded, A04 onExpand, SCR-002-A03·SCR-006-A02·SCR-007-A02 onSelect). SCR-002-A03은 디스크립션의 수치 셋을 센다(RND-D1). ② screenState의 상수 여섯을 풀었다(visitedTrail, ruleLinks, 블록 묶음 셋을 blocks.json의 source와 QA-07 줄로). ③ PNG(SCR-004-A05)·PPTX(SCR-005-A07) 내보내기를 html-to-image 1.11.13·pptxgenjs 4.0.1로 만들었다. BLK-0003 onPrimaryAction·loading, BRQ-0010 onRetry, exportState는 대기 → 내보내는 중 → 내려받음·내보내지 못함·내보낼 것 없음. 브라우저 내려받기뿐이다. ④ load.ts를 `?raw` 묶음 + 실행 중 JSON.parse로 바꿔 깨진 JSON('읽을 수 없습니다')과 없는 파일('읽지 못했습니다'와 경로)을 가르고, 블록 열셋에 errorKind·errorPath를 넘긴다. router는 `:screenId`를 받아 ia.json이 없어도 SCR-004 주소가 선다. ⑤ 빈 상태 일곱을 목록이 있으면 숨긴다(자리는 지킨다). ⑥ 07이 넘긴 lostMessage·링크 까닭·NO_POLICY·REF_GROUP_LABEL·asideGroups·QA-01 missing·noWorkUnits·verdict null을 이었다. RND-D7·SCR-003·SCR-007의 낡은 글을 바로잡았다. 영역 덮기 57/57, 이동 27은 그대로다."
+    },
     {
       "version": "0.4.0",
       "date": "2026-12-04",
