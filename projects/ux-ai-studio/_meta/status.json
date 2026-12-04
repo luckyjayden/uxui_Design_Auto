@@ -11,21 +11,21 @@
     },
     {
       "doc": "POL",
-      "state": "생성 중",
+      "state": "검토 필요",
       "approved_by": null,
       "approved_at": null,
       "pr": 30
     },
     {
       "doc": "UF",
-      "state": "검토 필요",
+      "state": "생성 중",
       "approved_by": null,
       "approved_at": null,
       "pr": 30
     },
     {
       "doc": "WF",
-      "state": "검토 필요",
+      "state": "생성 중",
       "approved_by": null,
       "approved_at": null,
       "pr": 30

@@ -1627,13 +1627,31 @@
       "run_id": "RUN-067",
       "agent": "policy",
       "started_at": "2026-12-04T18:40:00+09:00",
+      "finished_at": "2026-12-04T19:00:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04): POL-004 조건의 경계 — status.json에서 '대기'인 문서는 파일이 없으면 '비어 있음', 있어야 할 파일이 없으면 '읽지 못했습니다'. 결과: POLICY 0.4.1. POL-004 조건에 '대기' 경계를 넣고 '아직 파일이 없는 문서'를 '대기'인 문서로 정함. 예외 문장은 바꾸지 않음. 사람에게 물을 것: QA가 '대기'일 때 validation.json이 없으면 POL-018('읽지 못했습니다')과 POL-004('비어 있음') 중 어느 쪽인지."
+    },
+    {
+      "run_id": "RUN-068",
+      "agent": "flow",
+      "started_at": "2026-12-04T19:00:00+09:00",
       "finished_at": null,
       "read": [],
       "wrote": [],
       "result": "진행 중",
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
-      "note": "사람의 결정(2026-12-04): POL-004 조건의 경계 — status.json에서 '대기'인 문서는 파일이 없으면 '비어 있음', 있어야 할 파일이 없으면 '읽지 못했습니다'."
+      "note": "POLICY 0.4.1의 '대기' 경계를 UF/WF-010, UF-034·WF-034·WF-044에 밝혀 적고 남겨 둔 줄을 닫습니다."
     }
   ]
 }
