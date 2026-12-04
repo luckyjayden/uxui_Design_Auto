@@ -3,8 +3,9 @@ import { Badge, toneOf } from "../../base/Badge/Badge";
 import { IdTag } from "../../base/IdTag/IdTag";
 import { ScreenChip } from "../../base/ScreenChip/ScreenChip";
 import styles from "./WorkUnitList.module.css";
+import { ReadError, type ReadErrorKind } from "../../base/ReadError/ReadError";
 
-/* BRQ-0018 작업 단위 묶음 목록 — 프로젝트 블록 0.1.0
+/* BRQ-0018 작업 단위 묶음 목록 — 프로젝트 블록 0.2.0
  *
  * 디자인   Figma 6sNGJRUgMlVSCDuym6e08z  node 19:1183 (Block/WorkUnitList)
  *          state=Default 19:1058 · state=Empty 19:1180
@@ -43,7 +44,10 @@ import styles from "./WorkUnitList.module.css";
  *   - 상태 파일에 그 묶음의 줄이 없으면 '대기'로 보인다 → WAITING
  * 다섯 값에 없는 상태는 Base/Badge의 '알 수 없음' 꼴(점선)로 구분해 보인다
  * (POL-005). 나머지 예외는 A03 지도와 A02·A05가 받는다.
- */
+ *
+ * 0.2.0 (2026-12-04, 구현 검증 IQ-05) — errorKind·errorPath를 받는다. 값이 서면 블록의
+ * 자리에 '읽지 못했습니다'와 경로, 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError).
+ * 설계 props에 없는 제안이다. */
 
 /** 사람에게 보이는 글. 화면설계서의 문구를 글자 그대로 쓴다. */
 const FLOW_LABEL = "이 묶음의 유저 플로우 보기";
@@ -97,6 +101,14 @@ export interface WorkUnitListProps {
    * 08이 넘기기 전에는 null이라 어느 칩도 고른 꼴이 되지 않는다.
    */
   selectedScreenId?: string | null;
+  /**
+   * 읽기 실패의 종류. **설계 props에 없는 prop이다(제안, 2026-12-04 결정).**
+   * 'missing'이면 '읽지 못했습니다'와 경로, 'broken'이면 '읽을 수 없습니다'를
+   * 블록의 자리에 한 줄로 보이고 나머지는 그리지 않는다(Base/ReadError).
+   */
+  errorKind?: ReadErrorKind | null;
+  /** 읽지 못했거나 깨진 파일의 저장소 경로(제안). 렌더러가 넘긴다. */
+  errorPath?: string | null;
 }
 
 export function WorkUnitList({
@@ -108,7 +120,12 @@ export function WorkUnitList({
   showStatus = false,
   emptyMessage = "작업 단위가 없습니다",
   selectedScreenId = null,
+  errorKind = null,
+  errorPath = null,
 }: WorkUnitListProps) {
+  // 읽기 실패면 블록의 자리에 그 한 줄만 둔다(Base/ReadError). 값은 렌더러가 세운다.
+  if (errorKind || errorPath) return <ReadError errorKind={errorKind} errorPath={errorPath} />;
+
   // 예외 8번. 묶음을 지어내지 않고 자리에 까닭만 적는다.
   if (units.length === 0) {
     return (

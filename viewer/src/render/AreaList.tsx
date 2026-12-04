@@ -31,6 +31,8 @@ export interface AreaListProps {
    * 진짜 화면만 넘긴다. 미리보기는 넘기지 않아 눌러도 화면이 바뀌지 않는다.
    */
   overridesFor?: (area: Area) => Record<string, unknown> | undefined;
+  /** 숨길 영역인가. 숨겨도 자리는 지킨다(AreaSlot의 `hidden`). 진짜 화면만 넘긴다. */
+  hiddenFor?: (area: Area) => boolean;
 }
 
 export function AreaList({
@@ -44,6 +46,7 @@ export function AreaList({
   emptyMessage = "영역이 없습니다",
   showProgress = false,
   overridesFor,
+  hiddenFor,
 }: AreaListProps) {
   if (areas.length === 0) {
     return <p className={styles.empty}>{emptyMessage}</p>;
@@ -70,6 +73,7 @@ export function AreaList({
           onSelect={() => onSelectArea?.(area.id)}
           unrenderedMessage={unrenderedMessage}
           overrides={overridesFor?.(area)}
+          hidden={hiddenFor?.(area) ?? false}
         />
       ))}
     </div>

@@ -66,3 +66,6 @@
 .retry:hover {
   background: var(--color-bg-subtle);
 }
+
+.empty { background: var(--color-bg-subtle); }
+.empty .title { color: var(--color-text-secondary); }

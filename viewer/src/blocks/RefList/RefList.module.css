@@ -23,3 +23,12 @@
   line-height: var(--type-body-m-line);
   color: var(--color-text-secondary);
 }
+
+/* 한 묶음만 비었을 때. 목록 전체가 빈 것과 달리 작게 적는다. */
+.groupEmpty {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--type-caption-s-size);
+  line-height: var(--type-caption-s-line);
+  color: var(--color-text-secondary);
+}

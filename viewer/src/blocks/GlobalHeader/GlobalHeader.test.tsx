@@ -10,9 +10,9 @@ const a01 = loadScreen("ux-ai-studio", "SCR-001")!.areas[0];
 
 describe("GlobalHeader — 레지스트리 props를 그대로 받는다 (POL-026)", () => {
   it("화면 파일의 props 키가 모두 컴포넌트의 prop이다", () => {
-    // 일곱 화면의 A01이 넘기는 키를 전부 모아 본다
+    // 여덟 화면의 A01이 넘기는 키를 전부 모아 본다
     const keys = new Set<string>();
-    for (const n of [1, 2, 3, 4, 5, 6, 7]) {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
       const s = loadScreen("ux-ai-studio", `SCR-00${n}`)!;
       const area = s.areas.find((a) => a.block.id === "BLK-0001");
       if (area) Object.keys(area.props).forEach((k) => keys.add(k));
@@ -167,5 +167,99 @@ describe("GlobalHeader — Figma 디자인과 맞는지", () => {
   it("검색 자리표는 디자인의 글을 쓴다", () => {
     render(<GlobalHeader showSearch />);
     expect(query.getByPlaceholderText("프로젝트 이름 검색")).toBeInTheDocument();
+  });
+});
+
+describe("GlobalHeader — 읽기 실패 (예외 1·2번, RND-D12)", () => {
+  const PATH = "projects/ux-ai-studio/_meta/status.json";
+  const A01S = [1, 2, 3, 4, 5, 6, 7, 8].map(
+    (n) => loadScreen("ux-ai-studio", `SCR-00${n}`)!.areas.find((a) => a.block.id === "BLK-0001")!,
+  );
+
+  it("여덟 화면의 A01이 모두 이 블록이고 두 예외를 글자 그대로 적었다", () => {
+    expect(A01S.map((a) => a.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8].map((n) => `SCR-00${n}-A01`));
+    for (const a of A01S) {
+      const ex = a.exceptions.join("\n");
+      expect(ex).toContain("'읽지 못했습니다'와 파일 경로");
+      expect(ex).toContain("'읽을 수 없습니다'");
+    }
+  });
+
+  it("파일을 읽지 못하면 '읽지 못했습니다'와 파일 경로를 보인다", () => {
+    render(<GlobalHeader {...a01.props} errorKind="missing" errorPath={PATH} />);
+    expect(query.getByText("읽지 못했습니다")).toBeInTheDocument();
+    expect(query.getByText(PATH)).toBeInTheDocument();
+  });
+
+  it("JSON이 깨져 있으면 '읽을 수 없습니다'를 보인다", () => {
+    render(<GlobalHeader {...a01.props} errorKind="broken" errorPath={PATH} />);
+    expect(query.getByText("읽을 수 없습니다")).toBeInTheDocument();
+    expect(query.queryByText("읽지 못했습니다")).not.toBeInTheDocument();
+  });
+
+  it("경로만 와도 '읽지 못했습니다'로 본다", () => {
+    render(<GlobalHeader title="프로젝트" errorPath={PATH} />);
+    expect(query.getByText("읽지 못했습니다")).toBeInTheDocument();
+  });
+
+  it("값이 없으면 읽기 실패 줄을 두지 않는다", () => {
+    const { container } = render(<GlobalHeader {...a01.props} errorKind={null} errorPath={null} />);
+    expect(container.querySelector("[data-read-error]")).toBeNull();
+    expect(query.getByText("프로젝트")).toBeInTheDocument();
+  });
+
+  it("타이틀 자리만 바꾸고 헤더의 나머지는 그대로 보인다", () => {
+    const onRefresh = vi.fn();
+    render(
+      <GlobalHeader
+        logo="UX AI Studio"
+        title="프로젝트 이름"
+        showBack
+        actions="저장소 열기"
+        actionsHref="https://github.com/x/y"
+        readAt="2026-11-27T09:30:00+09:00"
+        onRefresh={onRefresh}
+        errorKind="missing"
+        errorPath={PATH}
+      />,
+    );
+    expect(query.queryByText("프로젝트 이름")).not.toBeInTheDocument();
+    expect(query.getByText("UX AI Studio")).toBeInTheDocument();
+    expect(query.getByLabelText("뒤로가기")).toBeInTheDocument();
+    expect(query.getByText("저장소 열기")).toBeInTheDocument();
+    expect(query.getByText(/11\.27 \d\d:\d\d 읽음/)).toBeInTheDocument();
+    // 다시 읽을 길이 남는다
+    fireEvent.click(query.getByLabelText("새로고침"));
+    expect(onRefresh).toHaveBeenCalledTimes(1);
+  });
+
+  it("'다시 읽지 못했습니다'와는 따로 선다 — 둘이 함께 설 수 있다", () => {
+    const onRefresh = vi.fn(() => {
+      throw new Error("읽지 못함");
+    });
+    const { rerender } = render(<GlobalHeader errorKind="missing" errorPath={PATH} />);
+    // 읽기 실패만으로는 새로고침 실패를 알리지 않는다
+    expect(query.queryByText("다시 읽지 못했습니다")).not.toBeInTheDocument();
+    rerender(<GlobalHeader errorKind="missing" errorPath={PATH} onRefresh={onRefresh} />);
+    fireEvent.click(query.getByLabelText("새로고침"));
+    expect(query.getByText("다시 읽지 못했습니다")).toBeInTheDocument();
+    expect(query.getByText("읽지 못했습니다")).toBeInTheDocument();
+    expect(query.getByText(PATH)).toBeInTheDocument();
+  });
+
+  it("새로고침이 실패해도 읽기 실패 줄을 지어내지 않는다", () => {
+    const onRefresh = vi.fn(() => {
+      throw new Error("읽지 못함");
+    });
+    const { container } = render(<GlobalHeader title="프로젝트" onRefresh={onRefresh} />);
+    fireEvent.click(query.getByLabelText("새로고침"));
+    expect(query.getByText("다시 읽지 못했습니다")).toBeInTheDocument();
+    expect(container.querySelector("[data-read-error]")).toBeNull();
+    expect(query.getByText("프로젝트")).toBeInTheDocument();
+  });
+
+  it("타이틀이 없어도 로고와 실패 줄 사이에 구분선을 둔다", () => {
+    const { container } = render(<GlobalHeader logo="UX AI Studio" errorKind="broken" />);
+    expect(container.querySelector('[class*="divider"]')).toBeInTheDocument();
   });
 });
