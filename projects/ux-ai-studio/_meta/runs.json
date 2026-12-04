@@ -1665,13 +1665,31 @@
       "run_id": "RUN-069",
       "agent": "policy",
       "started_at": "2026-12-04T19:25:00+09:00",
+      "finished_at": "2026-12-04T19:50:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04): QA가 '대기'인데 validation.json이 없으면 '비어 있음'(POL-004 경계를 따름). POL-018 예외 1번을 맞추고 8.4절의 물음을 닫습니다. 결과: POLICY 0.4.2. POL-018 예외 1번에 '대기'면 '비어 있음'을 넣음. 같은 실행에서 6절 예외 표 15개 정책을 policies.json 글에 글자 그대로 맞춤(뜻은 그대로)."
+    },
+    {
+      "run_id": "RUN-070",
+      "agent": "flow",
+      "started_at": "2026-12-04T19:50:00+09:00",
       "finished_at": null,
       "read": [],
       "wrote": [],
       "result": "진행 중",
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
-      "note": "사람의 결정(2026-12-04): QA가 '대기'인데 validation.json이 없으면 '비어 있음'(POL-004 경계를 따름). POL-018 예외 1번을 맞추고 8.4절의 물음을 닫습니다."
+      "note": "POLICY 0.4.2 8.5절을 따라 UF/WF-010의 POL-018 겹침 물음을 닫고, 총괄 기본값 둘(나가는 연결만 목록, PNG에는 목록 없음)을 제안으로 적습니다."
     }
   ]
 }
