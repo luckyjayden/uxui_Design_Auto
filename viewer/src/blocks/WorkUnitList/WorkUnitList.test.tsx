@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen as query, fireEvent, within } from "@testing-library/react";
-import { WorkUnitList, type WorkUnit } from "./WorkUnitList";
+import { WorkUnitList, type WorkUnit, type WorkUnitListProps } from "./WorkUnitList";
 import { ScreenChip } from "../../base/ScreenChip/ScreenChip";
 import { screen as loadScreen } from "../../data/load";
 import { buildState } from "../../data/screenState";
@@ -59,16 +59,20 @@ const row = (unitId: string) =>
   document.querySelector(`[data-unit-id="${unitId}"]`) as HTMLElement;
 
 describe("BRQ-0018 작업 단위 묶음 목록 — 설계가 적은 props를 그대로 받는다 (POL-026)", () => {
-  it("SCR-008-A06의 props 키 일곱이 컴포넌트의 prop 이름과 글자 그대로 같다", () => {
-    expect(Object.keys(a06.props).sort()).toEqual([
+  it("SCR-008-A06의 props 키 여덟이 컴포넌트의 prop 이름과 글자 그대로 같다", () => {
+    // keyof로 묶어 두어 컴포넌트가 이 이름을 받지 않으면 tsc -b가 먼저 깨진다.
+    // selectedScreenId는 PR #33(f98cc4a)이 설계에 넣은 것이다.
+    const names: (keyof WorkUnitListProps)[] = [
       "emptyMessage",
       "onOpenFlow",
       "onSelectScreen",
       "onSelectUnit",
       "showStatus",
       "selectedUnitId",
+      "selectedScreenId",
       "units",
-    ].sort());
+    ];
+    expect(Object.keys(a06.props).sort()).toEqual([...names].sort());
   });
 
   it("이 블록을 쓰는 영역은 SCR-008-A06 하나다", () => {

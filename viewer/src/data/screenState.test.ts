@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_SCOPE, buildState, screenLinksFor } from "./screenState";
-import { screen, screenIds, status } from "./load";
+import { read, screen, screenIds, status } from "./load";
 
 /** status.json이 적은 그 작업 단위의 화면설계서 상태. 시험이 값을 박아 두지 않는다. */
 function unitStateOfSb(id: string): string {
@@ -182,7 +182,14 @@ describe("buildState — 저장소에서 읽은 값만 넣는다 (POL-004)", () 
       needsFix: { items: unknown[] };
       needsReview: { items: unknown[] };
     };
-    expect(s.changes).toHaveLength(30);
+    /* 맞댈 것은 **저장소의 changes.json**이다. 건수를 시험에 박아 두면 변경이
+     * 쌓일 때마다 시험이 틀리거나, 뷰어가 기록을 빠뜨려도 숫자만 맞으면 통과한다.
+     * 빠뜨리지도 지어내지도 않았는지는 ID를 차례까지 맞대어야 보인다(POL-004). */
+    const file = read<{ items?: { change_id?: string }[] }>(P, "_meta/changes.json")?.items ?? [];
+    expect(file.length).toBeGreaterThan(0); // 읽지 못해 빈 것끼리 같아지는 것을 막는다
+    expect((s.changes as { id: string }[]).map((c) => c.id)).toEqual(
+      file.map((c) => c.change_id ?? ""),
+    );
     expect(s.needsFix.items.length).toBeGreaterThan(0);
     expect(s.needsReview.items.length).toBeGreaterThan(0);
   });

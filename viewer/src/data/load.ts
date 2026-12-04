@@ -86,6 +86,12 @@ export function read<T = unknown>(projectId: string, path: string): T | null {
   return hit === undefined ? null : (hit as T);
 }
 
+/** 그 파일의 저장소 경로. 읽지 못했을 때 '어느 파일인지'를 보이는 데만 쓴다.
+ *  경로를 아는 곳은 이 파일 하나다(DEV 9절). */
+export function repoPath(projectId: string, path: string): string {
+  return `projects/${projectId}/${path}`;
+}
+
 /** 저장소에 있는 프로젝트 ID 전부. */
 export function projectIds(): string[] {
   const ids = new Set<string>();

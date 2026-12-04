@@ -1247,6 +1247,79 @@
       "attempt": 1,
       "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
       "note": "0.7.0이 돌려보낸 둘을 고친 뒤의 재판정입니다. screen이 selectedUnitTitle을 세우는 줄을 A03에 두고 근거의 겨눔을 바로잡았으며(STORYBOARD 0.8.7), 총괄이 QA-06의 제 몫 둘을 닫았습니다 — changes.json에 CHG-031~033, status.json의 자국 셋. 통과 6 · 실패 1 (0.8.0). selectedUnitTitle 구멍이 메워졌고 근거 여섯이 원본과 맞으며 pr을 비운 것도 데이터 규격 5절과 어긋나지 않는다고 판정했습니다. QA-06의 넷 가운데 ①②는 사람의 병합으로만 닫히고 ③④는 지금 닫을 수 있다고 갈라 적어 주어, 총괄이 0.8.0을 받은 뒤 바로 닫았습니다 — CHG-033의 commit을 f98cc4a에서 6176e5a로 바로잡고, 화면 수준 state 변경을 CHG-034·035로 더하고(0.6.0 → 0.7.0), status.json의 IQA 줄 pr을 비웠습니다. 규칙 밖으로 iaErrorPath·iaErrorKind도 세우는 인터랙션이 없다는 알림을 받았으나 STORYBOARD 11절이 이미 08 render에 넘겨 둔 자리라 실패로 세지 않았습니다."
+    },
+    {
+      "run_id": "RUN-052",
+      "agent": "implement",
+      "block": "BLK-0020",
+      "started_at": "2026-12-02T18:08:00+09:00",
+      "finished_at": "2026-12-04T09:40:00+09:00",
+      "read": [],
+      "wrote": [],
+      "result": "중단",
+      "attempt": 1,
+      "session": "5dba15bc-c9b5-4187-bc3b-3c8799148d60",
+      "note": "탭 콘텐츠에 탭 액션 슬롯을 더합니다. 설계가 BRQ-0019 확장 요청으로 이미 정해 둔 자리입니다(STORYBOARD 9절). 09 재판정의 IQ-02·IQ-06·IQ-08이 이 하나에서 함께 걸려 있어 셋이 같이 움직입니다. 08이 transitions.ts에서 이미 같은 이름으로 넘기고 있습니다. — 에이전트를 부르기 전에 세션이 끊겼습니다. 쓴 것은 없습니다. 사람의 지시(2026-12-04)로 중단으로 닫고 RUN-053이 넘겨받습니다."
+    },
+    {
+      "run_id": "RUN-053",
+      "agent": "implement",
+      "block": "BLK-0020",
+      "started_at": "2026-12-04T09:40:00+09:00",
+      "finished_at": "2026-12-04T10:05:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/screens/SCR-005.json",
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/impl-validation.json",
+        "viewer/blocks.json",
+        "viewer/src/screens/transitions.ts",
+        "reference/uxui-registry-mock/blocks/standard/ui/tab-content.json"
+      ],
+      "wrote": [
+        "viewer/src/blocks/TabContent/TabContent.tsx",
+        "viewer/src/blocks/TabContent/TabContent.module.css",
+        "viewer/src/blocks/TabContent/TabContent.test.tsx",
+        "viewer/blocks.json",
+        "viewer/src/blocks/ScopePicker/ScopePicker.test.tsx",
+        "viewer/src/blocks/ScreenMap/ScreenMap.test.tsx",
+        "viewer/src/blocks/WorkUnitList/WorkUnitList.test.tsx"
+      ],
+      "result": "완료",
+      "attempt": 2,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "RUN-052를 넘겨받았습니다. 탭 콘텐츠에 탭 액션 슬롯을 더합니다(BRQ-0019, STORYBOARD 9절). IQ-02·IQ-06·IQ-08이 이 하나에 걸려 있습니다. 1회차: BLK-0020 2.1.0→2.2.0, tabAction·onTabAction을 더함(설계·transitions.ts와 같은 글자). 게이트는 PR #33 앞의 기대값을 붙든 시험 5건으로 미달. 2회차: 블록 쪽 3건(ScopePicker·ScreenMap·WorkUnitList)의 시험을 고침 — 세 컴포넌트는 새 설계 키를 이미 받고 있어 컴포넌트·blocks.json은 그대로. 나머지 2건은 RUN-054(render)가 고친 뒤 07 완료 게이트 통과. 남은 일: 세 블록의 note·머리 주석이 승인된 prop을 아직 '제안'이라 부름."
+    },
+    {
+      "run_id": "RUN-054",
+      "agent": "render",
+      "started_at": "2026-12-04T09:55:00+09:00",
+      "finished_at": "2026-12-04T10:05:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "viewer/src/render/resolveProps.ts",
+        "viewer/src/render/AreaSlot.tsx",
+        "viewer/src/screens/ScreenView.tsx",
+        "viewer/src/screens/transitions.ts",
+        "viewer/src/blocks/ScopePicker/ScopePicker.tsx",
+        "viewer/src/blocks/ScreenMap/ScreenMap.tsx",
+        "viewer/src/blocks/WorkUnitList/WorkUnitList.tsx"
+      ],
+      "wrote": [
+        "viewer/src/data/screenState.ts",
+        "viewer/src/data/load.ts",
+        "viewer/src/data/screenState.test.ts",
+        "viewer/src/screens/ScreenView.test.tsx",
+        "viewer/render.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "PR #33으로 설계에 prop이 들어간 뒤 낡은 기대값을 붙든 08 시험 2건을 바로잡습니다(ScreenView 제안 prop, screenState SCR-007 changes.json 건수). 이 둘이 RUN-053(BLK-0020)의 07 완료 게이트를 막고 있습니다. 결과: 시험 322/322, 08 완료 게이트 통과, render.json 0.4.0. 설계가 준 prop 가운데 늘 null이던 둘을 채움 — SCR-008 selectedUnitTitle(고른 묶음 제목), SCR-004 iaErrorPath·iaErrorKind(ia.json이 없을 때 'missing'; 'broken'은 빌드 시 묶어 들여 가를 수 없어 넣지 않음). SCR-007 시험은 건수를 박지 않고 changes.json의 change_id를 차례까지 대조. 남은 일: screenState.test.ts SCR-008의 숫자 [8, 27, 5]."
     }
   ]
 }

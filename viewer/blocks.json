@@ -86,7 +86,7 @@
     {
       "block_id": "BLK-0020",
       "name": "탭 콘텐츠",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "range": "^2",
       "source": "library",
       "state": "검토 필요",
@@ -97,6 +97,8 @@
         "tabs",
         "activeTabId",
         "onTabChange",
+        "tabAction",
+        "onTabAction",
         "emptyMessage"
       ],
       "areas": [
@@ -105,9 +107,9 @@
         "SCR-005-A02"
       ],
       "assets": [],
-      "note": "prop 이름은 2026-11-27 D-3에서 확정했다. 레지스트리가 connected:false라 비어 있던 자리다. 탭마다 상태 배지가 붙고 아직 만들어지지 않은 문서는 누를 수 없다.",
+      "note": "prop 이름은 2026-11-27 D-3에서 확정했다. 레지스트리가 connected:false라 비어 있던 자리다. 탭마다 상태 배지가 붙고 아직 만들어지지 않은 문서는 누를 수 없다. 레지스트리는 2.1.0이고 BRQ-0019가 슬롯 '탭 액션'(INSTANCE_SWAP)을 더해 2.2.0이 됐다. tabAction·onTabAction은 화면설계서가 제안한 이름을 글자 그대로 받았고 SCR-003-A02만 쓴다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0020 그대로다. tabAction이 비면 자리를 두지 않고, 글만 있고 onTabAction이 없으면 누를 수 없게 두고 '아직 만들어지지 않았습니다'를 보인다. 레지스트리 spec(Figma 추출본 2.1.0)에는 탭 액션 슬롯이 아직 없고 Figma 노드는 이번에 대조하지 않았다. emptyMessage는 설계 props에 없는 제안이다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BLK-0003",
