@@ -1453,6 +1453,251 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "RND-D12를 닫습니다. RUN-058이 GlobalHeader에 만든 errorKind·errorPath 자리에 SCR-001~008-A01의 읽기 실패를 넘깁니다. 결과: headerFiles()로 화면마다 헤더가 기대는 파일을 정하고 첫 missing을 A01에 넘김(SCR-001은 없음). broken은 예외 2번 글('항목 목록 자리에만')을 따라 넘기지 않음 — RND-D22로 05에 넘김. render.json 0.6.0, vitest 480, 게이트 통과."
+    },
+    {
+      "run_id": "RUN-060",
+      "agent": "screen",
+      "work_unit": "WU-002",
+      "started_at": "2026-12-04T13:40:00+09:00",
+      "finished_at": "2026-12-04T14:05:00+09:00",
+      "read": [
+        "viewer/render.json",
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/QA-REPORT.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-003·SCR-004 설계에 넣습니다: boundaryTags 제거, SCR-004-A04 emptyMessage 어긋남, 헤더 예외(RND-D22: 헤더도 깨진 파일을 보인다), RND-D13. 결과: STORYBOARD 0.8.8. SCR-004 boundaryTags 제거(state에 branchEdges 제안), A04 emptyMessage '연결된 항목이 없습니다'·고른 분기 연결만, 헤더 A01 예외(RND-D22), RND-D13 실패는 빈 상태 한 자리에. POL-004 예외 줄은 QA-05 때문에 글자 그대로 두고 뒤에 실제 표시 줄을 더함. 넘길 것: POL-004 예외 2번(02 policy), POL-012 범위 밖 연결 조건(사람/policy), STORYBOARD 12절 낡음(WU-005)."
+    },
+    {
+      "run_id": "RUN-061",
+      "agent": "screen",
+      "work_unit": "WU-001",
+      "started_at": "2026-12-04T14:10:00+09:00",
+      "finished_at": "2026-12-04T14:35:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/screens/SCR-001~004.json",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/project.json",
+        "viewer/render.json",
+        "viewer/blocks.json",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts",
+        "docs/11-dev-roadmap.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-001.json",
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-001·SCR-002 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D14(SCR-002-A07), RND-D15·D16·D17, RND-D4(PR 목록은 MVP 밖). 결과: STORYBOARD 0.8.9. SCR-001-A03 빈 까닭 셋을 state로(RND-D17), SCR-002-A02 waiting* state·onAction 거둠·POL-001 연결(제안), A03 metrics, A04 currentIndex, A07 changes.json 없음은 '읽지 못했습니다'(RND-D14). 지시 밖 제안 둘: SCR-002-A05 selectedStageStatus, A07 changeNotice*·noChanges. 넘길 것: POL-004 예외 2번, POL-019 조건 밝히기(02), SCR-002-A01 타이틀 — project.json에 이름 칸 없음."
+    },
+    {
+      "run_id": "RUN-062",
+      "agent": "screen",
+      "work_unit": "WU-003",
+      "started_at": "2026-12-04T14:35:00+09:00",
+      "finished_at": "2026-12-04T15:00:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/screens/SCR-001~004.json",
+        "projects/ux-ai-studio/policies.json",
+        "viewer/render.json",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts",
+        "viewer/src/screens/transitions.ts",
+        "viewer/src/render/exporter.ts"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-005.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-005 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D13, RND-D18, PPTX 꼴(RND-D19, 08 제안대로). 결과: STORYBOARD 0.8.10. A01 screenTitle(제안)과 헤더 읽기 실패, RND-D13 실패는 A09 한 자리에, A06 줄 하나가 영역 하나(RND-D18), A07·A08에 PPTX 꼴 확정(RND-D19). 08이 따라 고칠 것 다섯(11절). 사람이 볼 것: 아직 쓰지 않은 작업 단위 화면이 처음 열리면 '읽지 못했습니다'가 서는 것과 A02 예외의 긴장."
+    },
+    {
+      "run_id": "RUN-063",
+      "agent": "screen",
+      "work_unit": "WU-004",
+      "started_at": "2026-12-04T15:00:00+09:00",
+      "finished_at": "2026-12-04T15:30:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/screens/SCR-005.json",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/IA.md",
+        "viewer/render.json",
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/blocks.json",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-006.json",
+        "projects/ux-ai-studio/screens/SCR-007.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-006·SCR-007 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D14(validation·changes가 없으면 '읽지 못했습니다'), SCR-007-A05 emptyMessage 어긋남, RND-D13, RND-D17(SCR-006-A06), RND-D5. 결과: STORYBOARD 0.8.11. validation·changes가 없으면 '읽지 못했습니다'(RND-D14), 헤더 읽기 실패, RND-D13 실패는 A07(SCR-006)·A06(SCR-007)에, SCR-007-A05 묶음마다 까닭, SCR-006-A06 blockEmptyMessage(RND-D17)·SCR-005로 가는 길 거둠(RND-D5)·줄 하나가 영역 하나. 넘길 것: POL-018 예외·UF-025(02·03), 07에 EmptyState가 실패와 버튼을 함께 그릴 자리, ia에 SCR-006→SCR-005 길 여부."
+    },
+    {
+      "run_id": "RUN-064",
+      "agent": "screen",
+      "work_unit": "WU-005",
+      "started_at": "2026-12-04T15:30:00+09:00",
+      "finished_at": "2026-12-04T15:55:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "viewer/render.json",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts",
+        "scripts/check_gate.py"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-008.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-008 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D13, RND-D10, 꼬리표 제거로 낡은 STORYBOARD 12절. 결과: STORYBOARD 0.8.12. 헤더 읽기 실패, RND-D13 실패는 A07에, A05 emptyMessage '고른 화면이 없습니다'(RND-D10), 12절 꼬리표 근거를 '지도에 두지 않은 근거'로 다시 씀. 넘길 것: POL-022·POL-005 예외(02), IA 6절·ia.json boundary_in/out·WF-047(04·03), 07에 배지 자리 읽기 실패·BRQ-0017 showBoundaryTags 정리."
+    },
+    {
+      "run_id": "RUN-065",
+      "agent": "policy",
+      "started_at": "2026-12-04T17:50:00+09:00",
+      "finished_at": "2026-12-04T18:10:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/POLICY.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/POLICY.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)에 맞춰 정책 여섯을 고칩니다: POL-004(헤더도 깨진 파일을 보임), POL-005·POL-018·POL-019·POL-022(파일 없음·깨짐은 읽기 실패로, 빈 것과 구분), POL-012(꼬리표 대신 범위 밖 연결을 별도 목록으로). 결과: POLICY 0.4.0. 예외 다섯(POL-004 2번, 005 1번, 018 1번, 019, 022 1번)이 읽기 실패와 빈 상태를 가름. POL-012 조건: 범위 밖 연결은 꼬리표 없이 따로 둔 목록으로. 넘길 것: 05가 새 예외 글을 글자 그대로 옮김, POL-012가 범위 밖 연결 전부를 목록으로 요구, 03 UF-047·UF-025·WF-047, 04 IA 6절·boundary_in/out. 사람 확인: POL-004 조건 '파일이 아직 없는 단계는 비어 있음'의 경계."
+    },
+    {
+      "run_id": "RUN-066",
+      "agent": "flow",
+      "started_at": "2026-12-04T18:12:00+09:00",
+      "finished_at": "2026-12-04T18:40:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json",
+        "CONTRIBUTING.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "POLICY 0.4.0을 따라 UF-047·UF-025·WF-047의 꼬리표와 '검증 결과가 없습니다' 갈래를 고칩니다. 결과: USER-FLOW 0.6.0, WORKFLOW 0.5.0. 단계·연결 수 그대로. UF-047·WF-047 범위 밖 연결 목록, UF/WF-010·025·027·035·043·006·001 읽기 실패와 빈 상태를 가름. 사람에게 물을 것: 들어오는 연결도 목록에 둘지, 목록을 PNG에 담을지."
+    },
+    {
+      "run_id": "RUN-067",
+      "agent": "policy",
+      "started_at": "2026-12-04T18:40:00+09:00",
+      "finished_at": "2026-12-04T19:00:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04): POL-004 조건의 경계 — status.json에서 '대기'인 문서는 파일이 없으면 '비어 있음', 있어야 할 파일이 없으면 '읽지 못했습니다'. 결과: POLICY 0.4.1. POL-004 조건에 '대기' 경계를 넣고 '아직 파일이 없는 문서'를 '대기'인 문서로 정함. 예외 문장은 바꾸지 않음. 사람에게 물을 것: QA가 '대기'일 때 validation.json이 없으면 POL-018('읽지 못했습니다')과 POL-004('비어 있음') 중 어느 쪽인지."
+    },
+    {
+      "run_id": "RUN-068",
+      "agent": "flow",
+      "started_at": "2026-12-04T19:00:00+09:00",
+      "finished_at": "2026-12-04T19:25:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "POLICY 0.4.1의 '대기' 경계를 UF/WF-010, UF-034·WF-034·WF-044에 밝혀 적고 남겨 둔 줄을 닫습니다. 결과: USER-FLOW 0.6.1, WORKFLOW 0.5.1. UF/WF-010 '대기' 경계, UF-034·WF-034·WF-044는 '대기'에만. POL-018 겹침은 열어 둠."
+    },
+    {
+      "run_id": "RUN-069",
+      "agent": "policy",
+      "started_at": "2026-12-04T19:25:00+09:00",
+      "finished_at": "2026-12-04T19:50:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04): QA가 '대기'인데 validation.json이 없으면 '비어 있음'(POL-004 경계를 따름). POL-018 예외 1번을 맞추고 8.4절의 물음을 닫습니다. 결과: POLICY 0.4.2. POL-018 예외 1번에 '대기'면 '비어 있음'을 넣음. 같은 실행에서 6절 예외 표 15개 정책을 policies.json 글에 글자 그대로 맞춤(뜻은 그대로)."
+    },
+    {
+      "run_id": "RUN-070",
+      "agent": "flow",
+      "started_at": "2026-12-04T19:50:00+09:00",
+      "finished_at": "2026-12-04T20:10:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "POLICY 0.4.2 8.5절을 따라 UF/WF-010의 POL-018 겹침 물음을 닫고, 총괄 기본값 둘(나가는 연결만 목록, PNG에는 목록 없음)을 제안으로 적습니다. 결과: USER-FLOW 0.6.2, WORKFLOW 0.5.2. POL-018 겹침 닫음, 기본값 둘을 제안으로 적음. 남은 관찰: WF-024 괄호 글이 '읽지 못함' 쪽만 말함."
     }
   ]
 }
