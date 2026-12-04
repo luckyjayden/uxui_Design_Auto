@@ -1601,6 +1601,39 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "사람의 결정(2026-12-04)에 맞춰 정책 여섯을 고칩니다: POL-004(헤더도 깨진 파일을 보임), POL-005·POL-018·POL-019·POL-022(파일 없음·깨짐은 읽기 실패로, 빈 것과 구분), POL-012(꼬리표 대신 범위 밖 연결을 별도 목록으로). 결과: POLICY 0.4.0. 예외 다섯(POL-004 2번, 005 1번, 018 1번, 019, 022 1번)이 읽기 실패와 빈 상태를 가름. POL-012 조건: 범위 밖 연결은 꼬리표 없이 따로 둔 목록으로. 넘길 것: 05가 새 예외 글을 글자 그대로 옮김, POL-012가 범위 밖 연결 전부를 목록으로 요구, 03 UF-047·UF-025·WF-047, 04 IA 6절·boundary_in/out. 사람 확인: POL-004 조건 '파일이 아직 없는 단계는 비어 있음'의 경계."
+    },
+    {
+      "run_id": "RUN-066",
+      "agent": "flow",
+      "started_at": "2026-12-04T18:12:00+09:00",
+      "finished_at": "2026-12-04T18:40:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json",
+        "CONTRIBUTING.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "POLICY 0.4.0을 따라 UF-047·UF-025·WF-047의 꼬리표와 '검증 결과가 없습니다' 갈래를 고칩니다. 결과: USER-FLOW 0.6.0, WORKFLOW 0.5.0. 단계·연결 수 그대로. UF-047·WF-047 범위 밖 연결 목록, UF/WF-010·025·027·035·043·006·001 읽기 실패와 빈 상태를 가름. 사람에게 물을 것: 들어오는 연결도 목록에 둘지, 목록을 PNG에 담을지."
+    },
+    {
+      "run_id": "RUN-067",
+      "agent": "policy",
+      "started_at": "2026-12-04T18:40:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04): POL-004 조건의 경계 — status.json에서 '대기'인 문서는 파일이 없으면 '비어 있음', 있어야 할 파일이 없으면 '읽지 못했습니다'."
     }
   ]
 }
