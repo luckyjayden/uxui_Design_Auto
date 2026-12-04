@@ -1645,13 +1645,33 @@
       "run_id": "RUN-068",
       "agent": "flow",
       "started_at": "2026-12-04T19:00:00+09:00",
+      "finished_at": "2026-12-04T19:25:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/POLICY.md",
+        "projects/ux-ai-studio/policies.json"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/USER-FLOW.md",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/WORKFLOW.md",
+        "projects/ux-ai-studio/workflow.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "POLICY 0.4.1의 '대기' 경계를 UF/WF-010, UF-034·WF-034·WF-044에 밝혀 적고 남겨 둔 줄을 닫습니다. 결과: USER-FLOW 0.6.1, WORKFLOW 0.5.1. UF/WF-010 '대기' 경계, UF-034·WF-034·WF-044는 '대기'에만. POL-018 겹침은 열어 둠."
+    },
+    {
+      "run_id": "RUN-069",
+      "agent": "policy",
+      "started_at": "2026-12-04T19:25:00+09:00",
       "finished_at": null,
       "read": [],
       "wrote": [],
       "result": "진행 중",
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
-      "note": "POLICY 0.4.1의 '대기' 경계를 UF/WF-010, UF-034·WF-034·WF-044에 밝혀 적고 남겨 둔 줄을 닫습니다."
+      "note": "사람의 결정(2026-12-04): QA가 '대기'인데 validation.json이 없으면 '비어 있음'(POL-004 경계를 따름). POL-018 예외 1번을 맞추고 8.4절의 물음을 닫습니다."
     }
   ]
 }
