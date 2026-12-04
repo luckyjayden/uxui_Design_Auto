@@ -3,7 +3,7 @@ import clock from "../../assets/icons/clock-20.svg";
 import externalLink from "../../assets/icons/external-link.svg";
 import styles from "./WaitingNotice.module.css";
 
-/* BRQ-0005 대기 알림 줄
+/* BRQ-0005 대기 알림 줄 — 0.2.0
  *
  * 디자인   Figma 6sNGJRUgMlVSCDuym6e08z  node 7:744 (Block/WaitingNotice)
  * 쓰는 곳   SCR-002-A02 하나
@@ -22,6 +22,8 @@ export interface Waiting {
   /** 바깥으로 나가는 글과 주소. */
   actionLabel?: string;
   actionHref?: string;
+  /** 주소를 세우지 못한 까닭. 없으면 '연결할 곳이 없습니다'. */
+  actionDisabledMessage?: string;
 }
 
 export interface WaitingNoticeProps {
@@ -31,6 +33,13 @@ export interface WaitingNoticeProps {
   actionLabel?: string;
   actionHref?: string;
   onAction?: () => void;
+  /**
+   * 머리 링크의 주소를 세우지 못한 까닭. **설계 props에 없는 prop이다(제안, 0.2.0).**
+   * 없으면 '연결할 곳이 없습니다'. 렌더러가 상황에 따라 '아직 만들어지지 않았습니다'
+   * (파일이 없는 문서)나 'PR이 아직 열리지 않았습니다'('검토 필요'인데 PR 번호가 없음)를
+   * 넘긴다. SCR-002-A02 예외 그대로다.
+   */
+  actionDisabledMessage?: string;
   /** 머리 말고 더 기다리는 일들. 펼쳐 본다. */
   others?: Waiting[];
   expandable?: boolean;
@@ -44,6 +53,7 @@ export function WaitingNotice({
   actionLabel,
   actionHref,
   onAction,
+  actionDisabledMessage,
   others = [],
   expandable = false,
   expanded = false,
@@ -81,7 +91,7 @@ export function WaitingNotice({
           </button>
         )}
 
-        {actionLabel && <ExternalAction label={actionLabel} href={actionHref} onAction={onAction} />}
+        {actionLabel && <ExternalAction label={actionLabel} href={actionHref} onAction={onAction} disabledMessage={actionDisabledMessage} />}
       </div>
 
       {canExpand && expanded && (
@@ -89,7 +99,7 @@ export function WaitingNotice({
           {others.map((o, i) => (
             <li key={o.id ?? i} className={styles.other}>
               <span className={styles.otherTitle}>{o.title}</span>
-              {o.actionLabel && <ExternalAction label={o.actionLabel} href={o.actionHref} />}
+              {o.actionLabel && <ExternalAction label={o.actionLabel} href={o.actionHref} disabledMessage={o.actionDisabledMessage} />}
             </li>
           ))}
         </ul>
@@ -103,13 +113,15 @@ function ExternalAction({
   label,
   href,
   onAction,
+  disabledMessage = "연결할 곳이 없습니다",
 }: {
   label: string;
   href?: string;
   onAction?: () => void;
+  disabledMessage?: string;
 }) {
   if (!href) {
-    return <span className={styles.linkOff}>연결할 곳이 없습니다</span>;
+    return <span className={styles.linkOff}>{disabledMessage}</span>;
   }
   return (
     <a

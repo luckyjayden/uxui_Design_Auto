@@ -3,11 +3,12 @@ import externalLink from "../../assets/icons/external-link.svg";
 import fileText from "../../assets/icons/file-text-14.svg";
 import { Badge, toneOf } from "../../base/Badge/Badge";
 import styles from "./SummaryCard.module.css";
+import { ReadError, type ReadErrorKind } from "../../base/ReadError/ReadError";
 
-/* BRQ-0004 고른 단계 요약 카드
+/* BRQ-0004 고른 단계 요약 카드 — 0.2.0
  *
  * 디자인   Figma 6sNGJRUgMlVSCDuym6e08z  node 7:681 (Block/SummaryCard)
- * 쓰는 곳   SCR-002-A05 단계 · SCR-006-A04 검증 규칙
+ * 쓰는 곳   SCR-002-A05 단계 · SCR-006-A04 검증 규칙 · SCR-008-A04 고른 화면
  *
  * 문서 이름·상태·마지막 변경·만든 파일을 한 카드에 담고, 바깥으로 나가는 길을 둔다.
  *
@@ -20,6 +21,13 @@ export interface SummaryLink {
   /** 참이면 뷰어 안에서 옮기는 길이다. 바깥으로 나가지 않는다. */
   internal?: boolean;
   onClick?: () => void;
+  /**
+   * 이 링크를 세우지 못한 까닭(0.2.0, 제안). 없으면 '연결할 곳이 없습니다'.
+   * 렌더러가 '아직 만들어지지 않았습니다'·'PR이 아직 열리지 않았습니다'·
+   * '넘길 담당이 적혀 있지 않습니다'(SCR-006-A04, owner_agent가 비었을 때)를 넘긴다.
+   * 주소(바깥) 또는 onClick(안쪽)이 없을 때만 보인다.
+   */
+  disabledMessage?: string;
 }
 
 export interface Summary {
@@ -36,6 +44,19 @@ export interface SummaryCardProps {
   status?: string | null;
   links?: SummaryLink[];
   emptyMessage?: string;
+  /**
+   * 고른 것이 다시 읽은 파일에서 사라졌을 때 카드 자리에 보일 글(0.2.0, 제안).
+   * 서면 summary보다 앞선다. SCR-006-A04는 '고른 규칙이 없습니다'(base/notices.ts).
+   */
+  lostMessage?: string | null;
+  /**
+   * 읽기 실패의 종류. **설계 props에 없는 prop이다(제안, 2026-12-04 결정).**
+   * 'missing'이면 '읽지 못했습니다'와 경로, 'broken'이면 '읽을 수 없습니다'를
+   * 블록의 자리에 한 줄로 보이고 나머지는 그리지 않는다(Base/ReadError).
+   */
+  errorKind?: ReadErrorKind | null;
+  /** 읽지 못했거나 깨진 파일의 저장소 경로(제안). 렌더러가 넘긴다. */
+  errorPath?: string | null;
 }
 
 export function SummaryCard({
@@ -43,7 +64,17 @@ export function SummaryCard({
   status,
   links = [],
   emptyMessage = "고른 것이 없습니다",
+  lostMessage = null,
+  errorKind = null,
+  errorPath = null,
 }: SummaryCardProps) {
+  // 읽기 실패면 블록의 자리에 그 한 줄만 둔다(Base/ReadError). 값은 렌더러가 세운다.
+  if (errorKind || errorPath) return <ReadError errorKind={errorKind} errorPath={errorPath} />;
+
+  if (lostMessage) {
+    return <div className={styles.card}><p className={styles.empty}>{lostMessage}</p></div>;
+  }
+
   if (!summary || !summary.title) {
     return <div className={styles.card}><p className={styles.empty}>{emptyMessage}</p></div>;
   }
@@ -82,12 +113,20 @@ export function SummaryCard({
 
       {usable.length > 0 && (
         <div className={styles.links}>
-          {inner.map((l) => (
-            <button key={l.label} type="button" className={styles.button} onClick={l.onClick}>
-              {l.label}
-              <img src={chevronRight} alt="" width={16} height={16} />
-            </button>
-          ))}
+          {inner.map((l) =>
+            l.onClick ? (
+              <button key={l.label} type="button" className={styles.button} onClick={l.onClick}>
+                {l.label}
+                <img src={chevronRight} alt="" width={16} height={16} />
+              </button>
+            ) : (
+              // 안쪽 길인데 갈 곳이 없다. 누를 수 없게 두고 까닭을 적는다.
+              <span key={l.label} className={styles.linkOff} aria-disabled="true">
+                <span className={styles.offLabel}>{l.label}</span>
+                <span>{l.disabledMessage ?? "연결할 곳이 없습니다"}</span>
+              </span>
+            ),
+          )}
           {outer.map((l) =>
             l.href ? (
               <a
@@ -101,8 +140,9 @@ export function SummaryCard({
                 <img src={externalLink} alt="" width={14} height={14} />
               </a>
             ) : (
-              <span key={l.label} className={styles.linkOff}>
-                연결할 곳이 없습니다
+              <span key={l.label} className={styles.linkOff} aria-disabled="true">
+                <span className={styles.offLabel}>{l.label}</span>
+                <span>{l.disabledMessage ?? "연결할 곳이 없습니다"}</span>
               </span>
             ),
           )}

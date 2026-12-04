@@ -1,6 +1,6 @@
 {
   "doc": "UI",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "figma": {
     "file_key": "6sNGJRUgMlVSCDuym6e08z",
     "file_name": "UX AI Studio 블록",
@@ -42,7 +42,8 @@
         "SCR-004-A01",
         "SCR-005-A01",
         "SCR-006-A01",
-        "SCR-007-A01"
+        "SCR-007-A01",
+        "SCR-008-A01"
       ],
       "assets": [
         "viewer/src/assets/icons/chevron-left.svg",
@@ -52,9 +53,9 @@
         "viewer/src/assets/icons/alert-circle.svg",
         "viewer/src/assets/icons/external-link.svg"
       ],
-      "note": "레지스트리는 2.1.0이고 BRQ-0016이 readAt·onRefresh를 더해 2.2.0이 됐다. Figma의 컴포넌트 설명도 2.2.0으로 적혀 있다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0001 그대로다. actionsHref와 onSearch 둘은 설계 props에 없는 제안이다.",
+      "note": "레지스트리는 2.1.0이고 BRQ-0016이 readAt·onRefresh를 더해 2.2.0이 됐다. Figma의 컴포넌트 설명도 2.2.0으로 적혀 있다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0001 그대로다. actionsHref와 onSearch 둘은 설계 props에 없는 제안이다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A01가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침).",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0011",
@@ -99,7 +100,9 @@
         "onTabChange",
         "tabAction",
         "onTabAction",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-003-A02",
@@ -107,7 +110,7 @@
         "SCR-005-A02"
       ],
       "assets": [],
-      "note": "prop 이름은 2026-11-27 D-3에서 확정했다. 레지스트리가 connected:false라 비어 있던 자리다. 탭마다 상태 배지가 붙고 아직 만들어지지 않은 문서는 누를 수 없다. 레지스트리는 2.1.0이고 BRQ-0019가 슬롯 '탭 액션'(INSTANCE_SWAP)을 더해 2.2.0이 됐다. tabAction·onTabAction은 화면설계서가 제안한 이름을 글자 그대로 받았고 SCR-003-A02만 쓴다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0020 그대로다. tabAction이 비면 자리를 두지 않고, 글만 있고 onTabAction이 없으면 누를 수 없게 두고 '아직 만들어지지 않았습니다'를 보인다. 레지스트리 spec(Figma 추출본 2.1.0)에는 탭 액션 슬롯이 아직 없고 Figma 노드는 이번에 대조하지 않았다. emptyMessage는 설계 props에 없는 제안이다.",
+      "note": "prop 이름은 2026-11-27 D-3에서 확정했다. 레지스트리가 connected:false라 비어 있던 자리다. 탭마다 상태 배지가 붙고 아직 만들어지지 않은 문서는 누를 수 없다. 레지스트리는 2.1.0이고 BRQ-0019가 슬롯 '탭 액션'(INSTANCE_SWAP)을 더해 2.2.0이 됐다. tabAction·onTabAction은 화면설계서가 제안한 이름을 글자 그대로 받았고 SCR-003-A02만 쓴다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0020 그대로다. tabAction이 비면 자리를 두지 않고, 글만 있고 onTabAction이 없으면 누를 수 없게 두고 '아직 만들어지지 않았습니다'를 보인다. 레지스트리 spec(Figma 추출본 2.1.0)에는 탭 액션 슬롯이 아직 없고 Figma 노드는 이번에 대조하지 않았다. emptyMessage는 설계 props에 없는 제안이다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. 레지스트리 슬롯을 더하는 일이 아니라 버전은 2.2.0 그대로다.",
       "origin": "ai",
       "updated_at": "2026-12-04"
     },
@@ -127,19 +130,23 @@
         "disabled",
         "primaryHref",
         "secondaryHref",
-        "disabledMessage"
+        "disabledMessage",
+        "onPrimaryAction",
+        "onSecondaryAction",
+        "loading"
       ],
       "areas": [
         "SCR-001-A04",
         "SCR-003-A06",
         "SCR-004-A05",
         "SCR-005-A07",
-        "SCR-007-A07"
+        "SCR-007-A07",
+        "SCR-008-A08"
       ],
       "assets": [],
-      "note": "바깥으로 나가는 링크 둘. 주소를 만들지 못하면 비활성으로 두고 까닭을 적는다. primaryHref·secondaryHref·disabledMessage 셋은 설계 props에 없는 제안이다.",
+      "note": "바깥으로 나가는 링크 또는 동작 단추 둘. on*Action이 있으면 그 단추는 <button>이 되어 콜백을 부르고, *Href가 있으면 새 탭으로 여는 링크이며, 둘 다 없으면 비활성으로 두고 까닭(disabledMessage, 기본 '연결할 곳이 없습니다')을 적는다. 2026-12-04 PNG·PPTX 내보내기를 MVP로 만들기로 한 결정에 따라 onPrimaryAction·onSecondaryAction·loading 셋을 더했다(SCR-004-A05·SCR-005-A07의 주 버튼이 exportState를 바꾸는 자리). 레지스트리 spec 2.1.1의 interactions가 두 버튼 모두 '탭 → 동작 실행'이고 variants의 상태에 '로딩'이 있어 슬롯을 더하는 일이 아니므로 버전은 2.1.1 그대로다(BRQ-0016·BRQ-0019와 다름). primaryHref·secondaryHref·disabledMessage·onPrimaryAction·onSecondaryAction·loading 여섯은 설계 props에도 레지스트리 code.props에도 없는 제안이다. 화면 파일의 props 셋(primaryAction·secondaryAction·disabled)은 레지스트리와 글자 그대로 같다. 블록은 콜백을 부르기만 하고 파일을 만들거나 exportState를 바꾸는 일은 08 render가 한다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A08이 이 블록을 쓰는 것을 확인하고 areas에 더했다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BLK-0012",
@@ -157,7 +164,9 @@
         "description",
         "action",
         "actionHref",
-        "onAction"
+        "onAction",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-001-A03",
@@ -165,17 +174,18 @@
         "SCR-004-A06",
         "SCR-005-A09",
         "SCR-006-A07",
-        "SCR-007-A06"
+        "SCR-007-A06",
+        "SCR-008-A07"
       ],
       "assets": [],
-      "note": "illustration 이름으로 그림을 고른다. Figma가 다섯을 짝지었는데 화면 파일이 쓰는 '빈 다이어그램'이 거기 없어 Layers로 받았다. 확인이 필요하다.",
+      "note": "illustration 이름으로 그림을 고른다. Figma가 다섯을 짝지었는데 화면 파일이 쓰는 '빈 다이어그램'이 거기 없어 Layers로 받았다. 확인이 필요하다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A07가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침). 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. 레지스트리 슬롯을 더하는 일이 아니라 버전은 1.2.1 그대로다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0008",
       "name": "항목 참조 패널",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -186,24 +196,29 @@
         "groups",
         "onSelect",
         "selectedId",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath",
+        "lostMessage",
+        "asideGroups"
       ],
       "areas": [
         "SCR-003-A04",
         "SCR-004-A04",
         "SCR-005-A05",
         "SCR-006-A05",
-        "SCR-007-A04"
+        "SCR-007-A04",
+        "SCR-008-A05"
       ],
       "assets": [],
-      "note": "BRQ-0013·BRQ-0015와 컴포넌트를 공유한다(D-4). BRQ 번호는 그대로 두었고 화면 파일의 block.id도 바뀌지 않았다.",
+      "note": "BRQ-0013·BRQ-0015와 컴포넌트를 공유한다(D-4). BRQ 번호는 그대로 두었고 화면 파일의 block.id도 바뀌지 않았다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A05가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침). 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. lostMessage — 고른 것이 사라지면 목록 자리에 그 글(SCR-003-A04 '고른 항목이 없습니다', SCR-004-A04 '고른 분기가 없습니다', SCR-006-A05 '고른 규칙이 없습니다', SCR-007-A04 '고른 변경이 없습니다'. 예외는 각 화면 A01에 적힘). asideGroups — groups 밖에 따로 세우는 묶음(SCR-007-A04 '알 수 없는 판정'). 묶음 원소의 emptyMessage — 그 묶음만 비면 머리 아래 그 글(SCR-005-A05 '걸린 정책이 없습니다'). 모두 제안이다. 구현을 BRQ-0013·0015와 공유한다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0013",
       "name": "블록 참조 목록",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -215,21 +230,25 @@
         "onSelect",
         "showBlockStatus",
         "showVersionRange",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath",
+        "lostMessage",
+        "asideGroups"
       ],
       "areas": [
         "SCR-005-A06",
         "SCR-006-A06"
       ],
       "assets": [],
-      "note": "BRQ-0008과 같은 컴포넌트에 Variant로 얹었다(D-4).",
+      "note": "BRQ-0008과 같은 컴포넌트에 Variant로 얹었다(D-4). 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. showVersionRange인데 줄에 meta가 없으면 '버전 범위 없음'(SCR-005-A06). asideGroups로 '폐기된 블록'을 '알 수 없는 블록'과 따로 세운다(SCR-006-A06). 묶음 이름은 RefList의 REF_GROUP_LABEL. 모두 제안이다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0015",
       "name": "고칠 곳 목록",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -241,20 +260,24 @@
         "onOpenRepo",
         "onOpenSession",
         "showVerdict",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath",
+        "lostMessage",
+        "asideGroups"
       ],
       "areas": [
         "SCR-007-A05"
       ],
       "assets": [],
-      "note": "P1인데 BRQ-0008과 컴포넌트를 공유해 함께 섰다(D-4). 줄마다 바깥 링크 둘이 붙는다.",
+      "note": "P1인데 BRQ-0008과 컴포넌트를 공유해 함께 섰다(D-4). 줄마다 바깥 링크 둘이 붙는다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. 묶음 원소의 emptyMessage로 묶음마다 다른 빈 글을 세울 수 있다(SCR-007-A05 '검증 결과가 없습니다'·'변경이 없습니다' 자리. 설계 안의 어긋남은 05 몫). 구현을 BRQ-0008·0013과 공유한다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0012",
       "name": "영역 디스크립션·예외 패널",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -264,20 +287,23 @@
       "props": [
         "sections",
         "sectionLabels",
-        "emptyMessages"
+        "emptyMessages",
+        "errorKind",
+        "errorPath",
+        "lostMessage"
       ],
       "areas": [
         "SCR-005-A04"
       ],
       "assets": [],
-      "note": "props 셋이 자리로 짝지어진다. 화면설계서 11절이 넘긴 '글자 그대로의 배열'이 이 자리다.",
+      "note": "props 셋이 자리로 짝지어진다. 화면설계서 11절이 넘긴 '글자 그대로의 배열'이 이 자리다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. lostMessage — 고른 영역이 사라지면 묶음 자리에 '고른 영역이 없습니다'(SCR-005-A04, 예외는 SCR-005-A01에 적힘). SCR-005-A04의 '걸린 정책이 없습니다'는 이 패널이 정책을 보이지 않아 A05 RefList의 정책 묶음 emptyMessage로 선다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0010",
       "name": "내보내기 상태 줄",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -296,14 +322,14 @@
         "SCR-005-A08"
       ],
       "assets": [],
-      "note": "네 상태(대기·내보내는 중·완료·실패). 실패해도 화면의 값을 비우지 않고 다시 시도만 둔다. 알림 줄(BRQ-0005·0006)과 props가 달라 따로 둔다.",
+      "note": "다섯 상태(대기·내보내는 중·완료·실패·내보낼 것 없음). 화면 파일의 '대기'·'내보내는 중'·'완료'·'실패'와 WF-018·WF-023의 결과 셋 '내려받음'·'내보내지 못함'·'내보낼 것 없음'을 status로 받는다. 실패일 때만 message와 '다시 시도'를 보이고 message가 제목과 같으면 되풀이하지 않는다. 다시 시도를 누르면 onRetry('내보내는 중')을 부른다. 실패해도 화면의 값을 비우지 않는다. 0.2.0(2026-12-04): 결과 셋의 한글 값과 '내보낼 것 없음' 상태(제목 '내보낼 것이 없습니다', Figma 4:408의 네 상태에 없어 대기의 모양을 빌린 제안)를 더했고, 0.1.0이 끝났을 때도 '내보내지 못했습니다'를 아래에 보이던 것을 바로잡았다. props 다섯은 그대로다. 알림 줄(BRQ-0005·0006)과 props가 달라 따로 둔다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0002",
       "name": "요약 수치",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -315,22 +341,25 @@
         "columns",
         "selectedId",
         "onSelect",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-002-A03",
         "SCR-006-A02",
-        "SCR-007-A02"
+        "SCR-007-A02",
+        "SCR-008-A02"
       ],
       "assets": [],
-      "note": "저장소에서 센 값만 보인다. 비율도 예상 완료일도 만들지 않고, 값이 없는 칸은 지어내지 않는다.",
+      "note": "저장소에서 센 값만 보인다. 비율도 예상 완료일도 만들지 않고, 값이 없는 칸은 지어내지 않는다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A02가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침). 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. 칸(metrics 원소)마다 missing(→ '수치 없음', SCR-006-A02)과 errorKind·errorPath(→ 그 칸에만 읽기 실패 글, SCR-008-A02의 '읽지 못해서 0인 것과 실제로 0인 것을 문구로 구분')를 받고, 까닭이 선 칸은 값이 없어도 건너뛰지 않는다(Base/MetricItem).",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0007",
       "name": "문서 항목 목록",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -342,21 +371,23 @@
         "selectedId",
         "onSelect",
         "showOrigin",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-003-A03",
         "SCR-007-A03"
       ],
       "assets": [],
-      "note": "BRQ-0014와 컴포넌트를 공유한다(D-4). 순서는 파일 그대로 두고 다시 정렬하지 않는다(POL-009). ai는 'AI 생성', human은 '사람 수정', 그 밖은 표시하지 않는다.",
+      "note": "BRQ-0014와 컴포넌트를 공유한다(D-4). 순서는 파일 그대로 두고 다시 정렬하지 않는다(POL-009). ai는 'AI 생성', human은 '사람 수정', 그 밖은 표시하지 않는다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. 구현을 BRQ-0014와 공유한다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0014",
       "name": "판정 결과 목록",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -368,20 +399,22 @@
         "selectedId",
         "onSelect",
         "showVerdict",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-006-A03"
       ],
       "assets": [],
-      "note": "BRQ-0007과 같은 컴포넌트에 Variant로 얹었다(D-4). 판정은 통과·실패 둘뿐이다(POL-018).",
+      "note": "BRQ-0007과 같은 컴포넌트에 Variant로 얹었다(D-4). 판정은 통과·실패 둘뿐이다(POL-018). 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. showVerdict일 때 판정이 없으면 배지 자리에 '판정 없음'을 두고 누를 수 없게, '통과'·'실패' 밖의 값은 '알 수 없음'으로 보인다(SCR-006-A03, Base/ItemRow).",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0001",
       "name": "프로젝트 카드 목록",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -394,20 +427,22 @@
         "selectedId",
         "keyword",
         "emptyMessage",
-        "noResultMessage"
+        "noResultMessage",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-001-A02"
       ],
       "assets": [],
-      "note": "keyword로 이미 읽어 둔 목록의 이름만 거른다. 저장소를 다시 뒤지지 않는다. 거른 결과가 없으면 제목을 '검색 결과가 없습니다'로 바꾼다.",
+      "note": "keyword로 이미 읽어 둔 목록의 이름만 거른다. 저장소를 다시 뒤지지 않는다. 거른 결과가 없으면 제목을 '검색 결과가 없습니다'로 바꾼다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0004",
       "name": "단계 요약 카드",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -418,21 +453,25 @@
         "summary",
         "status",
         "links",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath",
+        "lostMessage"
       ],
       "areas": [
         "SCR-002-A05",
-        "SCR-006-A04"
+        "SCR-006-A04",
+        "SCR-008-A04"
       ],
       "assets": [],
-      "note": "카드 안에 승인·실행 버튼을 두지 않는다(POL-002). 고치는 자리는 GitHub, 실행·수정 요청은 세션이다.",
+      "note": "카드 안에 승인·실행 버튼을 두지 않는다(POL-002). 고치는 자리는 GitHub, 실행·수정 요청은 세션이다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A04가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침). 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다. lostMessage — 고른 것이 사라지면 카드 자리에 그 글(SCR-006-A04 '고른 규칙이 없습니다', 예외는 SCR-006-A01에 적힘). links 원소에 disabledMessage를 받아 주소·onClick이 없을 때 '연결할 곳이 없습니다' 대신 '아직 만들어지지 않았습니다'·'PR이 아직 열리지 않았습니다'·'넘길 담당이 적혀 있지 않습니다'를 보인다(base/notices.ts LINK_UNAVAILABLE). 안쪽 길(internal)에 onClick이 없으면 누를 수 없게 둔다. 모두 제안이다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0003",
       "name": "일곱 단계 진행 표시",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -451,14 +490,14 @@
         "SCR-002-A04"
       ],
       "assets": [],
-      "note": "플로우 단계는 두 문서를 한 칸으로 묶고 뒤처진 쪽을 단계 상태로 삼는다(POL-006). 뒤처진 쪽은 POL-005의 차례에서 앞에 오는 쪽이다. 펼치면 문서마다 따로 보인다.",
+      "note": "플로우 단계는 두 문서를 한 칸으로 묶고 뒤처진 쪽을 단계 상태로 삼는다(POL-006). 뒤처진 쪽은 POL-005의 차례에서 앞에 오는 쪽이다. 펼치면 문서마다 따로 보인다. 2026-12-04 IQ-05: steps 원소에 noWorkUnits를 받아 상태 배지 자리에 '작업 단위 없음'을 보인다(SCR-002-A04). 원소의 자리라 props는 그대로이고 설계에 없는 제안이다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0005",
       "name": "대기 알림 줄",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -475,20 +514,21 @@
         "others",
         "expandable",
         "expanded",
-        "onExpand"
+        "onExpand",
+        "actionDisabledMessage"
       ],
       "areas": [
         "SCR-002-A02"
       ],
       "assets": [],
-      "note": "기다리는 일이 없으면 줄 자체를 보이지 않는다. 뷰어 안에 승인·실행 버튼을 두지 않는다(POL-002). **BRQ-0006과 구현을 공유하지 않는다**(2026-11-26 확정). Figma의 컴포넌트 설명도 그렇게 적고 있다.",
+      "note": "기다리는 일이 없으면 줄 자체를 보이지 않는다. 뷰어 안에 승인·실행 버튼을 두지 않는다(POL-002). **BRQ-0006과 구현을 공유하지 않는다**(2026-11-26 확정). Figma의 컴포넌트 설명도 그렇게 적고 있다. 2026-12-04 IQ-05: actionDisabledMessage(제안)와 others 원소의 같은 이름 자리를 더했다. 주소가 없을 때 '연결할 곳이 없습니다' 대신 'PR이 아직 열리지 않았습니다'·'아직 만들어지지 않았습니다'를 보인다(SCR-002-A02).",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0006",
       "name": "변경 영향 알림 줄",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -501,21 +541,23 @@
         "description",
         "actionLabel",
         "disabled",
-        "onAction"
+        "onAction",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-002-A07",
         "SCR-006-A08"
       ],
       "assets": [],
-      "note": "변경이 없으면 줄을 감추지 않고 '변경이 없습니다'로 흐리게 둔다. 판정은 만들지 않는다(POL-019). **BRQ-0005와 구현을 공유하지 않는다**.",
+      "note": "변경이 없으면 줄을 감추지 않고 '변경이 없습니다'로 흐리게 둔다. 판정은 만들지 않는다(POL-019). **BRQ-0005와 구현을 공유하지 않는다**. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다.",
       "origin": "ai",
-      "updated_at": "2026-11-27"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0009",
       "name": "플로우 다이어그램",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -528,15 +570,17 @@
         "selectedNodeId",
         "onSelectNode",
         "showBranchCondition",
-        "emptyMessage"
+        "emptyMessage",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-004-A03"
       ],
       "assets": [],
-      "note": "플로우 JSON 그대로 그린다. 정책이 없는 분기는 '정책 없음'과 빨간 점선으로 구분한다(QA-03). **배치는 깊이에 따른 층 배치를 직접 계산했다.** DEV 4절이 React Flow를 제안했으나 확정이 아니라 의존성을 늘리지 않았다. 사람이 정할 일이다. 0.2.0에서 배치를 고쳤다. **되돌아가는 선을 깊이 계산에서 빼** 순환으로 폭이 68,120px까지 벌어지던 것을 8,716px(23열)로 줄였고, 열 안에서 부모의 y를 따라 쌓는다. **조건 라벨은 열 사이의 빈 띠에 고정 크기로 놓아** 노드와 겹치지 않는다(겹침 34곳·10곳 → 0곳). 잘린 조건은 title로 전부 읽는다.",
+      "note": "플로우 JSON 그대로 그린다. 정책이 없는 분기는 '정책 없음'과 빨간 점선으로 구분한다(QA-03). **배치는 깊이에 따른 층 배치를 직접 계산했다.** DEV 4절이 React Flow를 제안했으나 확정이 아니라 의존성을 늘리지 않았다. 사람이 정할 일이다. 0.2.0에서 배치를 고쳤다. **되돌아가는 선을 깊이 계산에서 빼** 순환으로 폭이 68,120px까지 벌어지던 것을 8,716px(23열)로 줄였고, 열 안에서 부모의 y를 따라 쌓는다. **조건 라벨은 열 사이의 빈 띠에 고정 크기로 놓아** 노드와 겹치지 않는다(겹침 34곳·10곳 → 0곳). 잘린 조건은 title로 전부 읽는다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다.",
       "origin": "ai",
-      "updated_at": "2026-11-30"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BLK-0013",
@@ -593,7 +637,7 @@
     {
       "block_id": "BRQ-0018",
       "name": "작업 단위 묶음 목록",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -608,7 +652,9 @@
         "onOpenFlow",
         "showStatus",
         "emptyMessage",
-        "selectedScreenId"
+        "selectedScreenId",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-008-A06"
@@ -616,14 +662,14 @@
       "assets": [
         "chevron-right-dark.svg"
       ],
-      "note": "묶음 머리와 **그 아래 속한 화면**을 두 층으로 세로로 편다. 머리에는 작업 단위 ID 배지·이름·상태 배지가 서고 그 아래에 속한 화면 칩, 맨 아래에 '이 묶음의 유저 플로우 보기'가 한 줄 선다. **누르는 자리가 셋이고 하는 일이 다 다르다** — 머리는 `onSelectUnit`(지도의 강조가 바뀐다), 화면 칩은 `onSelectScreen`(지도에서 그 카드를 고른 것과 같아진다. 화면을 옮기지 않는다), 플로우 줄은 `onOpenFlow`(SCR-004로 간다. 범위는 묶음 ID를 그대로 넘기고 뷰어가 다시 가르지 않는다. WF-045·POL-012)다. 셋이 중첩되지 않게 형제 버튼으로 두었다. 묶음도 화면도 수도 차례도 만들지 않고 `ia.json`의 `work_units`에서 읽혀 넘어온 것을 그대로 늘어놓는다(REQ-020, POL-004, POL-009). 상태 배지는 `_meta/status.json`의 `work_units`에서 온 값을 POL-005의 다섯 값으로 보이고, **묶음 한 줄에 작업 단위 하나라 POL-006의 '뒤처진 쪽' 규칙은 걸지 않는다**(A06 디스크립션 3번). 다섯 값 밖이면 Base/Badge의 '알 수 없음' 꼴(점선)로 구분한다. Figma의 state는 Default 19:1058 · Empty 19:1180이고 Base/ScreenChip 18:1066(Default 18:1058 · Selected 18:1062)을 함께 만들었다. **`selectedScreenId`는 설계 props에 없는 제안이다.** A06의 인터랙션 2번(\"지도에서 그 화면 카드를 고른 것과 같게 둔다\")과 시안의 Selected 칩을 받을 자리가 props 일곱에 없다. 내보내는 `onSelectScreen`은 있는데 들어오는 자리가 없다. BLK-0001의 `onSearch`, BRQ-0020의 `errorPath`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 08이 아직 넘기지 않으므로 지금은 null이다. 모양은 시안을 픽셀로 재어 맞췄다. 묶음 줄의 안쪽 높이 124(= 12 + 머리 21.4 + 8 + 칩 줄 29 + 12 + 플로우 줄 26.2 + 16), 좌우 여백 16, 묶음마다 아래 금 1px, 고른 줄은 bg/selected에 왼쪽 2px 먹색 금이 서서 안쪽이 2px 밀린다. 빈 상태는 위아래 space/24에 body/m 14 · text/secondary다. **'이 묶음의 유저 플로우 보기' 줄이 13px Regular인데 tokens.css에 13 Regular 토큰이 없다.** 이름을 지어내지 않고 label/m의 크기·줄높이에 body/m의 굵기를 맞춰 쓰고 까닭을 CSS에 적었다. 같은 줄의 화살표가 icon/default 색이라 `chevron-right-dark.svg`를 더했다 — 있던 오른쪽 셰브론 둘은 #8A8A8A·#9A5B00이다.",
+      "note": "묶음 머리와 **그 아래 속한 화면**을 두 층으로 세로로 편다. 머리에는 작업 단위 ID 배지·이름·상태 배지가 서고 그 아래에 속한 화면 칩, 맨 아래에 '이 묶음의 유저 플로우 보기'가 한 줄 선다. **누르는 자리가 셋이고 하는 일이 다 다르다** — 머리는 `onSelectUnit`(지도의 강조가 바뀐다), 화면 칩은 `onSelectScreen`(지도에서 그 카드를 고른 것과 같아진다. 화면을 옮기지 않는다), 플로우 줄은 `onOpenFlow`(SCR-004로 간다. 범위는 묶음 ID를 그대로 넘기고 뷰어가 다시 가르지 않는다. WF-045·POL-012)다. 셋이 중첩되지 않게 형제 버튼으로 두었다. 묶음도 화면도 수도 차례도 만들지 않고 `ia.json`의 `work_units`에서 읽혀 넘어온 것을 그대로 늘어놓는다(REQ-020, POL-004, POL-009). 상태 배지는 `_meta/status.json`의 `work_units`에서 온 값을 POL-005의 다섯 값으로 보이고, **묶음 한 줄에 작업 단위 하나라 POL-006의 '뒤처진 쪽' 규칙은 걸지 않는다**(A06 디스크립션 3번). 다섯 값 밖이면 Base/Badge의 '알 수 없음' 꼴(점선)로 구분한다. Figma의 state는 Default 19:1058 · Empty 19:1180이고 Base/ScreenChip 18:1066(Default 18:1058 · Selected 18:1062)을 함께 만들었다. **`selectedScreenId`는 설계 props에 없는 제안이다.** A06의 인터랙션 2번(\"지도에서 그 화면 카드를 고른 것과 같게 둔다\")과 시안의 Selected 칩을 받을 자리가 props 일곱에 없다. 내보내는 `onSelectScreen`은 있는데 들어오는 자리가 없다. BLK-0001의 `onSearch`, BRQ-0020의 `errorPath`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 08이 아직 넘기지 않으므로 지금은 null이다. 모양은 시안을 픽셀로 재어 맞췄다. 묶음 줄의 안쪽 높이 124(= 12 + 머리 21.4 + 8 + 칩 줄 29 + 12 + 플로우 줄 26.2 + 16), 좌우 여백 16, 묶음마다 아래 금 1px, 고른 줄은 bg/selected에 왼쪽 2px 먹색 금이 서서 안쪽이 2px 밀린다. 빈 상태는 위아래 space/24에 body/m 14 · text/secondary다. **'이 묶음의 유저 플로우 보기' 줄이 13px Regular인데 tokens.css에 13 Regular 토큰이 없다.** 이름을 지어내지 않고 label/m의 크기·줄높이에 body/m의 굵기를 맞춰 쓰고 까닭을 CSS에 적었다. 같은 줄의 화살표가 icon/default 색이라 `chevron-right-dark.svg`를 더했다 — 있던 오른쪽 셰브론 둘은 #8A8A8A·#9A5B00이다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다.",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-04"
     },
     {
       "block_id": "BRQ-0017",
       "name": "화면 지도",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "range": "^0",
       "source": "request",
       "state": "검토 필요",
@@ -639,15 +685,17 @@
         "emptyMessage",
         "highlightGroupTitle",
         "showBoundaryTags",
-        "emptyDescription"
+        "emptyDescription",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-008-A03"
       ],
       "assets": [],
-      "note": "화면 카드를 노드로 늘어놓고 **화면 간 이동을 화살표로 긋는다.** 노드는 `ia.json`의 `items`에서, 화살표는 각 화면의 `transitions`에서 그대로 오고 블록은 더하거나 빼지 않는다(REQ-020, POL-004). **받은 27건을 하나도 빼지 않고 긋고, 같은 두 화면 사이라도 `trigger`가 다르면 화살표를 따로 긋는다**(A03 디스크립션 3번). 시안 20:1095는 보기 좋게 9건만 그렸고 그림 아래에 그렇게 적혀 있다 — 같은 짝을 하나로 묶는 코드가 없고 시험 다섯이 그것을 못 박는다(`ia.json`의 SCR-006 → SCR-002가 '검증 결과가 없어 진행 현황으로 돌아간다'와 '헤더의 뒤로가기를 눌러 진행 현황으로 돌아간다' 둘이다). **선은 누르는 자리가 아니다**(화면설계서 9절의 가름표). 누르는 것은 카드뿐이고 눌러도 화면을 옮기지 않는다 — 그 화면을 고른 것으로 표시할 뿐이고 A04·A05가 그 화면의 것으로 바뀐다(UF-043). 고른 작업 단위 묶음에 속한 카드는 점선 테두리로 묶어 강조하되 **노드도 화살표도 빼지 않는다**. **배치는 BRQ-0009와 깊이를 재는 법이 다르다.** 너비 우선(최단 거리)으로 재야 SCR-003~SCR-008이 시안처럼 한 열에 선다. 최장경로로 재면 SCR-008이 SCR-002 → SCR-003 → SCR-008을 타고 한 열 더 밀린다. `ia.json`은 모든 화면에 들어오는 선이 있어 **뿌리가 없는** 그래프라 `nodes`의 첫 줄(SCR-001)을 시작점으로 삼는다. 선은 ㄱ자이고 앞으로 가는 선은 출발 열 오른쪽 길, 되돌아가는 선은 왼쪽 길, 같은 열끼리는 지도 바깥으로 돌린다(시안의 SCR-003 → SCR-008). 같은 짝의 선이 여럿이면 세로로 벌려 선도 화살촉도 글도 겹치지 않게 한다. `trigger` 글은 **열과 열 사이의 띠**에 268 × 36으로 놓고 겹치면 세로로 어긋나게 쌓는다 — 되돌아가는 선의 글은 세로 길 왼쪽이 아니라 **도착 카드 옆**에 붙인다(길 왼쪽에 두면 긴 `trigger`가 왼쪽 열의 카드를 덮는다). 잘린 글도 DOM에는 받은 문구가 그대로 있다. Figma의 state는 Default 20:1095 · Empty 20:1163이고 **Base/ScreenNode 18:1041**(Default 18:1023 · Selected 18:1029 · Highlighted 18:1035)과 **Base/BoundaryTag 18:1050**(Out 18:1042 · In 18:1046)을 함께 만들었다. **제안 prop이 셋이다.** ① `highlightGroupTitle` — 시안의 묶음 이름표가 'WU-002 문서와 플로우 보기'인데 `nodes[].unitId`는 ID만 들고 오고 이름을 받을 자리가 props 여섯에 없다. ② `showBoundaryTags` — Base/BoundaryTag가 같은 섹션에 있는데 시안은 묶음을 강조한 상태에서도 꼬리표를 하나도 그리지 않았고 A03의 디스크립션·예외에도 꼬리표 이야기가 없다. 꼬리표 글이 '묶음 · UF-012'라 **플로우 쪽(SCR-004의 `flow_scope_rule`) 자리일 수 있어** 기본을 꺼짐으로 두었다. ③ `emptyDescription` — 빈 상태(20:1163)의 둘째 줄을 받을 자리가 없다. 셋 다 BRQ-0020의 `errorPath`, BRQ-0018의 `selectedScreenId`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 모양은 시안을 픽셀로 재어 맞췄다. 카드 220 × 88(모서리 radius/4, 안쪽 여백 12, 층 사이 space/4), 세로 사이 8, 가장자리 여백 40, 열은 세로로 가운데를 맞춘다(시안의 SCR-001이 y=280이고 코드도 280이다). 선은 **굵기 1.5의 text/secondary**다 — 가로 선이 두 픽셀에 (132,132,132)로 찍혀 있었고 #5c5c5c를 0.75씩 덮으면 꼭 그 값이 된다(1px #1a1a1a이면 138이라 맞지 않는다). 화살촉은 채운 세모가 아니라 같은 굵기의 선 둘이다. 묶음 테두리는 점선 1px status/info이고 카드에서 좌우·아래 12, 위 30 떨어진다. 빈 상태는 '비어 있음'이 title/m 16 Bold, 둘째 줄이 caption/s 12이고 **둘 다 text/secondary**다 (가장 짙은 점이 (92,92,92)라 text/primary가 아니다). **어긋난 것 둘을 고치지 않고 적어 둔다.** ⓐ 시안의 `trigger` 글 먹이 순수한 #000000까지 내려가는데 tokens.css에 #000000이 없다. 이름을 지어내지 않고 text/primary(#1a1a1a)로 두었다. 같은 그림의 바닥글은 #5c5c5c로 text/secondary와 정확히 맞았다. ⓑ **시안의 첫 열 사이가 100, 둘째 열 사이가 340이다.** 글이 들어가는 쪽 하나(340)로 맞췄다 — 좁은 쪽을 쓰면 긴 `trigger`가 카드를 덮는다. 시안이 첫 글을 선 아래로 접어 넣어 100으로 버틴 자리다. 둘 다 viewer/README.md에 적고 넘긴다.",
+      "note": "화면 카드를 노드로 늘어놓고 **화면 간 이동을 화살표로 긋는다.** 노드는 `ia.json`의 `items`에서, 화살표는 각 화면의 `transitions`에서 그대로 오고 블록은 더하거나 빼지 않는다(REQ-020, POL-004). **받은 27건을 하나도 빼지 않고 긋고, 같은 두 화면 사이라도 `trigger`가 다르면 화살표를 따로 긋는다**(A03 디스크립션 3번). 시안 20:1095는 보기 좋게 9건만 그렸고 그림 아래에 그렇게 적혀 있다 — 같은 짝을 하나로 묶는 코드가 없고 시험 다섯이 그것을 못 박는다(`ia.json`의 SCR-006 → SCR-002가 '검증 결과가 없어 진행 현황으로 돌아간다'와 '헤더의 뒤로가기를 눌러 진행 현황으로 돌아간다' 둘이다). **선은 누르는 자리가 아니다**(화면설계서 9절의 가름표). 누르는 것은 카드뿐이고 눌러도 화면을 옮기지 않는다 — 그 화면을 고른 것으로 표시할 뿐이고 A04·A05가 그 화면의 것으로 바뀐다(UF-043). 고른 작업 단위 묶음에 속한 카드는 점선 테두리로 묶어 강조하되 **노드도 화살표도 빼지 않는다**. **배치는 BRQ-0009와 깊이를 재는 법이 다르다.** 너비 우선(최단 거리)으로 재야 SCR-003~SCR-008이 시안처럼 한 열에 선다. 최장경로로 재면 SCR-008이 SCR-002 → SCR-003 → SCR-008을 타고 한 열 더 밀린다. `ia.json`은 모든 화면에 들어오는 선이 있어 **뿌리가 없는** 그래프라 `nodes`의 첫 줄(SCR-001)을 시작점으로 삼는다. 선은 ㄱ자이고 앞으로 가는 선은 출발 열 오른쪽 길, 되돌아가는 선은 왼쪽 길, 같은 열끼리는 지도 바깥으로 돌린다(시안의 SCR-003 → SCR-008). 같은 짝의 선이 여럿이면 세로로 벌려 선도 화살촉도 글도 겹치지 않게 한다. `trigger` 글은 **열과 열 사이의 띠**에 268 × 36으로 놓고 겹치면 세로로 어긋나게 쌓는다 — 되돌아가는 선의 글은 세로 길 왼쪽이 아니라 **도착 카드 옆**에 붙인다(길 왼쪽에 두면 긴 `trigger`가 왼쪽 열의 카드를 덮는다). 잘린 글도 DOM에는 받은 문구가 그대로 있다. Figma의 state는 Default 20:1095 · Empty 20:1163이고 **Base/ScreenNode 18:1041**(Default 18:1023 · Selected 18:1029 · Highlighted 18:1035)과 **Base/BoundaryTag 18:1050**(Out 18:1042 · In 18:1046)을 함께 만들었다. **제안 prop이 셋이다.** ① `highlightGroupTitle` — 시안의 묶음 이름표가 'WU-002 문서와 플로우 보기'인데 `nodes[].unitId`는 ID만 들고 오고 이름을 받을 자리가 props 여섯에 없다. ② `showBoundaryTags` — Base/BoundaryTag가 같은 섹션에 있는데 시안은 묶음을 강조한 상태에서도 꼬리표를 하나도 그리지 않았고 A03의 디스크립션·예외에도 꼬리표 이야기가 없다. 꼬리표 글이 '묶음 · UF-012'라 **플로우 쪽(SCR-004의 `flow_scope_rule`) 자리일 수 있어** 기본을 꺼짐으로 두었다. ③ `emptyDescription` — 빈 상태(20:1163)의 둘째 줄을 받을 자리가 없다. 셋 다 BRQ-0020의 `errorPath`, BRQ-0018의 `selectedScreenId`와 같은 꼴로 두고 넘긴다 — 설계와 블록 가운데 어느 쪽을 고칠지는 사람이 정한다(POL-026). 모양은 시안을 픽셀로 재어 맞췄다. 카드 220 × 88(모서리 radius/4, 안쪽 여백 12, 층 사이 space/4), 세로 사이 8, 가장자리 여백 40, 열은 세로로 가운데를 맞춘다(시안의 SCR-001이 y=280이고 코드도 280이다). 선은 **굵기 1.5의 text/secondary**다 — 가로 선이 두 픽셀에 (132,132,132)로 찍혀 있었고 #5c5c5c를 0.75씩 덮으면 꼭 그 값이 된다(1px #1a1a1a이면 138이라 맞지 않는다). 화살촉은 채운 세모가 아니라 같은 굵기의 선 둘이다. 묶음 테두리는 점선 1px status/info이고 카드에서 좌우·아래 12, 위 30 떨어진다. 빈 상태는 '비어 있음'이 title/m 16 Bold, 둘째 줄이 caption/s 12이고 **둘 다 text/secondary**다 (가장 짙은 점이 (92,92,92)라 text/primary가 아니다). **어긋난 것 둘을 고치지 않고 적어 둔다.** ⓐ 시안의 `trigger` 글 먹이 순수한 #000000까지 내려가는데 tokens.css에 #000000이 없다. 이름을 지어내지 않고 text/primary(#1a1a1a)로 두었다. 같은 그림의 바닥글은 #5c5c5c로 text/secondary와 정확히 맞았다. ⓑ **시안의 첫 열 사이가 100, 둘째 열 사이가 340이다.** 글이 들어가는 쪽 하나(340)로 맞췄다 — 좁은 쪽을 쓰면 긴 `trigger`가 카드를 덮는다. 시안이 첫 글을 선 아래로 접어 넣어 100으로 버틴 자리다. 둘 다 viewer/README.md에 적고 넘긴다. 2026-12-04 IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다. 값이 서면 블록의 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 설계 props에 없는 제안이고 08이 넘긴다.",
       "origin": "ai",
-      "updated_at": "2026-12-01"
+      "updated_at": "2026-12-04"
     }
   ],
   "pending": [],

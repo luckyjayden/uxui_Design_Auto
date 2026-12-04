@@ -11,7 +11,7 @@ import styles from "./GlobalHeader.module.css";
  *
  * 디자인   Figma 6sNGJRUgMlVSCDuym6e08z  node 1:242 (Block/GlobalHeader)
  * 레지스트리 reference/uxui-registry-mock/blocks/core/common/global-header.json (2.1.0)
- * 쓰는 곳   SCR-001-A01 ~ SCR-007-A01 (일곱 화면 전부)
+ * 쓰는 곳   SCR-001-A01 ~ SCR-008-A01 (여덟 화면 전부)
  * 버전 범위 ^2
  *
  * 2.2.0은 BRQ-0016이 더한 판이다. `readAt`과 `onRefresh` 둘을 넓혔고 Minor라

@@ -2,7 +2,7 @@ import dot from "../../assets/icons/dot.svg";
 import { Badge, toneOf } from "../../base/Badge/Badge";
 import styles from "./StageProgress.module.css";
 
-/* BRQ-0003 일곱 단계 진행 표시
+/* BRQ-0003 일곱 단계 진행 표시 — 0.2.0
  *
  * 디자인   Figma 6sNGJRUgMlVSCDuym6e08z  node 6:737 (Block/StageProgress)
  * 쓰는 곳   SCR-002-A04
@@ -26,6 +26,10 @@ export function behind(states: (string | null | undefined)[]): string | null {
   return known.reduce((a, b) => (ORDER.indexOf(a) <= ORDER.indexOf(b) ? a : b));
 }
 
+/** 화면설계서 단계에 작업 단위가 하나도 없을 때 상태 배지 자리의 글.
+ *  SCR-002-A04 예외 그대로다(0.2.0). */
+export const NO_WORK_UNITS = "작업 단위 없음";
+
 export interface Stage {
   id: string;
   name: string;
@@ -35,6 +39,11 @@ export interface Stage {
   docs?: { id: string; name: string; state?: string | null }[];
   /** 사람의 확정·승인을 기다리는 단계. */
   waiting?: boolean;
+  /**
+   * 참이면 상태 배지 자리에 '작업 단위 없음'을 보인다. 화면설계서 단계에만 쓴다.
+   * **설계 props에 없는 자리다(제안).** `steps`의 원소에 렌더러가 세운다.
+   */
+  noWorkUnits?: boolean;
 }
 
 export interface StageProgressProps {
@@ -85,7 +94,11 @@ export function StageProgress({
               >
                 <span className={styles.index}>{String(i + 1).padStart(2, "0")}</span>
                 <span className={styles.name}>{step.name}</span>
-                {state && <Badge label={state} tone={toneOf(state)} />}
+                {step.noWorkUnits ? (
+                  <Badge label={NO_WORK_UNITS} tone="neutral" />
+                ) : (
+                  state && <Badge label={state} tone={toneOf(state)} />
+                )}
                 {step.waiting && (
                   <span className={styles.waiting}>
                     <img src={dot} alt="" width={6} height={6} />

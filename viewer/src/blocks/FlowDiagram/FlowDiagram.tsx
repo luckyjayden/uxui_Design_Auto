@@ -3,8 +3,9 @@ import { Badge } from "../../base/Badge/Badge";
 import { FlowNode, type FlowNodeData } from "../../base/FlowNode/FlowNode";
 import { IdTag } from "../../base/IdTag/IdTag";
 import styles from "./FlowDiagram.module.css";
+import { ReadError, type ReadErrorKind } from "../../base/ReadError/ReadError";
 
-/* BRQ-0009 플로우 다이어그램
+/* BRQ-0009 플로우 다이어그램 — 0.3.0
  *
  * 디자인   Figma 6sNGJRUgMlVSCDuym6e08z  node 9:849 (Block/FlowDiagram)
  * props    nodes · edges · selectedNodeId · onSelectNode · showBranchCondition · emptyMessage
@@ -29,7 +30,11 @@ import styles from "./FlowDiagram.module.css";
  * 2. **열 안에서는 부모의 y를 따라간다.** 들어온 순서로 쌓지 않고 앞 열에 있는
  *    부모들의 y 평균으로 자리를 잡은 뒤 겹치는 만큼만 아래로 민다.
  * 3. **조건 라벨은 열과 열 사이의 빈 띠에 놓는다.** 띠에는 노드가 없으므로
- *    라벨이 노드를 덮지 않는다. 같은 띠에 라벨이 여럿이면 세로로 어긋나게 쌓는다. */
+ *    라벨이 노드를 덮지 않는다. 같은 띠에 라벨이 여럿이면 세로로 어긋나게 쌓는다.
+ *
+ * 0.3.0 (2026-12-04, 구현 검증 IQ-05) — errorKind·errorPath를 받는다. 값이 서면 블록의
+ * 자리에 '읽지 못했습니다'와 경로, 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError).
+ * 설계 props에 없는 제안이다. */
 
 const NODE_W = 180;
 const NODE_H = 68;
@@ -70,6 +75,14 @@ export interface FlowDiagramProps {
   /** 분기에서 나가는 선에 조건과 정책을 보일지. */
   showBranchCondition?: boolean;
   emptyMessage?: string;
+  /**
+   * 읽기 실패의 종류. **설계 props에 없는 prop이다(제안, 2026-12-04 결정).**
+   * 'missing'이면 '읽지 못했습니다'와 경로, 'broken'이면 '읽을 수 없습니다'를
+   * 블록의 자리에 한 줄로 보이고 나머지는 그리지 않는다(Base/ReadError).
+   */
+  errorKind?: ReadErrorKind | null;
+  /** 읽지 못했거나 깨진 파일의 저장소 경로(제안). 렌더러가 넘긴다. */
+  errorPath?: string | null;
 }
 
 interface Point {
@@ -228,8 +241,13 @@ export function FlowDiagram({
   onSelectNode,
   showBranchCondition = false,
   emptyMessage = "비어 있음",
+  errorKind = null,
+  errorPath = null,
 }: FlowDiagramProps) {
   const { pos, label, back, width, height } = useMemo(() => layout(nodes, edges), [nodes, edges]);
+
+  // 읽기 실패면 블록의 자리에 그 한 줄만 둔다(Base/ReadError). 값은 렌더러가 세운다.
+  if (errorKind || errorPath) return <ReadError errorKind={errorKind} errorPath={errorPath} />;
 
   if (nodes.length === 0) {
     return <div className={styles.canvas}><p className={styles.empty}>{emptyMessage}</p></div>;
