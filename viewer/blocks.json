@@ -1,6 +1,6 @@
 {
   "doc": "UI",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "figma": {
     "file_key": "6sNGJRUgMlVSCDuym6e08z",
     "file_name": "UX AI Studio 블록",
@@ -33,7 +33,9 @@
         "readAt",
         "onRefresh",
         "onBack",
-        "onSearch"
+        "onSearch",
+        "errorKind",
+        "errorPath"
       ],
       "areas": [
         "SCR-001-A01",
@@ -53,7 +55,7 @@
         "viewer/src/assets/icons/alert-circle.svg",
         "viewer/src/assets/icons/external-link.svg"
       ],
-      "note": "레지스트리는 2.1.0이고 BRQ-0016이 readAt·onRefresh를 더해 2.2.0이 됐다. Figma의 컴포넌트 설명도 2.2.0으로 적혀 있다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0001 그대로다. actionsHref와 onSearch 둘은 설계 props에 없는 제안이다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A01가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침).",
+      "note": "레지스트리는 2.1.0이고 BRQ-0016이 readAt·onRefresh를 더해 2.2.0이 됐다. Figma의 컴포넌트 설명도 2.2.0으로 적혀 있다. Minor라 화면이 적어 둔 ^2 안이고 영역의 block.id는 BLK-0001 그대로다. actionsHref와 onSearch 둘은 설계 props에 없는 제안이다. 2026-12-04 IQ-08: 화면 파일에서 SCR-008-A01가 이 블록을 쓰는 것을 확인하고 areas에 더했다. 블록 코드와 버전은 바뀌지 않는다(머리 주석의 쓰는 곳만 고침). 2026-12-04 RND-D12·IQ-05(사람 결정: 읽기 실패를 글로 보인다): errorKind·errorPath를 더했다(SCR-001~008-A01 예외 1·2번). 값이 서면 타이틀 자리에 '읽지 못했습니다'와 경로 또는 '읽을 수 없습니다' 한 줄을 둔다(Base/ReadError, 이름은 BRQ-0020을 따름). 다른 블록과 달리 블록 전체가 아니라 타이틀 자리만 바꾼다 — 예외 1번이 '화면의 나머지는 그대로 보인다'고 적고, 뒤로가기·새로고침이 빠지면 나갈 길도 다시 읽을 길도 없어진다. '다시 읽지 못했습니다'(새로고침 자체의 실패, 블록 안 상태)와는 따로 서고 함께 설 수 있다. 08은 새로고침 실패로 errorKind를 세우지 않는다. 설계 props에 없는 제안이고 08이 넘긴다. 레지스트리 슬롯을 더하는 일이 아니라 버전은 2.2.0 그대로다.",
       "origin": "ai",
       "updated_at": "2026-12-04"
     },

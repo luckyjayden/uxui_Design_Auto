@@ -56,6 +56,31 @@
   text-overflow: ellipsis;
 }
 
+/* 읽기 실패 한 줄(Base/ReadError)이 타이틀 자리에 설 때. 헤더 높이 56 안에 한 줄로
+ * 두고, 경로가 길면 줄을 바꾸지 않고 말줄임으로 자른다. 경로 글자는 DOM에 그대로 있다. */
+.readError {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.readError :global([data-read-error]) {
+  flex-wrap: nowrap;
+  padding: var(--space-4) var(--space-8);
+}
+
+.readError :global([data-read-error]) > * {
+  flex-shrink: 0;
+}
+
+.readError :global([data-read-error]) > code {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  word-break: normal;
+}
+
 /* Base/IconButton 32×32. 헤더의 뒤로가기와 새로고침이 쓴다. */
 .iconButton {
   flex-shrink: 0;

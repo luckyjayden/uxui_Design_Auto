@@ -1410,6 +1410,41 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "사람의 결정(2026-12-04)을 08에 옮깁니다: 핸들러 열 건은 WIRING으로, PNG·PPTX 내보내기를 실제로 만들고, 읽기 실패는 화면에 글로. 함께 IQ-04 (나) 상수 여섯, IQ-05 (1)(5), RUN-056이 넘긴 여덟 가지, render.json의 낡은 note. 결과: 핸들러 열 건 WIRING(DECIDED_HANDLERS), 상수 여섯 실제 값, PNG(html-to-image 1.11.13)·PPTX(pptxgenjs 4.0.1) 내보내기, load.ts를 ?raw + JSON.parse로 바꿔 missing/broken을 화면에, ia.json 없이도 SCR-004 주소, 빈 상태 일곱 숨김, 07이 넘긴 여덟 가지. render.json 0.5.0. vitest 456, 08·BLK-0003·BRQ-0010 게이트 통과. 남은 것: RND-D12(GlobalHeader errorKind, 07), D13·D15~D18(05), D14·D19(사람), D20·D21(qa). 실제 브라우저 내려받기는 돌려 보지 않음."
+    },
+    {
+      "run_id": "RUN-058",
+      "agent": "implement",
+      "block": "BLK-0001",
+      "started_at": "2026-12-04T12:50:00+09:00",
+      "finished_at": "2026-12-04T13:05:00+09:00",
+      "read": [
+        "viewer/render.json",
+        "projects/ux-ai-studio/screens/SCR-001~008.json",
+        "viewer/src/base/ReadError",
+        "viewer/src/data/areaExtras.ts"
+      ],
+      "wrote": [
+        "viewer/src/blocks/GlobalHeader/GlobalHeader.tsx",
+        "viewer/src/blocks/GlobalHeader/GlobalHeader.module.css",
+        "viewer/src/blocks/GlobalHeader/GlobalHeader.test.tsx",
+        "viewer/blocks.json"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "RND-D12: 글로벌 헤더가 읽기 실패(errorKind·errorPath)를 받지 못해 A01 여덟 곳에서 읽기 실패를 보일 수 없습니다. 결과: errorKind·errorPath를 받아 타이틀 자리에만 ReadError를 그림(뒤로가기·새로고침은 남김). '다시 읽지 못했습니다'와 따로 섬. 버전 2.2.0 그대로, blocks.json 0.8.0. vitest 465, 게이트 통과. 05에 넘길 것: A01 예외 2번('항목 목록 자리에만 읽을 수 없습니다')이 헤더에 맞지 않음."
+    },
+    {
+      "run_id": "RUN-059",
+      "agent": "render",
+      "started_at": "2026-12-04T13:05:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "RND-D12를 닫습니다. RUN-058이 GlobalHeader에 만든 errorKind·errorPath 자리에 SCR-001~008-A01의 읽기 실패를 넘깁니다."
     }
   ]
 }
