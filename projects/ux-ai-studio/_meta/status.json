@@ -47,53 +47,55 @@
     },
     {
       "doc": "SB",
-      "state": "승인",
-      "approved_by": "luckyjayden",
-      "approved_at": "2026-12-02",
+      "state": "검토 필요",
+      "approved_by": null,
+      "approved_at": null,
       "pr": 33,
       "work_units": [
         {
           "id": "WU-001",
           "title": "프로젝트와 진행 현황",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-12-01",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
           "pr": 30,
-          "note": "PR #30 병합으로 2026-12-01에 승인됐습니다. QA-02는 그 PR에서 닫혔고 검증 0.7.0에서도 통과입니다. 내려가 있던 까닭은 사라졌습니다(QA-06 ③)."
+          "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: RND-D14·D15·D16·D17(SCR-001-A03, SCR-002-A02·A03·A04)과 헤더 예외(RND-D22). 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-002",
           "title": "문서와 플로우 보기",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-12-02",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
           "pr": 33,
-          "note": "09 재판정(IQ-05)을 받아 다시 내립니다. SCR-004-A08의 예외가 'ia.json을 읽지 못하면 파일 경로를 보인다'고 적는데 그 경로를 받을 prop이 props에 없어 뷰어에서 설 수 없습니다. errorPath·errorKind를 설계에 넣으러 엽니다. PR #30 병합으로 2026-12-01에 승인됐으나 사람이 정해 내렸습니다(PR #27 전례). 승인되지 않았으므로 pr을 비웁니다(QA-06 ③)."
+          "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: SCR-004-A03 boundaryTags 제거, SCR-004-A04 emptyMessage 어긋남, 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-003",
           "title": "화면설계서 보기",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-11-27",
-          "pr": 12
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
+          "pr": 12,
+          "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: RND-D18(SCR-005-A06 onSelect), RND-D19 PPTX 꼴, 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-004",
           "title": "검증과 변경 영향",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-11-27",
-          "pr": 12
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
+          "pr": 12,
+          "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: RND-D14(validation·changes가 없으면 '읽지 못했습니다'), SCR-007-A05 emptyMessage 어긋남, RND-D17(SCR-006-A06), 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-005",
           "title": "정보 구조도 지도",
-          "state": "승인",
-          "approved_by": "luckyjayden",
-          "approved_at": "2026-12-02",
+          "state": "검토 필요",
+          "approved_by": null,
+          "approved_at": null,
           "pr": 33,
-          "note": "09 재판정(IQ-05)을 받아 다시 내립니다. SCR-008-A06의 인터랙션 2번이 '지도에서 고른 화면 카드와 같게 둔다'는데 들어오는 자리가 없고, SCR-008-A03은 묶음 이름표와 빈 상태 둘째 줄을 받을 자리가 없습니다. selectedScreenId·highlightGroupTitle·emptyDescription과, 경계 꼬리표를 어느 영역이 쥐는지(showBoundaryTags)를 정하러 엽니다. PR #28 병합으로 2026-12-01에 승인됐으나 사람이 정해 내렸습니다. 승인되지 않았으므로 pr을 비웁니다(QA-06 ③)."
+          "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         }
       ],
       "note": "WU-002·WU-005가 09의 IQ-05를 고치려고 내려가 있어 SB도 승인이 아닙니다. 승인되지 않았으므로 pr을 비웁니다. 마지막 승인은 PR #30이었습니다(QA-06 ③·④)."

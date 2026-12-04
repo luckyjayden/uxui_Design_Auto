@@ -1453,6 +1453,31 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "RND-D12를 닫습니다. RUN-058이 GlobalHeader에 만든 errorKind·errorPath 자리에 SCR-001~008-A01의 읽기 실패를 넘깁니다. 결과: headerFiles()로 화면마다 헤더가 기대는 파일을 정하고 첫 missing을 A01에 넘김(SCR-001은 없음). broken은 예외 2번 글('항목 목록 자리에만')을 따라 넘기지 않음 — RND-D22로 05에 넘김. render.json 0.6.0, vitest 480, 게이트 통과."
+    },
+    {
+      "run_id": "RUN-060",
+      "agent": "screen",
+      "work_unit": "WU-002",
+      "started_at": "2026-12-04T13:40:00+09:00",
+      "finished_at": "2026-12-04T14:05:00+09:00",
+      "read": [
+        "viewer/render.json",
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/validation.json",
+        "projects/ux-ai-studio/QA-REPORT.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-003.json",
+        "projects/ux-ai-studio/screens/SCR-004.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-003·SCR-004 설계에 넣습니다: boundaryTags 제거, SCR-004-A04 emptyMessage 어긋남, 헤더 예외(RND-D22: 헤더도 깨진 파일을 보인다), RND-D13. 결과: STORYBOARD 0.8.8. SCR-004 boundaryTags 제거(state에 branchEdges 제안), A04 emptyMessage '연결된 항목이 없습니다'·고른 분기 연결만, 헤더 A01 예외(RND-D22), RND-D13 실패는 빈 상태 한 자리에. POL-004 예외 줄은 QA-05 때문에 글자 그대로 두고 뒤에 실제 표시 줄을 더함. 넘길 것: POL-004 예외 2번(02 policy), POL-012 범위 밖 연결 조건(사람/policy), STORYBOARD 12절 낡음(WU-005)."
     }
   ]
 }
