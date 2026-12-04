@@ -1535,13 +1535,43 @@
       "agent": "screen",
       "work_unit": "WU-004",
       "started_at": "2026-12-04T15:00:00+09:00",
+      "finished_at": "2026-12-04T15:30:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/screens/SCR-005.json",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/user-flow.json",
+        "projects/ux-ai-studio/ia.json",
+        "projects/ux-ai-studio/IA.md",
+        "viewer/render.json",
+        "viewer/IMPL-QA-REPORT.md",
+        "viewer/blocks.json",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-006.json",
+        "projects/ux-ai-studio/screens/SCR-007.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-006·SCR-007 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D14(validation·changes가 없으면 '읽지 못했습니다'), SCR-007-A05 emptyMessage 어긋남, RND-D13, RND-D17(SCR-006-A06), RND-D5. 결과: STORYBOARD 0.8.11. validation·changes가 없으면 '읽지 못했습니다'(RND-D14), 헤더 읽기 실패, RND-D13 실패는 A07(SCR-006)·A06(SCR-007)에, SCR-007-A05 묶음마다 까닭, SCR-006-A06 blockEmptyMessage(RND-D17)·SCR-005로 가는 길 거둠(RND-D5)·줄 하나가 영역 하나. 넘길 것: POL-018 예외·UF-025(02·03), 07에 EmptyState가 실패와 버튼을 함께 그릴 자리, ia에 SCR-006→SCR-005 길 여부."
+    },
+    {
+      "run_id": "RUN-064",
+      "agent": "screen",
+      "work_unit": "WU-005",
+      "started_at": "2026-12-04T15:30:00+09:00",
       "finished_at": null,
       "read": [],
       "wrote": [],
       "result": "진행 중",
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
-      "note": "사람의 결정(2026-12-04)을 SCR-006·SCR-007 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D14(validation·changes가 없으면 '읽지 못했습니다'), SCR-007-A05 emptyMessage 어긋남, RND-D13, RND-D17(SCR-006-A06), RND-D5."
+      "note": "사람의 결정(2026-12-04)을 SCR-008 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D13, RND-D10, 꼬리표 제거로 낡은 STORYBOARD 12절."
     }
   ]
 }
