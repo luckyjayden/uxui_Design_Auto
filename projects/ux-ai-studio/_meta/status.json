@@ -73,7 +73,7 @@
         {
           "id": "WU-003",
           "title": "화면설계서 보기",
-          "state": "생성 중",
+          "state": "검토 필요",
           "approved_by": null,
           "approved_at": null,
           "pr": 12,
@@ -82,7 +82,7 @@
         {
           "id": "WU-004",
           "title": "검증과 변경 영향",
-          "state": "검토 필요",
+          "state": "생성 중",
           "approved_by": null,
           "approved_at": null,
           "pr": 12,
