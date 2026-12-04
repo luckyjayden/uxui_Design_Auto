@@ -1478,6 +1478,46 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "사람의 결정(2026-12-04)을 SCR-003·SCR-004 설계에 넣습니다: boundaryTags 제거, SCR-004-A04 emptyMessage 어긋남, 헤더 예외(RND-D22: 헤더도 깨진 파일을 보인다), RND-D13. 결과: STORYBOARD 0.8.8. SCR-004 boundaryTags 제거(state에 branchEdges 제안), A04 emptyMessage '연결된 항목이 없습니다'·고른 분기 연결만, 헤더 A01 예외(RND-D22), RND-D13 실패는 빈 상태 한 자리에. POL-004 예외 줄은 QA-05 때문에 글자 그대로 두고 뒤에 실제 표시 줄을 더함. 넘길 것: POL-004 예외 2번(02 policy), POL-012 범위 밖 연결 조건(사람/policy), STORYBOARD 12절 낡음(WU-005)."
+    },
+    {
+      "run_id": "RUN-061",
+      "agent": "screen",
+      "work_unit": "WU-001",
+      "started_at": "2026-12-04T14:10:00+09:00",
+      "finished_at": "2026-12-04T14:35:00+09:00",
+      "read": [
+        "projects/ux-ai-studio/screens/SCR-001~004.json",
+        "projects/ux-ai-studio/STORYBOARD.md",
+        "projects/ux-ai-studio/policies.json",
+        "projects/ux-ai-studio/project.json",
+        "viewer/render.json",
+        "viewer/blocks.json",
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/screenState.ts",
+        "docs/11-dev-roadmap.md"
+      ],
+      "wrote": [
+        "projects/ux-ai-studio/screens/SCR-001.json",
+        "projects/ux-ai-studio/screens/SCR-002.json",
+        "projects/ux-ai-studio/STORYBOARD.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-001·SCR-002 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D14(SCR-002-A07), RND-D15·D16·D17, RND-D4(PR 목록은 MVP 밖). 결과: STORYBOARD 0.8.9. SCR-001-A03 빈 까닭 셋을 state로(RND-D17), SCR-002-A02 waiting* state·onAction 거둠·POL-001 연결(제안), A03 metrics, A04 currentIndex, A07 changes.json 없음은 '읽지 못했습니다'(RND-D14). 지시 밖 제안 둘: SCR-002-A05 selectedStageStatus, A07 changeNotice*·noChanges. 넘길 것: POL-004 예외 2번, POL-019 조건 밝히기(02), SCR-002-A01 타이틀 — project.json에 이름 칸 없음."
+    },
+    {
+      "run_id": "RUN-062",
+      "agent": "screen",
+      "work_unit": "WU-003",
+      "started_at": "2026-12-04T14:35:00+09:00",
+      "finished_at": null,
+      "read": [],
+      "wrote": [],
+      "result": "진행 중",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "사람의 결정(2026-12-04)을 SCR-005 설계에 넣습니다: 헤더 읽기 실패(RND-D22), RND-D13, RND-D18, PPTX 꼴(RND-D19, 08 제안대로)."
     }
   ]
 }
