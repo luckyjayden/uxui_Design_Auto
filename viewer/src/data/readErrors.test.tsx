@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { render, within } from "@testing-library/react";
+import { fireEvent, render, within } from "@testing-library/react";
 import { createMemoryRouter, MemoryRouter, Route, RouterProvider, Routes } from "react-router-dom";
 import {
   __overrideForTest,
@@ -12,7 +12,7 @@ import {
   screenIds,
 } from "./load";
 import { buildState } from "./screenState";
-import { planAreas } from "./areaExtras";
+import { headerFiles, planAreas } from "./areaExtras";
 import { ScreenView } from "../screens/ScreenView";
 import { routes } from "../router";
 import { LOST_SELECTION, NO_POLICY } from "../base/notices";
@@ -299,5 +299,120 @@ describe("IQ-05 (5) — 빈 상태는 목록을 대신할 때만 선다", () => 
     expect(v.node("SCR-008-A03")).toHaveAttribute("hidden");
     expect(v.node("SCR-008-A07")).not.toHaveAttribute("hidden");
     expect(v.node("SCR-008-A07")).not.toHaveTextContent("읽지 못했습니다");
+  });
+});
+
+/* RND-D12 닫힘 — 헤더(A01) 여덟의 예외 1·2번. 판단은 render.json RND-D22.
+ * 헤더는 그 화면 A01 디스크립션이 이름을 댄 파일만 맡고, 넘기는 것은 missing뿐이다
+ * (예외 2번 '항목 목록 자리에만'). */
+describe("RND-D12 — 글로벌 헤더가 읽기 실패를 받는다", () => {
+  const SCREENS = ["SCR-001", "SCR-002", "SCR-003", "SCR-004", "SCR-005", "SCR-006", "SCR-007", "SCR-008"];
+
+  function a01(sid: string, ui: Record<string, unknown> = {}) {
+    return planAreas(P, sid, ui, buildState(P, sid, ui)).extras[`${sid}-A01`] ?? {};
+  }
+
+  it("지금 저장소에서는 여덟 헤더 어디에도 넘기지 않는다", () => {
+    for (const sid of SCREENS) {
+      const x = a01(sid);
+      expect("errorKind" in x, sid).toBe(false);
+      expect("errorPath" in x, sid).toBe(false);
+      const v = at(sid);
+      expect(v.node(`${sid}-A01`), sid).not.toHaveTextContent("읽지 못했습니다");
+      v.unmount();
+    }
+  });
+
+  // 화면마다 헤더가 맡는 첫 파일을 없애면 타이틀 자리에 '읽지 못했습니다'와 그 경로.
+  const firstFile: [string, string, Record<string, unknown>][] = [
+    ["SCR-002", "project.json", {}],
+    ["SCR-003", "_meta/status.json", { docCode: "REQ" }],
+    ["SCR-004", "user-flow.json", {}],
+    ["SCR-006", "project.json", {}],
+    ["SCR-007", "project.json", {}],
+    ["SCR-008", "ia.json", {}],
+  ];
+  for (const [sid, path, carry] of firstFile) {
+    it(`${sid}-A01: ${path}이 없으면 타이틀 자리에 '읽지 못했습니다'와 경로, 나머지는 그대로`, () => {
+      __overrideForTest(P, path, null);
+      expect(a01(sid, carry)).toEqual({ errorKind: "missing", errorPath: repoPath(P, path) });
+      const v = at(sid, carry);
+      const h = v.node(`${sid}-A01`);
+      expect(h).toHaveTextContent("읽지 못했습니다");
+      expect(h).toHaveTextContent(repoPath(P, path));
+      expect(within(h).getByRole("button", { name: "뒤로가기" })).toBeInTheDocument();
+      expect(within(h).getByRole("button", { name: "새로고침" })).toBeInTheDocument();
+    });
+  }
+
+  it("SCR-003-A01: 지금 문서의 JSON이 없으면 그 경로, 화면설계서 탭은 status.json만 본다", () => {
+    __overrideForTest(P, "policies.json", null);
+    expect(a01("SCR-003", { docCode: "POL" }).errorPath).toBe(repoPath(P, "policies.json"));
+    expect(headerFiles("SCR-003", { docCode: "SB" }, {})).toEqual([{ path: "_meta/status.json" }]);
+    expect("errorKind" in a01("SCR-003", { docCode: "SB" })).toBe(false);
+  });
+
+  it("SCR-004-A01: 워크 플로우 탭이면 workflow.json을 맡는다", () => {
+    __overrideForTest(P, "workflow.json", null);
+    expect("errorKind" in a01("SCR-004", { flowKind: "user" })).toBe(false);
+    expect(a01("SCR-004", { flowKind: "work" }).errorPath).toBe(repoPath(P, "workflow.json"));
+  });
+
+  it("SCR-005-A01: 지금 보는 화면 파일이 없으면 그 경로", () => {
+    const sid = screenIds(P)[0];
+    __overrideForTest(P, `screens/${sid}.json`, null);
+    const x = a01("SCR-005", { screenId: sid });
+    expect(x).toEqual({ errorKind: "missing", errorPath: repoPath(P, `screens/${sid}.json`) });
+    const v = at("SCR-005", { screenId: sid });
+    expect(v.node("SCR-005-A01")).toHaveTextContent("읽지 못했습니다");
+  });
+
+  it("둘이 없으면 디스크립션 차례의 첫 파일 하나만 (SCR-002: project.json 먼저)", () => {
+    __overrideForTest(P, "project.json", null);
+    __overrideForTest(P, "_meta/status.json", null);
+    expect(a01("SCR-002").errorPath).toBe(repoPath(P, "project.json"));
+    __resetOverridesForTest();
+    __overrideForTest(P, "_meta/status.json", null);
+    expect(a01("SCR-002").errorPath).toBe(repoPath(P, "_meta/status.json"));
+  });
+
+  it("깨진 JSON(broken)은 헤더에 넘기지 않는다 — 예외 2번 '항목 목록 자리에만'", () => {
+    __overrideForTest(P, "ia.json", BROKEN);
+    expect("errorKind" in a01("SCR-008")).toBe(false);
+    const v = at("SCR-008");
+    expect(v.node("SCR-008-A01")).not.toHaveTextContent("읽을 수 없습니다");
+    expect(v.node("SCR-008-A01")).toHaveTextContent("정보 구조도 지도");
+    expect(v.node("SCR-008-A07")).toHaveTextContent("읽을 수 없습니다");
+    v.unmount();
+
+    __overrideForTest(P, "project.json", BROKEN);
+    for (const sid of ["SCR-002", "SCR-006", "SCR-007"]) {
+      expect("errorKind" in a01(sid), sid).toBe(false);
+    }
+  });
+
+  it("없는 것이 빈 상태인 파일은 헤더에도 실패가 아니다 (RND-D14)", () => {
+    __overrideForTest(P, "validation.json", null);
+    __overrideForTest(P, "_meta/changes.json", null);
+    expect("errorKind" in a01("SCR-006")).toBe(false);
+    expect("errorKind" in a01("SCR-007")).toBe(false);
+  });
+
+  it("SCR-001-A01은 파일을 맡지 않는다 — 프로젝트의 실패는 카드 자리에", () => {
+    expect(headerFiles("SCR-001", {}, {})).toEqual([]);
+    __overrideForTest(P, "project.json", null);
+    __overrideForTest(P, "_meta/status.json", null);
+    expect("errorKind" in a01("SCR-001")).toBe(false);
+  });
+
+  it("새로고침은 errorKind를 바꾸지 않는다 — '다시 읽지 못했습니다'와 따로 선다", () => {
+    __overrideForTest(P, "ia.json", null);
+    const v = at("SCR-008");
+    const h = v.node("SCR-008-A01");
+    fireEvent.click(within(h).getByRole("button", { name: "새로고침" }));
+    const after = v.node("SCR-008-A01");
+    expect(after).toHaveTextContent("읽지 못했습니다");
+    expect(after).toHaveTextContent(repoPath(P, "ia.json"));
+    expect(after).not.toHaveTextContent("다시 읽지 못했습니다");
   });
 });

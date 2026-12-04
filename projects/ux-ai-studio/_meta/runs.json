@@ -1438,13 +1438,21 @@
       "run_id": "RUN-059",
       "agent": "render",
       "started_at": "2026-12-04T13:05:00+09:00",
-      "finished_at": null,
-      "read": [],
-      "wrote": [],
-      "result": "진행 중",
+      "finished_at": "2026-12-04T13:25:00+09:00",
+      "read": [
+        "viewer/blocks.json",
+        "viewer/render.json",
+        "projects/ux-ai-studio/screens/SCR-001~008.json"
+      ],
+      "wrote": [
+        "viewer/src/data/areaExtras.ts",
+        "viewer/src/data/readErrors.test.tsx",
+        "viewer/render.json"
+      ],
+      "result": "완료",
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
-      "note": "RND-D12를 닫습니다. RUN-058이 GlobalHeader에 만든 errorKind·errorPath 자리에 SCR-001~008-A01의 읽기 실패를 넘깁니다."
+      "note": "RND-D12를 닫습니다. RUN-058이 GlobalHeader에 만든 errorKind·errorPath 자리에 SCR-001~008-A01의 읽기 실패를 넘깁니다. 결과: headerFiles()로 화면마다 헤더가 기대는 파일을 정하고 첫 missing을 A01에 넘김(SCR-001은 없음). broken은 예외 2번 글('항목 목록 자리에만')을 따라 넘기지 않음 — RND-D22로 05에 넘김. render.json 0.6.0, vitest 480, 게이트 통과."
     }
   ]
 }

@@ -107,6 +107,35 @@ function put(plan: AreaPlan, areaId: string, props: Record<string, unknown>) {
   plan.extras[areaId] = { ...(plan.extras[areaId] ?? {}), ...props };
 }
 
+/** 헤더(A01)가 맡을 파일 하나. `optional`은 readError의 것과 같다 — 없는 것이 빈 상태인 파일. */
+export interface HeaderFile {
+  path: string;
+  optional?: boolean;
+}
+
+/** SCR-00x-A01 글로벌 헤더의 읽기 실패 (RND-D12 닫힘, 판단은 RND-D22).
+ *
+ * 헤더가 맡는 파일은 **그 화면 A01의 디스크립션이 이름을 댄 파일**이다 — 타이틀을 읽는
+ * 곳과 '이 화면에서는 …을 읽은 시각을 보인다'의 파일. 적힌 차례로 보고 **첫 실패 하나**를
+ * 넘긴다(헤더에 경로가 하나뿐이다).
+ *
+ * **넘기는 것은 `missing`뿐이다.** 예외 1번은 '파일을 읽지 못하면 그 자리에 「읽지
+ * 못했습니다」와 파일 경로'이고, 예외 2번은 'JSON이 깨져 있으면 **그 문서의 항목 목록
+ * 자리에만** 「읽을 수 없습니다」'다. 헤더는 항목 목록 자리가 아니므로 broken은 넘기지
+ * 않는다. 깨진 것은 그 화면의 목록 자리(빈 상태·곁 영역)가 이미 보인다.
+ *
+ * 새로고침 실패('다시 읽지 못했습니다')는 블록 안의 상태라 여기서 세우지도 바꾸지도
+ * 않는다. 실패가 없으면 아무것도 넘기지 않는다. */
+function header(p: string, plan: AreaPlan, screenId: string, files: HeaderFile[]) {
+  for (const f of files) {
+    const failure = readError(p, f.path, f.optional);
+    if (failure?.kind === "missing") {
+      put(plan, `${screenId}-A01`, err(failure));
+      return;
+    }
+  }
+}
+
 /* ---------------------------------------------------------------- 화면마다 */
 
 /** 검색으로 이름을 거르는 규칙. BRQ-0001 ProjectCardList와 같아야 둘이 어긋나지 않는다. */
@@ -332,6 +361,50 @@ function scr008(p: string, _ui: UiState, state: State, plan: AreaPlan) {
   put(plan, "SCR-008-A08", { disabledMessage: linkReason(p, "IA") });
 }
 
+/** 화면마다 헤더(A01)가 맡는 파일. 근거는 그 화면 A01의 디스크립션이다(RND-D22).
+ *
+ *   SCR-001  없음. 읽은 시점이 '저장소'이고 파일 이름을 대지 않는다(디스크립션 4번).
+ *            프로젝트마다의 실패는 카드(A02) 자리에 선다.
+ *   SCR-002  project.json(타이틀, 1번) · _meta/status.json(읽은 시각, 4번)
+ *   SCR-003  _meta/status.json · 지금 문서의 JSON(타이틀 2번, 읽은 시각 5번).
+ *            화면설계서 탭(SB)은 문서 JSON이 하나가 아니라 status.json만 본다.
+ *   SCR-004  지금 보는 플로우 JSON(2·5번)
+ *   SCR-005  지금 보는 화면 파일(2·5번). 고른 화면이 없으면 없음.
+ *   SCR-006  project.json(타이틀, 2번) · validation.json(2·5번, 없으면 빈 상태 — RND-D14)
+ *   SCR-007  project.json(타이틀의 프로젝트 이름, 2번 — 이름의 출처는 SCR-002-A01 1번)
+ *            · _meta/changes.json · validation.json(5번, 둘 다 없으면 빈 상태)
+ *   SCR-008  ia.json(2·5번) */
+export function headerFiles(screenId: string, ui: UiState, state: State): HeaderFile[] {
+  switch (screenId) {
+    case "SCR-002":
+      return [{ path: "project.json" }, { path: "_meta/status.json" }];
+    case "SCR-003": {
+      const code = (ui.docCode ?? "REQ") as DocCode;
+      return code === "SB"
+        ? [{ path: "_meta/status.json" }]
+        : [{ path: "_meta/status.json" }, { path: docPath(code) }];
+    }
+    case "SCR-004":
+      return [{ path: docPath((ui.flowKind ?? "user") === "user" ? "UF" : "WF") }];
+    case "SCR-005": {
+      const sid = (state.screenId as string | null) ?? null;
+      return sid ? [{ path: screenPath(sid) }] : [];
+    }
+    case "SCR-006":
+      return [{ path: "project.json" }, { path: "validation.json", optional: true }];
+    case "SCR-007":
+      return [
+        { path: "project.json" },
+        { path: "_meta/changes.json", optional: true },
+        { path: "validation.json", optional: true },
+      ];
+    case "SCR-008":
+      return [{ path: "ia.json" }];
+    default:
+      return [];
+  }
+}
+
 const PLANS: Record<string, (p: string, ui: UiState, state: State, plan: AreaPlan) => void> = {
   "SCR-001": scr001,
   "SCR-002": scr002,
@@ -352,6 +425,7 @@ export function planAreas(
 ): AreaPlan {
   const plan: AreaPlan = { extras: {}, hidden: new Set() };
   PLANS[screenId]?.(projectId, ui, state, plan);
+  header(projectId, plan, screenId, headerFiles(screenId, ui, state));
   return plan;
 }
 

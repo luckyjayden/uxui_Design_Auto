@@ -107,7 +107,7 @@
     },
     {
       "doc": "RND",
-      "state": "생성 중",
+      "state": "검토 필요",
       "approved_by": null,
       "approved_at": null,
       "pr": null
