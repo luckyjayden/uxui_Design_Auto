@@ -1320,6 +1320,28 @@
       "attempt": 1,
       "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
       "note": "PR #33으로 설계에 prop이 들어간 뒤 낡은 기대값을 붙든 08 시험 2건을 바로잡습니다(ScreenView 제안 prop, screenState SCR-007 changes.json 건수). 이 둘이 RUN-053(BLK-0020)의 07 완료 게이트를 막고 있습니다. 결과: 시험 322/322, 08 완료 게이트 통과, render.json 0.4.0. 설계가 준 prop 가운데 늘 null이던 둘을 채움 — SCR-008 selectedUnitTitle(고른 묶음 제목), SCR-004 iaErrorPath·iaErrorKind(ia.json이 없을 때 'missing'; 'broken'은 빌드 시 묶어 들여 가를 수 없어 넣지 않음). SCR-007 시험은 건수를 박지 않고 changes.json의 change_id를 차례까지 대조. 남은 일: screenState.test.ts SCR-008의 숫자 [8, 27, 5]."
+    },
+    {
+      "run_id": "RUN-055",
+      "agent": "impl-qa",
+      "started_at": "2026-12-04T10:15:00+09:00",
+      "finished_at": "2026-12-04T10:40:00+09:00",
+      "read": [
+        "viewer/",
+        "projects/ux-ai-studio/screens/SCR-001~008.json",
+        "projects/ux-ai-studio/ia.json",
+        "viewer/blocks.json",
+        "viewer/render.json",
+        "reference/uxui-registry-mock"
+      ],
+      "wrote": [
+        "viewer/impl-validation.json",
+        "viewer/IMPL-QA-REPORT.md"
+      ],
+      "result": "완료",
+      "attempt": 1,
+      "session": "6a336acd-e2ee-4ea2-95c3-02dc2a47959b",
+      "note": "RUN-053(BLK-0020 탭 액션 슬롯)·RUN-054(render 값 채움) 뒤의 재판정입니다. 지난 판 0.2.0은 통과 3 / 실패 5. 결과 0.3.0: 통과 4 / 실패 4. IQ-06이 통과로 바뀜(SCR-003→SCR-008). IQ-02 실패 1곳(SCR-004-A03, BRQ-0009 boundaryTags — POL-026), IQ-04 실패 23건(render; 화면을 띄워 방아쇠까지 보게 잣대를 바로잡음), IQ-05 실패 57곳(implement), IQ-08 실패 6종(blocks.json areas에 SCR-008 영역 여섯 빠짐). 사람이 정할 것 넷: boundaryTags 방향, 핸들러 열 건을 WIRING과 05 중 어디에 둘지, 내보내기·PR 목록의 MVP 여부, 읽기 실패를 보이는 방식."
     }
   ]
 }
