@@ -1,9 +1,12 @@
 import {
   READ_AT,
+  blockRows,
+  docPath,
   items as docItems,
   read,
-  repoPath,
+  readError,
   screen,
+  screenFileIds,
   screenIds,
   status,
   workUnits,
@@ -12,6 +15,9 @@ import {
   type StatusRow,
   type WorkUnit,
 } from "./load";
+import { LINK_UNAVAILABLE, NO_POLICY } from "../base/notices";
+import { REF_GROUP_LABEL } from "../blocks/RefList/RefList";
+import { READ_ERROR_LABEL } from "../base/ReadError/ReadError";
 
 /* 화면 파일의 `state` 키를 저장소 데이터로 채운다.
  *
@@ -49,6 +55,8 @@ export interface UiState {
   selectedScreenId?: string | null;
   /** SCR-008-A06에서 고른 작업 단위 묶음. */
   selectedUnitId?: string | null;
+  /** SCR-003-A04에서 참조를 따라 옮겨 온 자취. 화면을 떠나면 버린다(WF-028). */
+  visitedTrail?: string[];
 }
 
 type State = Record<string, unknown>;
@@ -84,15 +92,47 @@ function stateOf(rows: StatusRow[], doc: DocCode): string {
   return rows.find((r) => r.doc === doc)?.state ?? "대기";
 }
 
+/** 단계 한 칸. BRQ-0003 StageProgress의 `steps` 원소와 같은 꼴이다. */
+export interface StageRow {
+  id: string;
+  name: string;
+  state?: string;
+  docs?: { id: string; name: string; state: string }[];
+  waiting: boolean;
+  noWorkUnits?: boolean;
+}
+
 /** 일곱 단계를 status.json에서 만든다. */
-function stages(projectId: string) {
+export function stages(projectId: string): StageRow[] {
   const rows = status(projectId);
   const confirmed = read<{ confirmed?: boolean }>(projectId, "project.json")?.confirmed;
   return STAGES.map((s) => {
     if (s.id === "project") {
       return { id: s.id, name: s.name, state: confirmed ? "승인" : "대기", waiting: !confirmed };
     }
-    const docs = s.docs.map((d) => ({ id: d, name: DOC_NAME[d], state: stateOf(rows, d) }));
+    let docs: { id: string; name: string; state: string }[] = s.docs.map((d) => ({
+      id: d,
+      name: DOC_NAME[d],
+      state: stateOf(rows, d),
+    }));
+    /* 화면설계서 단계는 작업 단위마다 상태를 따로 갖는다(SCR-002-A04 디스크립션 7번).
+     * 묶음은 `ia.json`의 `work_units`, 상태는 `_meta/status.json` SB 줄의 `work_units`다.
+     * 줄이 없는 작업 단위는 '대기'다(POL-005의 예외). 작업 단위가 하나도 없으면
+     * 배지 자리에 '작업 단위 없음'을 세운다(예외 1번). */
+    let noWorkUnits: boolean | undefined;
+    if (s.id === "screen") {
+      const list = workUnits(projectId);
+      const states = unitStates(projectId);
+      if (list.length > 0) {
+        docs = list.map((u) => ({
+          id: u.id,
+          name: `${u.id} ${u.title}`,
+          state: states[u.id] ?? "대기",
+        }));
+      } else {
+        noWorkUnits = true;
+      }
+    }
     const own = docs.length === 1 ? docs[0].state : undefined;
     return {
       id: s.id,
@@ -101,6 +141,7 @@ function stages(projectId: string) {
       docs: docs.length > 1 ? docs : undefined,
       // 사람의 확정·승인을 기다리는 단계
       waiting: docs.some((d) => d.state === "검토 필요"),
+      ...(noWorkUnits ? { noWorkUnits } : {}),
     };
   });
 }
@@ -111,6 +152,73 @@ function currentIndex(projectId: string): number {
     const all = s.docs ? s.docs.map((d) => d.state) : [s.state];
     return all.some((x) => x !== "승인");
   });
+}
+
+/* SCR-002-A03 요약 수치 셋(디스크립션 1번). 0.4.0은 화면 파일이 `metrics`로 가리킨
+ * `stages`를 그대로 넘겨 '셀 수 있는 것이 없습니다'만 섰다(RND-D1). 디스크립션이 정한
+ * 셋을 status.json과 폴더의 파일 목록에서 센다. 비율도 예상치도 만들지 않는다. */
+
+const REVIEWING = ["검토 필요", "수정 필요"];
+
+function statesOf(s: StageRow): string[] {
+  return s.docs ? s.docs.map((d) => d.state) : [s.state ?? "대기"];
+}
+
+/** 단계마다 그 수치에 드는지. 수치를 누르면 그 수치에 든 첫 단계를 고른다(A03 인터랙션). */
+const STAGE_METRICS: {
+  id: string;
+  label: string;
+  sub: string;
+  has: (projectId: string, s: StageRow) => boolean;
+}[] = [
+  {
+    id: "done",
+    label: "끝난 단계",
+    sub: "문서가 모두 '승인'인 단계",
+    has: (_p, s) => statesOf(s).every((x) => x === "승인"),
+  },
+  {
+    id: "review",
+    label: "검토 중 단계",
+    sub: "'검토 필요'나 '수정 필요' 문서가 있는 단계",
+    has: (_p, s) => statesOf(s).some((x) => REVIEWING.includes(x)),
+  },
+  {
+    id: "docs",
+    label: "만들어진 문서",
+    sub: "실제로 있는 문서 파일",
+    has: (p, s) => docsOfStage(s.id).some((d) => !docMissing(p, d)),
+  },
+];
+
+function docsOfStage(stageId: string): DocCode[] {
+  return STAGES.find((x) => x.id === stageId)?.docs ?? [];
+}
+
+/** SCR-002-A03의 수치 셋. 만들어진 문서는 단계가 아니라 **문서 파일**을 센다. */
+export function stageMetrics(projectId: string) {
+  const list = stages(projectId);
+  const docs = STAGES.flatMap((x) => x.docs).filter((d) => !docMissing(projectId, d));
+  return STAGE_METRICS.map((m) => ({
+    id: m.id,
+    label: m.label,
+    value: m.id === "docs" ? docs.length : list.filter((s) => m.has(projectId, s)).length,
+    sub: m.sub,
+  }));
+}
+
+/** 그 수치에 든 첫 단계의 ID. 없으면 null — 단계를 지어 고르지 않는다. */
+export function firstStageOf(projectId: string, metricId: string): string | null {
+  const m = STAGE_METRICS.find((x) => x.id === metricId);
+  if (!m) return null;
+  return stages(projectId).find((s) => m.has(projectId, s))?.id ?? null;
+}
+
+/** 그 단계에서 사람을 기다리는 문서. 플로우처럼 둘이 묶였으면 '검토 필요'인 쪽이다. */
+export function waitingDocOf(projectId: string, stageId: string): DocCode | null {
+  const docs = docsOfStage(stageId);
+  const rows = status(projectId);
+  return docs.find((d) => stateOf(rows, d) === "검토 필요") ?? docs[0] ?? null;
 }
 
 /** POL-005가 정한 다섯 상태의 앞뒤 차례. 앞일수록 뒤처진 것이다. */
@@ -187,6 +295,10 @@ function scr001(projectId: string, ui: UiState): State {
     s.docs ? s.docs.every((d) => d.state === "승인") : s.state === "승인",
   ).length;
   const over = cur < 0;
+  /* A02 예외 — `_meta/status.json`을 읽지 못한 프로젝트는 카드는 보이고 진행 상태
+   * 자리에만 '읽지 못했습니다'(깨졌으면 '읽을 수 없습니다')와 파일 경로를 보인다.
+   * 배지도 막대도 지어내지 않는다. */
+  const statusError = readError(projectId, "_meta/status.json");
 
   return {
     keyword: ui.keyword ?? "",
@@ -195,9 +307,19 @@ function scr001(projectId: string, ui: UiState): State {
         id: projectId,
         name: projectId,
         // 진행 상태는 아직 끝나지 않은 가장 앞선 단계의 것이다(POL-008).
-        state: over ? "승인" : (list[cur].docs ? behindOf(list[cur].docs!) : list[cur].state),
-        stages: list.map((s) => (s.docs ? behindOf(s.docs) : s.state)),
-        currentStage: over ? "일곱 단계 모두 끝남" : `진행 중: ${list[cur].name}`,
+        state: statusError
+          ? null
+          : over
+            ? "승인"
+            : list[cur].docs
+              ? behindOf(list[cur].docs!)
+              : list[cur].state,
+        stages: statusError ? [] : list.map((s) => (s.docs ? behindOf(s.docs) : s.state)),
+        currentStage: statusError
+          ? `${READ_ERROR_LABEL[statusError.kind]} ${statusError.path}`
+          : over
+            ? "일곱 단계 모두 끝남"
+            : `진행 중: ${list[cur].name}`,
         doneCount: `${done} / ${list.length} 단계 끝남`,
         updatedAt: `마지막 변경 ${(rows.find((r) => r.approved_at)?.approved_at ?? "").slice(5) || "—"}`,
       },
@@ -265,17 +387,25 @@ function scr003(projectId: string, ui: UiState): State {
       id: d,
       label: DOC_NAME[d],
       state: stateOf(rows, d),
-      // 아직 만들어지지 않은 문서는 누를 수 없다.
-      disabled: d !== "SB" && docItems(projectId, d as Exclude<DocCode, "SB">).length === 0,
+      // 아직 만들어지지 않은 문서는 누를 수 없다. **깨진 문서는 누를 수 있다** —
+      // 골라야 그 목록 자리에 '읽을 수 없습니다'가 선다(IQ-05 (1)).
+      disabled: d !== "SB" && docMissing(projectId, d),
     })),
     docCode: code,
     items: list.map(toItem),
     selectedItemId: ui.selectedItemId ?? null,
     parentRefs: { label: "상위 항목", items: parents },
     childRefs: { label: "하위 항목", items: children },
-    visitedTrail: [],
+    // 따라간 자취는 화면 상태에만 쌓는다. 저장소에 쓰지 않는다(WF-028).
+    visitedTrail: ui.visitedTrail ?? [],
     repoReadAt: ui.repoReadAt ?? READ_AT,
   };
+}
+
+/** 그 문서의 파일이 아직 없는가. 깨진 것은 '있다'로 본다. */
+export function docMissing(projectId: string, d: DocCode): boolean {
+  if (d === "SB") return screenFileIds(projectId).length === 0;
+  return readError(projectId, docPath(d))?.kind === "missing";
 }
 
 function toItem(i: Item) {
@@ -307,6 +437,7 @@ function scr004(projectId: string, ui: UiState): State {
     projectId,
     "ia.json",
   );
+  const iaError = readError(projectId, "ia.json");
   const whole = ia?.flow_scope_rule?.counts?.uf_steps;
   const scopes = [
     ...list.map((u) => ({
@@ -384,13 +515,12 @@ function scr004(projectId: string, ui: UiState): State {
     flowKind: kind,
     scopes,
     scopeId,
-    /* A08 예외 6번. `ia.json`을 읽지 못했을 때만 그 파일의 저장소 경로를 세운다.
-     * 읽었으면 둘 다 `null`이라 고르개에 아무것도 서지 않는다 — 경로를 지어내지
-     * 않는다(POL-004). '깨져 있다'(`"broken"`, 예외 4번)는 세우지 않는다. 뷰어는
-     * 빌드할 때 JSON을 묶어 들이므로 깨진 JSON은 빌드에서 멈추고 실행 중에는
-     * '없다'로만 보인다(load.ts의 read). 없는 구분을 지어 보이지 않는다. */
-    iaErrorPath: ia === null ? repoPath(projectId, "ia.json") : null,
-    iaErrorKind: ia === null ? "missing" : null,
+    /* A08 예외 4번·6번. `ia.json`을 읽지 못했을 때만 그 파일의 저장소 경로를 세운다.
+     * 없으면 "missing"('읽지 못했습니다'), 깨졌으면 "broken"('읽을 수 없습니다')이다.
+     * load.ts가 글자로 묶어 실행 중에 풀므로 둘을 가를 수 있다(0.5.0). 읽었으면 둘 다
+     * `null`이라 고르개에 아무것도 서지 않는다 — 경로를 지어내지 않는다(POL-004). */
+    iaErrorPath: iaError?.path ?? null,
+    iaErrorKind: iaError?.kind ?? null,
     nodes,
     edges,
     boundaryTags,
@@ -400,37 +530,109 @@ function scr004(projectId: string, ui: UiState): State {
   };
 }
 
+/* ---------------------------------------------------------------- 블록 묶음 */
+
+/** 블록 참조 한 줄. BRQ-0013이 그린다. */
+interface BlockRef {
+  id: string;
+  title?: string;
+  sub?: string;
+  /** 화면 파일이 적은 Major 버전 범위. 없으면 블록이 '버전 범위 없음'을 보인다. */
+  meta?: string;
+}
+
+/** 화면 영역이 쓴 블록을 넷으로 가른다 — 라이브러리 · 등록 요청 · 알 수 없음 · 폐기.
+ *
+ * 무엇이 라이브러리 블록이고 무엇이 등록 요청인지는 `viewer/blocks.json`의 `source`가
+ * 말한다(07이 레지스트리와 맞대어 적은 것). 뷰어가 접두어로 짐작하지 않는다 — 0.4.0은
+ * `BLK`/`BRQ` 접두어로 갈라 '알 수 없음'이 늘 비었다(IQ-04 (나)). blocks.json에 없는
+ * ID가 '알 수 없는 블록'이고, `deprecated`가 참인 줄은 '폐기된 블록'으로 따로 둔다. */
+export function blockGroups(areas: { id: string; title: string; block: { id: string; version: string } }[]) {
+  const rows = new Map(blockRows().map((b) => [b.block_id, b]));
+  const order: string[] = [];
+  const byBlock = new Map<string, typeof areas>();
+  for (const a of areas) {
+    const id = a.block?.id;
+    if (!id) continue;
+    if (!byBlock.has(id)) {
+      byBlock.set(id, []);
+      order.push(id);
+    }
+    byBlock.get(id)!.push(a);
+  }
+  const ref = (id: string): BlockRef => {
+    const used = byBlock.get(id)!;
+    const range = used.find((a) => a.block.version)?.block.version;
+    return {
+      id,
+      title: used[0].title,
+      sub: used.map((a) => a.id).join(" · "),
+      meta: range || undefined,
+    };
+  };
+  const pick = (pred: (id: string) => boolean) => order.filter(pred).map(ref);
+  const row = (id: string) => rows.get(id);
+  return {
+    library: pick((id) => row(id)?.source === "library" && !row(id)?.deprecated),
+    requested: pick((id) => row(id)?.source === "request" && !row(id)?.deprecated),
+    unknown: pick((id) => !row(id) || (row(id)!.source !== "library" && row(id)!.source !== "request")),
+    deprecated: pick((id) => Boolean(row(id)?.deprecated)),
+  };
+}
+
+/** SCR-005가 탭으로 늘어놓을 화면. `ia.json`의 차례를 따르고, 읽지 못했으면 폴더에
+ *  실제로 있는 화면 파일로 세운다. */
+function screenTabIds(projectId: string): string[] {
+  const fromIa = screenIds(projectId);
+  return fromIa.length > 0 ? fromIa : screenFileIds(projectId);
+}
+
 function scr005(projectId: string, ui: UiState): State {
-  const ids = screenIds(projectId);
+  const ids = screenTabIds(projectId);
   const sid = ui.screenId ?? ids[0] ?? null;
   const s = sid ? screen(projectId, sid) : null;
   const areas = s?.areas ?? [];
   const area = areas.find((a) => a.id === ui.selectedAreaId) ?? null;
+  const groups = blockGroups(areas);
+  const files = new Set(screenFileIds(projectId));
+  const states = unitStates(projectId);
+  const unitOf = (id: string) => workUnits(projectId).find((u) => (u.screens ?? []).includes(id));
 
-  const blocks = areas.map((a) => a.block);
-  const group = (pred: (id: string) => boolean) =>
-    [...new Set(blocks.filter((b) => pred(b.id)).map((b) => `${b.id}|${b.version}`))].map((k) => {
-      const [id, meta] = k.split("|");
-      return { id, meta, title: areas.find((a) => a.block.id === id)?.title };
-    });
+  // 요구사항·정책 줄의 제목은 그 문서에서 읽는다(WF-020). 없는 ID는 끊긴 참조다(POL-011).
+  const reqs = new Map(docItems(projectId, "REQ").map((i) => [i.id, i]));
+  const pols = new Map(docItems(projectId, "POL").map((i) => [i.id, i]));
 
   return {
-    screens: ids.map((id) => ({
-      id,
-      label: screen(projectId, id)?.title ?? id,
-      state: null,
-    })),
+    screens: ids.map((id) => {
+      const unit = unitOf(id);
+      return {
+        id,
+        label: screen(projectId, id)?.title ?? id,
+        // 탭의 배지는 그 화면이 속한 작업 단위의 화면설계서 상태다.
+        state: unit ? (states[unit.id] ?? "대기") : null,
+        // 아직 쓰지 않은 작업 단위의 화면은 파일이 없어 고를 수 없다(A02 예외).
+        disabled: !files.has(id),
+      };
+    }),
     screenId: sid,
     screenAreas: areas,
     selectedAreaId: ui.selectedAreaId ?? null,
     previewState: ui.previewState ?? (s?.state ?? {}),
     areaDescription: area?.description ?? [],
     areaExceptions: area?.exceptions ?? [],
-    areaRequirements: { label: "요구사항", items: (area?.requirements ?? []).map((id) => ({ id })) },
-    areaPolicies: { label: "정책", items: (area?.policies ?? []).map((id) => ({ id })) },
-    libraryBlocks: { label: "라이브러리", items: group((id) => id.startsWith("BLK")) },
-    requestedBlocks: { label: "등록 요청", items: group((id) => id.startsWith("BRQ")) },
-    unknownBlocks: { label: "알 수 없음", items: [] },
+    areaRequirements: {
+      label: "요구사항",
+      items: (area?.requirements ?? []).map((id) => toRef(id, reqs)),
+    },
+    areaPolicies: {
+      label: "정책",
+      items: (area?.policies ?? []).map((id) => toRef(id, pols)),
+      // 영역을 골랐는데 걸린 정책이 없으면 그 묶음 머리 아래 이 글이 선다(A04·A05 예외).
+      emptyMessage: area ? NO_POLICY : undefined,
+    },
+    libraryBlocks: { label: "라이브러리", items: groups.library },
+    requestedBlocks: { label: "등록 요청", items: groups.requested },
+    unknownBlocks: { label: REF_GROUP_LABEL.unknownBlock, items: groups.unknown },
     exportState: ui.exportState ?? "대기",
     repoReadAt: ui.repoReadAt ?? READ_AT,
   };
@@ -440,42 +642,136 @@ interface Rule extends Item {
   rule?: string;
   result?: string;
   targets?: string[];
-  owner_agent?: string;
+  owner_agent?: string | null;
   metric?: number | null;
 }
 
+/** 검증 규칙 일곱. 시스템 규칙이라 번호가 정해져 있다(SCR-006-A03 디스크립션 1번).
+ *  `validation.json`에 줄이 없는 규칙은 판정 없이 서고 누를 수 없다(A03 예외). */
+export const QA_RULES = ["QA-01", "QA-02", "QA-03", "QA-04", "QA-05", "QA-06", "QA-07"];
+
+/** 담당 에이전트 → 그 에이전트가 만드는 문서. 'PR 보기'가 어느 문서의 PR인지 정한다. */
+const DOC_OF_AGENT: Record<string, DocCode> = {
+  requirements: "REQ",
+  policy: "POL",
+  flow: "UF",
+  ia: "IA",
+  screen: "SB",
+  qa: "QA",
+};
+
+/** 그 문서로 가는 바깥 링크를 세우지 못한 까닭(base/notices.ts LINK_UNAVAILABLE).
+ *
+ * 저장소에 GitHub 주소가 없어 바깥 링크는 늘 비활성이다(POL-004). 까닭만 가른다.
+ *   파일이 아직 없다                       → '아직 만들어지지 않았습니다'
+ *   상태가 '검토 필요'인데 PR 번호가 없다  → 'PR이 아직 열리지 않았습니다'
+ *   그 밖                                  → '연결할 곳이 없습니다' */
+export function linkReason(projectId: string, doc: DocCode | null | undefined): string {
+  if (doc) {
+    if (docMissing(projectId, doc)) return LINK_UNAVAILABLE.notCreated;
+    const row = status(projectId).find((r) => r.doc === doc);
+    if (row?.state === "검토 필요" && !row.pr) return LINK_UNAVAILABLE.prNotOpen;
+  }
+  return LINK_UNAVAILABLE.noLink;
+}
+
+/** 검증 규칙 줄. `validation.json`이 없거나 깨졌으면 빈 배열. */
+export function rulesOf(projectId: string): Rule[] {
+  return (read<{ items?: Rule[] }>(projectId, "validation.json")?.items ?? []) as Rule[];
+}
+
+/** 그 요약 수치에 든 첫 규칙(SCR-006-A02 인터랙션). 없으면 null. */
+export function firstRuleOf(projectId: string, metricId: string): string | null {
+  const rules = rulesOf(projectId);
+  const hit =
+    metricId === "passed"
+      ? rules.find((r) => r.result === "통과")
+      : metricId === "failed"
+        ? rules.find((r) => r.result === "실패")
+        : metricId === "metric"
+          ? rules.find((r) => r.rule === "QA-01")
+          : undefined;
+  return hit ? (hit.rule ?? hit.id) : null;
+}
+
 function scr006(projectId: string, ui: UiState): State {
-  const rules = (read<{ items?: Rule[] }>(projectId, "validation.json")?.items ?? []) as Rule[];
-  const sel = rules.find((r) => r.rule === ui.selectedRuleId) ?? null;
+  const rules = rulesOf(projectId);
+  const sel = rules.find((r) => (r.rule ?? r.id) === ui.selectedRuleId) ?? null;
   const passed = rules.filter((r) => r.result === "통과").length;
   const failed = rules.filter((r) => r.result === "실패");
-  const metric = rules.find((r) => r.metric !== null && r.metric !== undefined)?.metric;
+  // 반영률은 QA-01 줄의 metric 그대로다. 없으면 '수치 없음'이고 0을 만들지 않는다(A02 예외).
+  const qa01 = rules.find((r) => r.rule === "QA-01");
+  const metric = qa01?.metric ?? null;
 
   const targets = sel?.targets ?? failed.flatMap((r) => r.targets ?? []);
   const isScreen = (t: string) => t.startsWith("SCR-") || t.startsWith("WU-");
+
+  // 규칙 일곱 가운데 파일에 줄이 없는 것도 자리를 둔다. 판정은 비운다(A03 예외).
+  const present = new Set(rules.map((r) => r.rule ?? r.id));
+  const missingRules = rules.length > 0 ? QA_RULES.filter((id) => !present.has(id)) : [];
+
+  // A06은 QA-07 줄이 있을 때만 묶음을 세운다. 줄이 없으면 셋 다 비운다(A06 예외).
+  const qa07 = rules.find((r) => r.rule === "QA-07");
+  const all = screenFileIds(projectId).flatMap((id) => screen(projectId, id)?.areas ?? []);
+  const groups = qa07 ? blockGroups(all) : { library: [], requested: [], unknown: [] };
+
+  const owner = sel?.owner_agent ?? null;
 
   return {
     summary: [
       { id: "passed", label: "통과한 규칙", value: passed, sub: `규칙 ${rules.length}개 가운데` },
       { id: "failed", label: "실패한 규칙", value: failed.length, sub: "담당 에이전트가 정해져 있습니다" },
-      { id: "metric", label: "요구사항 반영률", value: metric ?? null, sub: "QA-01이 센 값" },
+      {
+        id: "metric",
+        label: "요구사항 반영률",
+        value: metric,
+        sub: "QA-01이 센 값",
+        missing: metric === null || undefined,
+      },
     ],
-    rules: rules.map((r) => ({
-      id: r.rule ?? r.id,
-      title: r.rule ?? r.id,
-      description: r.owner_agent ? `넘길 담당: ${r.owner_agent}` : undefined,
-      verdict: r.result,
-      meta: (r.targets?.length ?? 0) > 0 ? `${r.targets!.length}건` : undefined,
-    })),
+    rules: [
+      ...rules.map((r) => ({
+        id: r.rule ?? r.id,
+        title: r.title ?? r.rule ?? r.id,
+        description: r.owner_agent ? `넘길 담당: ${r.owner_agent}` : undefined,
+        // 판정은 파일 그대로다. 비어 있으면 null이고 블록이 '판정 없음'을 세운다.
+        verdict: r.result ?? null,
+        meta: (r.targets?.length ?? 0) > 0 ? `${r.targets!.length}건` : undefined,
+      })),
+      ...missingRules.map((id) => ({ id, title: id, verdict: null })),
+    ],
     selectedRuleId: ui.selectedRuleId ?? null,
-    ruleDetail: sel ? { title: sel.rule ?? sel.id, meta: [`넘길 담당: ${sel.owner_agent ?? "—"}`] } : null,
+    ruleDetail: sel
+      ? {
+          title: `${sel.rule ?? sel.id} ${sel.title ?? ""}`.trim(),
+          meta: [
+            owner ? `넘길 담당: ${owner}` : LINK_UNAVAILABLE.noOwner,
+            (sel.targets?.length ?? 0) > 0 ? `실패 항목 ${sel.targets!.length}건` : null,
+            sel.rule === "QA-01" && metric !== null ? `요구사항 반영률 ${metric}` : null,
+          ].filter((x): x is string => typeof x === "string"),
+        }
+      : null,
     ruleVerdict: sel?.result ?? null,
-    ruleLinks: [],
+    /* A04 인터랙션 '고른 규칙의 링크를 다시 만든다'. 담당을 다시 부르는 세션 링크와
+     * 그 산출물의 PR 링크 둘이다. 주소가 저장소에 없어 둘 다 비활성이고 까닭이 다르다.
+     * 담당이 비었으면 세션 링크는 '넘길 담당이 적혀 있지 않습니다'다(A04 예외). */
+    ruleLinks: sel
+      ? [
+          {
+            label: "담당 에이전트에게 다시 요청",
+            disabledMessage: owner ? LINK_UNAVAILABLE.noLink : LINK_UNAVAILABLE.noOwner,
+          },
+          {
+            label: "PR 보기",
+            disabledMessage: linkReason(projectId, owner ? DOC_OF_AGENT[owner] : null),
+          },
+        ]
+      : [],
     docTargets: { label: "문서 항목", items: targets.filter((t) => !isScreen(t)).map((id) => ({ id })) },
     screenTargets: { label: "화면·작업 단위", items: targets.filter(isScreen).map((id) => ({ id })) },
-    libraryBlocks: { label: "라이브러리", items: [] },
-    requestedBlocks: { label: "등록 요청", items: [] },
-    unknownBlocks: { label: "알 수 없음", items: [] },
+    libraryBlocks: { label: "라이브러리", items: groups.library },
+    requestedBlocks: { label: "등록 요청", items: groups.requested },
+    unknownBlocks: { label: REF_GROUP_LABEL.unknownBlock, items: groups.unknown },
     changeNotice: changeNotice(projectId),
     repoReadAt: ui.repoReadAt ?? READ_AT,
   };
@@ -575,7 +871,6 @@ export function screenLinksFor(projectId: string, screenId: string | null): Scre
  * 박아 두지 않고 파일에서 세어 보인다(REQ-020). 항목의 본문과 상위·하위 참조를
  * 읽는 일은 문서 보기(SCR-003)가 맡고 여기서 다시 하지 않는다(POL-022). */
 function scr008(projectId: string, ui: UiState): State {
-  const ia = read<unknown>(projectId, "ia.json");
   const list = docItems(projectId, "IA") as IaScreen[];
   const known = new Set(list.map((s) => s.id));
   const titleOf = (id: string) => list.find((s) => s.id === id)?.title ?? id;
@@ -594,10 +889,14 @@ function scr008(projectId: string, ui: UiState): State {
   const states = unitStates(projectId);
   const unitOf = (id: string) => group.find((u) => (u.screens ?? []).includes(id)) ?? null;
 
-  // 읽지 못해서 0인 것과 실제로 0인 것을 문구로 가른다. 수를 지어내지 않는다.
-  const missing = ia === null;
+  /* 읽지 못해서 0인 것과 실제로 0인 것을 문구로 가른다(A02 예외). 수를 지어내지
+   * 않는다. 읽지 못했으면 그 칸에 '읽지 못했습니다'(깨졌으면 '읽을 수 없습니다')와
+   * 파일 경로가 선다 — 칸(metrics 원소)의 `errorKind`·`errorPath`다(BRQ-0002 0.2.0). */
+  const iaError = readError(projectId, "ia.json");
   const count = (value: number, sub: string) =>
-    missing ? { value: null, sub: "ia.json을 읽지 못했습니다" } : { value, sub };
+    iaError
+      ? { value: null, sub, errorKind: iaError.kind, errorPath: iaError.path }
+      : { value, sub };
 
   const sel = list.find((s) => s.id === ui.selectedScreenId) ?? null;
   const selUnit = sel ? unitOf(sel.id) : null;
@@ -626,7 +925,6 @@ function scr008(projectId: string, ui: UiState): State {
             sel.menu ? `메뉴 ${sel.menu}` : null,
             sel.group ? `그룹 ${sel.group}` : null,
             selUnit ? `작업 단위 ${selUnit.id} ${selUnit.title}` : "속한 작업 단위가 없습니다",
-            links.find((l) => l.disabled)?.reason ?? null,
             sel.description,
           ].filter((x): x is string => typeof x === "string"),
         }

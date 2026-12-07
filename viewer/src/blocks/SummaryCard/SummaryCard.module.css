@@ -95,8 +95,15 @@
 .link:hover { text-decoration: underline; }
 
 .linkOff {
+  display: inline-flex;
+  gap: var(--space-4);
   font-size: var(--type-caption-s-size);
   color: var(--color-text-disabled);
+}
+
+/* 누를 수 없는 링크의 이름. 까닭과 나란히 둔다. */
+.offLabel {
+  color: var(--color-text-secondary);
 }
 
 .empty {

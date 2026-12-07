@@ -1,5 +1,6 @@
 import { Badge, toneOf } from "../../base/Badge/Badge";
 import styles from "./TabContent.module.css";
+import { ReadError, type ReadErrorKind } from "../../base/ReadError/ReadError";
 
 /* BLK-0020 탭 콘텐츠 — standard 2.2.0
  *
@@ -25,7 +26,11 @@ import styles from "./TabContent.module.css";
  *   '아직 만들어지지 않았습니다'를 보인다. 빈 화면으로 보내지 않는다.
  *
  * 탭마다 상태 배지가 붙는다. 아직 만들어지지 않은 문서는 누를 수 없고
- * '비어 있음'을 보인다(Figma 컴포넌트 설명). */
+ * '비어 있음'을 보인다(Figma 컴포넌트 설명).
+ *
+ * 2.2.0 그대로 (2026-12-04, 구현 검증 IQ-05) — errorKind·errorPath를 받는다. 값이 서면 블록의
+ * 자리에 '읽지 못했습니다'와 경로, 또는 '읽을 수 없습니다' 한 줄만 둔다(Base/ReadError).
+ * 설계 props에 없는 제안이다. */
 
 export interface Tab {
   id: string;
@@ -52,6 +57,14 @@ export interface TabContentProps {
   onTabAction?: () => void;
   /** 탭이 하나도 없을 때 보일 말. */
   emptyMessage?: string;
+  /**
+   * 읽기 실패의 종류. **설계 props에 없는 prop이다(제안, 2026-12-04 결정).**
+   * 'missing'이면 '읽지 못했습니다'와 경로, 'broken'이면 '읽을 수 없습니다'를
+   * 블록의 자리에 한 줄로 보이고 나머지는 그리지 않는다(Base/ReadError).
+   */
+  errorKind?: ReadErrorKind | null;
+  /** 읽지 못했거나 깨진 파일의 저장소 경로(제안). 렌더러가 넘긴다. */
+  errorPath?: string | null;
 }
 
 export function TabContent({
@@ -61,7 +74,12 @@ export function TabContent({
   tabAction = null,
   onTabAction,
   emptyMessage = "볼 수 있는 것이 없습니다",
+  errorKind = null,
+  errorPath = null,
 }: TabContentProps) {
+  // 읽기 실패면 블록의 자리에 그 한 줄만 둔다(Base/ReadError). 값은 렌더러가 세운다.
+  if (errorKind || errorPath) return <ReadError errorKind={errorKind} errorPath={errorPath} />;
+
   if (tabs.length === 0) {
     return <div className={styles.bar}><span className={styles.empty}>{emptyMessage}</span></div>;
   }

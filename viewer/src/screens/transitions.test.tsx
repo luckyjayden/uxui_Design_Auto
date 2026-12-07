@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen as query, fireEvent, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { ScreenView } from "./ScreenView";
-import { HOPS, docCodeOf, pathTo, targetOf, wiredAreas } from "./transitions";
+import { DECIDED_HANDLERS, HOPS, docCodeOf, pathTo, targetOf, wire, wiredAreas } from "./transitions";
 import { screen as loadScreen, screenIds, transitions } from "../data/load";
 
 /* 08의 완료 조건이다.
@@ -63,9 +63,20 @@ describe("HOPS — ia.json에 적힌 길과 글자까지 같다", () => {
     }
   });
 
-  it("길이 걸린 영역은 모두 HOPS에 적힌 영역이다", () => {
+  /* 걸린 영역은 셋 가운데 하나다. ① HOPS에 적힌 이동의 방아쇠, ② 화면 파일 props에
+   * 이미 있는 핸들러 자리(탭 바꾸기·다시 시도 따위)에 같은 화면 안의 일을 끼운 것,
+   * ③ 2026-12-04 결정으로 08이 채우는 핸들러(DECIDED_HANDLERS). 이 밖은 없다. */
+  it("길이 걸린 영역은 HOPS·설계 props·결정된 핸들러 가운데 하나다", () => {
     const inTable = new Set(HOPS.map((h) => h.area));
-    for (const id of wiredAreas()) expect(inTable.has(id)).toBe(true);
+    const nav = { projectId: P, screenId: "", ui: {}, go: () => {}, set: () => {} };
+    for (const id of wiredAreas()) {
+      if (inTable.has(id)) continue;
+      const sid = id.slice(0, 7);
+      const area = loadScreen(P, sid)!.areas.find((a) => a.id === id)!;
+      const keys = Object.keys(wire(area, { ...nav, screenId: sid }) ?? {});
+      const allowed = [...Object.keys(area.props), ...(DECIDED_HANDLERS[id] ?? [])];
+      for (const k of keys) expect(allowed, `${id}.${k}`).toContain(k);
+    }
   });
 });
 

@@ -26,6 +26,8 @@
   line-height: var(--type-label-m-line);
   text-decoration: none;
   white-space: nowrap;
+  font-family: inherit;
+  cursor: pointer;
 }
 
 .primary {
@@ -40,13 +42,20 @@
   border: 1px solid var(--color-border-strong);
 }
 
-.button:not(.off):hover {
+.button:not(.off):not(.busy):hover {
   opacity: 0.86;
 }
 
 .button:focus-visible {
   outline: 2px solid var(--color-border-strong);
   outline-offset: 2px;
+}
+
+/* 동작 단추가 일을 하는 중일 때(레지스트리 variants 상태=로딩). 모양은 그대로 두고
+ * 흐리게만 한다. 누를 곳이 없는 것이 아니므로 까닭을 적지 않는다. */
+.busy {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 /* 누를 곳이 없을 때. 주 행동과 보조가 같은 모양이 된다. */

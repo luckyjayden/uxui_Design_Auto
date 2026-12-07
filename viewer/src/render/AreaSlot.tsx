@@ -31,6 +31,12 @@ interface Props {
    * 설계를 들여다보는 자리에서 화면이 바뀌면 보던 것을 잃는다.
    */
   overrides?: Record<string, unknown>;
+  /**
+   * 상태에 따라 숨긴 영역. **자리는 지킨다** — `<section hidden>`이 영역 ID를 들고
+   * 그대로 서서 영역의 수와 차례가 화면 파일과 같고(POL-014), 블록만 그리지 않는다.
+   * 빈 상태가 목록을 대신할 때, 내보내기 전의 상태 줄 따위다(data/areaExtras.ts).
+   */
+  hidden?: boolean;
 }
 
 export function AreaSlot({
@@ -42,6 +48,7 @@ export function AreaSlot({
   unrenderedMessage,
   chrome = false,
   overrides,
+  hidden = false,
 }: Props) {
   const Block = lookup(area.block.id);
 
@@ -53,6 +60,8 @@ export function AreaSlot({
           data-area-id={area.id}
           data-block-id={area.block.id}
           data-rendered={Block && !error ? "true" : "false"}
+          data-hidden={hidden ? "true" : undefined}
+          hidden={hidden || undefined}
           aria-labelledby={`${area.id}-label`}
         >
           {chrome && (
@@ -66,7 +75,7 @@ export function AreaSlot({
           )}
 
           <div className={chrome ? styles.body : styles.bare}>
-            {!Block ? (
+            {hidden ? null : !Block ? (
               <p className={styles.unrendered}>
                 <span className={styles.blockId}>{area.block.id}</span>
                 {unrenderedMessage}

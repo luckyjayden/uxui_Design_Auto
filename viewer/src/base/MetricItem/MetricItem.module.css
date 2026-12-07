@@ -45,3 +45,22 @@ button.item:hover {
   line-height: var(--type-caption-s-line);
   color: var(--color-text-secondary);
 }
+
+/* 값 대신 까닭을 적는 칸. 수치처럼 크게 쓰지 않는다. */
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--type-label-m-size);
+  font-weight: var(--type-label-m-weight);
+  line-height: var(--type-label-m-line);
+  color: var(--color-text-secondary);
+}
+
+.path {
+  font-family: var(--font-mono);
+  font-size: var(--type-code-s-size);
+  line-height: var(--type-code-s-line);
+  color: var(--color-text-disabled);
+  word-break: break-all;
+}
