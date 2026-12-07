@@ -9,6 +9,12 @@
   overflow-x: auto;
 }
 
+.tabs {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
 .tab {
   flex-shrink: 0;
   display: flex;
@@ -57,4 +63,50 @@
   padding: var(--space-8) var(--space-12);
   font-size: var(--type-label-m-size);
   color: var(--color-text-disabled);
+}
+
+/* 탭 액션 슬롯 (BRQ-0019, 2.2.0). 탭 띠의 오른쪽 끝에 붙는다. */
+.actionSlot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-left: auto;
+  padding: var(--space-4) 0 var(--space-4) var(--space-12);
+}
+
+.action {
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-4);
+  background: var(--color-bg-surface);
+  font-family: inherit;
+  font-size: var(--type-label-m-size);
+  font-weight: var(--type-label-m-weight);
+  line-height: var(--type-label-m-line);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--color-bg-subtle);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-border-strong);
+  outline-offset: 2px;
+}
+
+.action:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.reason {
+  font-size: var(--type-caption-s-size);
+  font-weight: var(--type-caption-s-weight);
+  line-height: var(--type-caption-s-line);
+  color: var(--color-text-disabled);
+  white-space: nowrap;
 }

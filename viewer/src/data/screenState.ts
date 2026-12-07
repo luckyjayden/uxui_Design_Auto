@@ -2,6 +2,7 @@ import {
   READ_AT,
   items as docItems,
   read,
+  repoPath,
   screen,
   screenIds,
   status,
@@ -302,10 +303,11 @@ function scr004(projectId: string, ui: UiState): State {
   /* A08 범위 고르개. 묶음도 수도 `ia.json`에서 읽은 것이고 뷰어가 세지 않는다
    * (REQ-020, R8). '전체'의 수는 `flow_scope_rule.counts.uf_steps`에 적힌 값이다. */
   const list = units(projectId);
-  const whole = read<{ flow_scope_rule?: { counts?: { uf_steps?: number } } }>(
+  const ia = read<{ flow_scope_rule?: { counts?: { uf_steps?: number } } }>(
     projectId,
     "ia.json",
-  )?.flow_scope_rule?.counts?.uf_steps;
+  );
+  const whole = ia?.flow_scope_rule?.counts?.uf_steps;
   const scopes = [
     ...list.map((u) => ({
       id: u.id,
@@ -382,6 +384,13 @@ function scr004(projectId: string, ui: UiState): State {
     flowKind: kind,
     scopes,
     scopeId,
+    /* A08 예외 6번. `ia.json`을 읽지 못했을 때만 그 파일의 저장소 경로를 세운다.
+     * 읽었으면 둘 다 `null`이라 고르개에 아무것도 서지 않는다 — 경로를 지어내지
+     * 않는다(POL-004). '깨져 있다'(`"broken"`, 예외 4번)는 세우지 않는다. 뷰어는
+     * 빌드할 때 JSON을 묶어 들이므로 깨진 JSON은 빌드에서 멈추고 실행 중에는
+     * '없다'로만 보인다(load.ts의 read). 없는 구분을 지어 보이지 않는다. */
+    iaErrorPath: ia === null ? repoPath(projectId, "ia.json") : null,
+    iaErrorKind: ia === null ? "missing" : null,
     nodes,
     edges,
     boundaryTags,
@@ -655,6 +664,10 @@ function scr008(projectId: string, ui: UiState): State {
       })),
     })),
     selectedUnitId: ui.selectedUnitId ?? null,
+    /* A03의 인터랙션 '고른 작업 단위의 이름을 다시 읽는다'. 고른 묶음의
+     * `work_units` 제목을 그대로 옮기고, 고른 것이 없거나 그 묶음이 파일에
+     * 없으면 `null`로 둔다. 이름을 지어내지 않는다(POL-004, REQ-020). */
+    selectedUnitTitle: group.find((u) => u.id === ui.selectedUnitId)?.title ?? null,
     repoReadAt: ui.repoReadAt ?? READ_AT,
   };
 }
