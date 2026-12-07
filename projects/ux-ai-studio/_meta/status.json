@@ -11,24 +11,24 @@
     },
     {
       "doc": "POL",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 30
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-07",
+      "pr": 37
     },
     {
       "doc": "UF",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 30
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-07",
+      "pr": 37
     },
     {
       "doc": "WF",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 30
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-07",
+      "pr": 37
     },
     {
       "doc": "IA",
@@ -47,54 +47,54 @@
     },
     {
       "doc": "SB",
-      "state": "검토 필요",
-      "approved_by": null,
-      "approved_at": null,
-      "pr": 33,
+      "state": "승인",
+      "approved_by": "luckyjayden",
+      "approved_at": "2026-12-07",
+      "pr": 37,
       "work_units": [
         {
           "id": "WU-001",
           "title": "프로젝트와 진행 현황",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 30,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-07",
+          "pr": 37,
           "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: RND-D14·D15·D16·D17(SCR-001-A03, SCR-002-A02·A03·A04)과 헤더 예외(RND-D22). 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-002",
           "title": "문서와 플로우 보기",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 33,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-07",
+          "pr": 37,
           "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: SCR-004-A03 boundaryTags 제거, SCR-004-A04 emptyMessage 어긋남, 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-003",
           "title": "화면설계서 보기",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 12,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-07",
+          "pr": 37,
           "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: RND-D18(SCR-005-A06 onSelect), RND-D19 PPTX 꼴, 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-004",
           "title": "검증과 변경 영향",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 12,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-07",
+          "pr": 37,
           "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: RND-D14(validation·changes가 없으면 '읽지 못했습니다'), SCR-007-A05 emptyMessage 어긋남, RND-D17(SCR-006-A06), 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         },
         {
           "id": "WU-005",
           "title": "정보 구조도 지도",
-          "state": "검토 필요",
-          "approved_by": null,
-          "approved_at": null,
-          "pr": 33,
+          "state": "승인",
+          "approved_by": "luckyjayden",
+          "approved_at": "2026-12-07",
+          "pr": 37,
           "note": "사람의 결정(2026-12-04)을 설계에 넣으러 다시 내립니다: 헤더 예외(RND-D22), RND-D13. 승인됐으나 사람이 정해 내렸습니다(PR #27 전례)."
         }
       ],
